@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
     "commission":  "DOGWOOD-SHARP-PUB-REMED-01-R1",
-    "recordedAtUtc":  "2026-11-28T20:04:40.3895661Z",
+    "recordedAtUtc":  "2026-11-28T20:21:52.6054633Z",
     "baseline":  {
                      "commit":  "6f21032cf0ff27cd994a79459359c979482546e1",
                      "tree":  "c1cc11abc77809072dcda38a03124c179749e12d"
@@ -11,8 +11,8 @@
                          "tree":  "612de7c1bea684b87cd434569f1b4c70558041ab"
                      },
     "successor":  {
-                      "commit":  "c1bcfbf976bfdfc6602588b93eaccbe125317d3b",
-                      "tree":  "b062103771739ce9c7752cfbdc8fbdb68307209e"
+                      "commit":  "9a2c77450241dac4a3aa5294ff8a006e3c4f9645",
+                      "tree":  "908f37d006400e9c9c867474e1a3a0275740f4b9"
                   },
     "manifests":  {
                       "original42":  {
@@ -168,7 +168,7 @@
                                                        ]
                                        },
                       "remediationPackage":  {
-                                                 "commit":  "c1bcfbf976bfdfc6602588b93eaccbe125317d3b",
+                                                 "commit":  "9a2c77450241dac4a3aa5294ff8a006e3c4f9645",
                                                  "entries":  92,
                                                  "failures":  [
 
