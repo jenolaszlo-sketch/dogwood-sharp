@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
     "commission":  "DOGWOOD-SHARP-PUB-REMED-01-R1",
-    "recordedAtUtc":  "2026-11-28T19:48:16.2150118Z",
+    "recordedAtUtc":  "2026-11-28T20:04:40.3895661Z",
     "baseline":  {
                      "commit":  "6f21032cf0ff27cd994a79459359c979482546e1",
                      "tree":  "c1cc11abc77809072dcda38a03124c179749e12d"
@@ -11,8 +11,8 @@
                          "tree":  "612de7c1bea684b87cd434569f1b4c70558041ab"
                      },
     "successor":  {
-                      "commit":  "a26bc1d6ebbec2423a04571336fa606c2847d84e",
-                      "tree":  "6b35c38ced8c9b0cd3586a2eb884510b29bdce1d"
+                      "commit":  "c1bcfbf976bfdfc6602588b93eaccbe125317d3b",
+                      "tree":  "b062103771739ce9c7752cfbdc8fbdb68307209e"
                   },
     "manifests":  {
                       "original42":  {
@@ -166,7 +166,15 @@
                                                                "passed":  true
                                                            }
                                                        ]
-                                       }
+                                       },
+                      "remediationPackage":  {
+                                                 "commit":  "c1bcfbf976bfdfc6602588b93eaccbe125317d3b",
+                                                 "entries":  92,
+                                                 "failures":  [
+
+                                                              ],
+                                                 "passed":  true
+                                             }
                   },
     "artifacts":  [
                       {
@@ -214,6 +222,14 @@
                          {
                              "status":  "M",
                              "path":  "docs/reviews/dogwood-sharp-pub-prep-01/publication-workflow.lock.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/R2-HANDOFF.md"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/README.md"
                          },
                          {
                              "status":  "A",
@@ -270,6 +286,22 @@
                          {
                              "status":  "A",
                              "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/github-journal-evidence/github-journal-write-ahead-and-readback.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/hosted-dry-run.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/hosted/hosted-run.log"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/hosted/publication-plan.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/hosted/source-metadata.json"
                          },
                          {
                              "status":  "A",
@@ -558,6 +590,10 @@
                          {
                              "status":  "A",
                              "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/symbol-recovery-evidence/synthetic-one-of-3-partial-holds.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/manifest.sha256"
                          },
                          {
                              "status":  "M",

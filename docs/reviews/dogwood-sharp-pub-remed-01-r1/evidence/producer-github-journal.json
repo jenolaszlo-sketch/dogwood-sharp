@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
     "commission":  "DOGWOOD-SHARP-PUB-REMED-01",
-    "executedAtUtc":  "2026-11-28T18:44:26.8251660Z",
+    "executedAtUtc":  "2026-11-28T20:11:48.5966497Z",
     "total":  2,
     "passed":  2,
     "failed":  0,
@@ -9,14 +9,14 @@
                      {
                          "name":  "github-journal-write-ahead-and-readback",
                          "passed":  true,
-                         "detail":  "exit=0 result={\"refCreated\":true,\"postCount\":1,\"putCount\":2,\"valid\":true,\"records\":2,\"lastEvent\":\"attempt-initiated\",\"bindingValid\":true,\"initHash\":\"98a203aa0e83855813a0baa6d65a573fb21b56ac727f750dd1d79b547ab3559e\",\"attemptHash\":\"a29b56209cb8fa8daa25505a73ecac1aad1ec3ef398dbb01cc0c0faefd7d7409\",\"contentLength\":1766,\"concurrentWriteRefused\":true}",
-                         "evidenceFile":  "D:\\projects\\dogwood-sharp\\docs\\reviews\\dogwood-sharp-pub-remed-01-r1\\evidence\\github-journal-evidence\\github-journal-write-ahead-and-readback.json"
+                         "detail":  "exit=0 result={\"refCreated\":true,\"postCount\":1,\"putCount\":2,\"valid\":true,\"records\":2,\"lastEvent\":\"attempt-initiated\",\"bindingValid\":true,\"initHash\":\"98791a0670256a10902f00ef904c4288b0b492ad435a9f538ad0570c15a09bbb\",\"attemptHash\":\"fd1740ff2b3c93e54281b6f6b9c2ad086365db45564e55933c7ab552d7a73eca\",\"contentLength\":1766,\"concurrentWriteRefused\":true}",
+                         "evidenceFile":  "D:\\dogwood-sharp-qual-r1-work\\remed-01\\final\\github-journal-evidence\\github-journal-write-ahead-and-readback.json"
                      },
                      {
                          "name":  "github-journal-refuses-concurrent-write",
                          "passed":  true,
                          "detail":  "concurrentRefused=True",
-                         "evidenceFile":  "D:\\projects\\dogwood-sharp\\docs\\reviews\\dogwood-sharp-pub-remed-01-r1\\evidence\\github-journal-evidence\\github-journal-refuses-concurrent-write.json"
+                         "evidenceFile":  "D:\\dogwood-sharp-qual-r1-work\\remed-01\\final\\github-journal-evidence\\github-journal-refuses-concurrent-write.json"
                      }
                  ]
 }
