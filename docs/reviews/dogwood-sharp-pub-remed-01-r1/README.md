@@ -51,7 +51,7 @@ The correction direction required by the independent finding was:
 | Canonical original baseline | `6f21032cf0ff27cd994a79459359c979482546e1` / tree `c1cc11abc77809072dcda38a03124c179749e12d` |
 | Remediation implementation commit | `a26bc1d6ebbec2423a04571336fa606c2847d84e` |
 | Remediation implementation tree | `82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d` |
-| Evidence record commits | `d673972a84336010d47da97a785b489838c8b206`, `c1bcfbf976bfdfc6602588b93eaccbe125317d3b` |
+| Evidence record commits | `d673972a84336010d47da97a785b489838c8b206`, `c1bcfbf976bfdfc6602588b93eaccbe125317d3b`, `b1bab6967cc04fe439226debbc230781d564ba6c` |
 | Accepted release candidate | `58b0a3332391d85cdf19fd7b794d79516d2ecdfe` / tree `4c535ac8640ec5a1086d0956017e80b63850ef98` |
 | Binding package-producing run | `46053558029`, attempt 1 |
 | Independent R1 hosted dry-run | `46146767254` (for comparison) |
@@ -63,9 +63,9 @@ holds commit `141f85e` unmodified. The accepted artifacts were read from the
 committed bytes in `docs/reviews/dogwood-sharp-pub-prep-01/artifacts/`.
 
 The hosted dry-run was dispatched at the implementation commit
-`a26bc1d6ebbec2423a04571336fa606c2847d84e`. The two subsequent commits add
+`a26bc1d6ebbec2423a04571336fa606c2847d84e`. The three subsequent commits add
 only documentation and evidence; the publication infrastructure is byte
-identical between `a26bc1d` and the evidence HEAD `c1bcfbf`.
+identical between `a26bc1d` and the evidence HEAD `b1bab69`.
 
 Evidence: `evidence/identity-verification.json`.
 

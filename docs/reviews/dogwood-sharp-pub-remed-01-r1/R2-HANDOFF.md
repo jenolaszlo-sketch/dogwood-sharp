@@ -48,10 +48,16 @@ Both blobs are recorded in
 | Rejected baseline (independent R1 reviewed HEAD) | `141f85e948da6298d479fb843901b88343de1967` / tree `612de7c1bea684b87cd434569f1b4c70558041ab` |
 | Canonical original baseline | `6f21032cf0ff27cd994a79459359c979482546e1` / tree `c1cc11abc77809072dcda38a03124c179749e12d` |
 | Remediation implementation | `a26bc1d6ebbec2423a04571336fa606c2847d84e` / tree `82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d` |
+| Evidence record HEAD | `b1bab6967cc04fe439226debbc230781d564ba6c` |
 | Accepted release candidate | `58b0a3332391d85cdf19fd7b794d79516d2ecdfe` / tree `4c535ac8640ec5a1086d0956017e80b63850ef98` |
 | Binding package-producing run | `46053558029`, attempt 1 |
 | Independent R1 hosted dry-run | `46146767254` (for comparison) |
 | Successor hosted dry-run | `46182737860`, attempt 1 |
+
+The hosted dry-run was dispatched at the implementation commit
+`a26bc1d6ebbec2423a04571336fa606c2847d84e`. The three subsequent commits add
+only documentation and evidence; the publication infrastructure is byte
+identical between `a26bc1d` and the evidence HEAD `b1bab69`.
 
 ---
 
