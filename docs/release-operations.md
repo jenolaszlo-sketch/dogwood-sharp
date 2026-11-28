@@ -260,13 +260,23 @@ Symbol states are explicit:
 
 | State | Meaning | Action |
 |---|---|---|
-| `symbol-upload-not-attempted` | No durable symbol attempt exists and the PDBs are absent. | Eligible for first upload after the package is verified. |
+| `symbol-upload-not-attempted` | No durable symbol attempt exists and **every** expected PDB is conclusively absent. | Eligible for first upload after the package is verified. |
 | `symbol-upload-accepted` | The endpoint accepted the upload; indexing may still be pending. | Read-only bounded polling only. |
 | `symbol-upload-outcome-unknown` | A durable attempt exists without a conclusive response. | Hold; owner reconciliation required. |
 | `symbol-indexing-pending` | Upload accepted, expected PDBs still absent after bounded polling. | Hold; do not resubmit automatically. |
 | `symbols-available-and-verified` | Every expected PDB is retrievable and byte-identical. | Complete. |
 | `symbols-inconsistent-or-conflicting` | A retrieved PDB differs from the accepted PDB. | Refuse. |
-| `symbol-state-requires-manual-reconciliation` | Registry unavailable or state cannot be established. | Hold; owner action required. |
+| `symbol-state-requires-manual-reconciliation` | Registry unavailable, the state cannot be established, **or a non-empty proper subset of the expected PDBs is available and matching while others are absent**. | Hold; owner action required. |
+
+Only the *all expected PDBs absent* state is eligible for a first symbol
+upload. A partial availability — some expected PDBs present and matching, the
+rest absent — is conclusive positive evidence that symbols were already
+published for that package, so it is never an upload authorization regardless
+of the journal attempt state. It is classified
+`symbol-state-requires-manual-reconciliation` and recorded in the journal as
+`manual-reconciliation-required`, which blocks any later automatic upload for
+that operation. See
+`docs/reviews/dogwood-sharp-pub-remed-01-r1/SYMBOL-RECOVERY-DECISION-MATRIX.md`.
 
 A package being published does not imply its symbols are published. A symbol
 upload being accepted does not imply immediate availability. NuGet documents

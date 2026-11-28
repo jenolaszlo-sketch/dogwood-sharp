@@ -1,0 +1,230 @@
+﻿[
+    {
+        "case":  "baseline",
+        "workRoot":  "D:\\dogwood-sharp-qual-r1-work\\remed-01\\derived-baseline",
+        "operationStdout":  "PUBLICATION_OPERATION=2 TRANSPORT=symbols FILE=DogwoodSharp.0.1.0-preview.1.snupkg\nPUBLICATION_OPERATION=2 INCOMPLETE=symbol-indexing-pending",
+        "operationStderr":  "",
+        "transportInvocationCount":  1,
+        "transportCommands":  [
+                                  "nuget push D:\\dogwood-sharp-qual-r1-work\\baseline-tree\\docs\\reviews\\dogwood-sharp-pub-prep-01\\artifacts\\DogwoodSharp.0.1.0-preview.1.snupkg --source https://api.nuget.org/v3/index.json"
+                              ],
+        "journalValid":  true,
+        "journalRecordCount":  8,
+        "journalEvents":  [
+                              {
+                                  "sequence":  1,
+                                  "event":  "journal-initialized",
+                                  "state":  "binding-verified",
+                                  "operationFile":  "",
+                                  "operationOrder":  "",
+                                  "operationKind":  "",
+                                  "attemptId":  ""
+                              },
+                              {
+                                  "sequence":  2,
+                                  "event":  "attempt-initiated",
+                                  "state":  "publication-attempt-initiated",
+                                  "operationFile":  "DogwoodSharp.0.1.0-preview.1.nupkg",
+                                  "operationOrder":  "1",
+                                  "operationKind":  "package",
+                                  "attemptId":  "probe-seed"
+                              },
+                              {
+                                  "sequence":  3,
+                                  "event":  "upload-accepted",
+                                  "state":  "accepted-by-publication-endpoint-but-not-yet-visible",
+                                  "operationFile":  "DogwoodSharp.0.1.0-preview.1.nupkg",
+                                  "operationOrder":  "1",
+                                  "operationKind":  "package",
+                                  "attemptId":  "probe-seed"
+                              },
+                              {
+                                  "sequence":  4,
+                                  "event":  "published-verified",
+                                  "state":  "published-and-verified-matching",
+                                  "operationFile":  "DogwoodSharp.0.1.0-preview.1.nupkg",
+                                  "operationOrder":  "1",
+                                  "operationKind":  "package",
+                                  "attemptId":  "probe-seed"
+                              },
+                              {
+                                  "sequence":  5,
+                                  "event":  "reconciliation-observed",
+                                  "state":  "published-and-verified-matching",
+                                  "operationFile":  "DogwoodSharp.0.1.0-preview.1.snupkg",
+                                  "operationOrder":  "2",
+                                  "operationKind":  "symbols",
+                                  "attemptId":  "--2-20261128203307"
+                              },
+                              {
+                                  "sequence":  6,
+                                  "event":  "attempt-initiated",
+                                  "state":  "publication-attempt-initiated",
+                                  "operationFile":  "DogwoodSharp.0.1.0-preview.1.snupkg",
+                                  "operationOrder":  "2",
+                                  "operationKind":  "symbols",
+                                  "attemptId":  "--2-20261128203307"
+                              },
+                              {
+                                  "sequence":  7,
+                                  "event":  "upload-accepted",
+                                  "state":  "accepted-by-publication-endpoint-but-not-yet-visible",
+                                  "operationFile":  "DogwoodSharp.0.1.0-preview.1.snupkg",
+                                  "operationOrder":  "2",
+                                  "operationKind":  "symbols",
+                                  "attemptId":  "--2-20261128203307"
+                              },
+                              {
+                                  "sequence":  8,
+                                  "event":  "reconciliation-observed",
+                                  "state":  "symbol-indexing-pending",
+                                  "operationFile":  "DogwoodSharp.0.1.0-preview.1.snupkg",
+                                  "operationOrder":  "2",
+                                  "operationKind":  "symbols",
+                                  "attemptId":  "--2-20261128203307"
+                              }
+                          ],
+        "attemptInitiatedCount":  1,
+        "uploadAcceptedCount":  1,
+        "manualReconciliationRequiredCount":  0,
+        "mockRequests":  [
+                             {
+                                 "method":  "GET",
+                                 "path":  "/flatcontainer/dogwoodsharp/0.1.0-preview.1/dogwoodsharp.0.1.0-preview.1.nupkg",
+                                 "symbolChecksum":  ""
+                             },
+                             {
+                                 "method":  "GET",
+                                 "path":  "/symbols/DogwoodSharp.pdb/00106C0A22D74A1BAE298F1BA8B30DF6ffffffff/DogwoodSharp.pdb",
+                                 "symbolChecksum":  "SHA256:0a6c1000d7221b3a2e298f1ba8b30df6ecae00c2b5144e0ffa0bd6153c301d5b"
+                             },
+                             {
+                                 "method":  "GET",
+                                 "path":  "/symbols/DogwoodSharp.pdb/AEDCBDF8980048AD9C18281ED3CD34AFffffffff/DogwoodSharp.pdb",
+                                 "symbolChecksum":  "SHA256:f8bddcae0098adf89c18281ed3cd34af6388d17ffbd1086b751ef01eec574917"
+                             },
+                             {
+                                 "method":  "GET",
+                                 "path":  "/symbols/DogwoodSharp.pdb/AEDCBDF8980048AD9C18281ED3CD34AFffffffff/DogwoodSharp.pdb",
+                                 "symbolChecksum":  "SHA256:f8bddcae0098adf89c18281ed3cd34af6388d17ffbd1086b751ef01eec574917"
+                             },
+                             {
+                                 "method":  "GET",
+                                 "path":  "/symbols/DogwoodSharp.pdb/00106C0A22D74A1BAE298F1BA8B30DF6ffffffff/DogwoodSharp.pdb",
+                                 "symbolChecksum":  "SHA256:0a6c1000d7221b3a2e298f1ba8b30df6ecae00c2b5144e0ffa0bd6153c301d5b"
+                             },
+                             {
+                                 "method":  "GET",
+                                 "path":  "/symbols/DogwoodSharp.pdb/AEDCBDF8980048AD9C18281ED3CD34AFffffffff/DogwoodSharp.pdb",
+                                 "symbolChecksum":  "SHA256:f8bddcae0098adf89c18281ed3cd34af6388d17ffbd1086b751ef01eec574917"
+                             },
+                             {
+                                 "method":  "GET",
+                                 "path":  "/symbols/DogwoodSharp.pdb/AEDCBDF8980048AD9C18281ED3CD34AFffffffff/DogwoodSharp.pdb",
+                                 "symbolChecksum":  "SHA256:f8bddcae0098adf89c18281ed3cd34af6388d17ffbd1086b751ef01eec574917"
+                             }
+                         ]
+    },
+    {
+        "case":  "successor",
+        "workRoot":  "D:\\dogwood-sharp-qual-r1-work\\remed-01\\derived-successor",
+        "operationStdout":  "PUBLICATION_OPERATION=2 HOLD=symbol-state-requires-manual-reconciliation",
+        "operationStderr":  "",
+        "transportInvocationCount":  0,
+        "transportCommands":  [
+
+                              ],
+        "journalValid":  true,
+        "journalRecordCount":  7,
+        "journalEvents":  [
+                              {
+                                  "sequence":  1,
+                                  "event":  "journal-initialized",
+                                  "state":  "binding-verified",
+                                  "operationFile":  "",
+                                  "operationOrder":  "",
+                                  "operationKind":  "",
+                                  "attemptId":  ""
+                              },
+                              {
+                                  "sequence":  2,
+                                  "event":  "attempt-initiated",
+                                  "state":  "publication-attempt-initiated",
+                                  "operationFile":  "DogwoodSharp.0.1.0-preview.1.nupkg",
+                                  "operationOrder":  "1",
+                                  "operationKind":  "package",
+                                  "attemptId":  "probe-seed"
+                              },
+                              {
+                                  "sequence":  3,
+                                  "event":  "upload-accepted",
+                                  "state":  "accepted-by-publication-endpoint-but-not-yet-visible",
+                                  "operationFile":  "DogwoodSharp.0.1.0-preview.1.nupkg",
+                                  "operationOrder":  "1",
+                                  "operationKind":  "package",
+                                  "attemptId":  "probe-seed"
+                              },
+                              {
+                                  "sequence":  4,
+                                  "event":  "published-verified",
+                                  "state":  "published-and-verified-matching",
+                                  "operationFile":  "DogwoodSharp.0.1.0-preview.1.nupkg",
+                                  "operationOrder":  "1",
+                                  "operationKind":  "package",
+                                  "attemptId":  "probe-seed"
+                              },
+                              {
+                                  "sequence":  5,
+                                  "event":  "reconciliation-observed",
+                                  "state":  "published-and-verified-matching",
+                                  "operationFile":  "DogwoodSharp.0.1.0-preview.1.snupkg",
+                                  "operationOrder":  "2",
+                                  "operationKind":  "symbols",
+                                  "attemptId":  "--2-20261128203355"
+                              },
+                              {
+                                  "sequence":  6,
+                                  "event":  "manual-reconciliation-required",
+                                  "state":  "manual-reconciliation-required",
+                                  "operationFile":  "DogwoodSharp.0.1.0-preview.1.snupkg",
+                                  "operationOrder":  "2",
+                                  "operationKind":  "symbols",
+                                  "attemptId":  "--2-20261128203355"
+                              },
+                              {
+                                  "sequence":  7,
+                                  "event":  "reconciliation-observed",
+                                  "state":  "symbol-state-requires-manual-reconciliation",
+                                  "operationFile":  "DogwoodSharp.0.1.0-preview.1.snupkg",
+                                  "operationOrder":  "2",
+                                  "operationKind":  "symbols",
+                                  "attemptId":  "--2-20261128203355"
+                              }
+                          ],
+        "attemptInitiatedCount":  0,
+        "uploadAcceptedCount":  0,
+        "manualReconciliationRequiredCount":  1,
+        "mockRequests":  [
+                             {
+                                 "method":  "GET",
+                                 "path":  "/flatcontainer/dogwoodsharp/0.1.0-preview.1/dogwoodsharp.0.1.0-preview.1.nupkg",
+                                 "symbolChecksum":  ""
+                             },
+                             {
+                                 "method":  "GET",
+                                 "path":  "/symbols/DogwoodSharp.pdb/00106C0A22D74A1BAE298F1BA8B30DF6ffffffff/DogwoodSharp.pdb",
+                                 "symbolChecksum":  "SHA256:0a6c1000d7221b3a2e298f1ba8b30df6ecae00c2b5144e0ffa0bd6153c301d5b"
+                             },
+                             {
+                                 "method":  "GET",
+                                 "path":  "/symbols/DogwoodSharp.pdb/AEDCBDF8980048AD9C18281ED3CD34AFffffffff/DogwoodSharp.pdb",
+                                 "symbolChecksum":  "SHA256:f8bddcae0098adf89c18281ed3cd34af6388d17ffbd1086b751ef01eec574917"
+                             },
+                             {
+                                 "method":  "GET",
+                                 "path":  "/symbols/DogwoodSharp.pdb/AEDCBDF8980048AD9C18281ED3CD34AFffffffff/DogwoodSharp.pdb",
+                                 "symbolChecksum":  "SHA256:f8bddcae0098adf89c18281ed3cd34af6388d17ffbd1086b751ef01eec574917"
+                             }
+                         ]
+    }
+]

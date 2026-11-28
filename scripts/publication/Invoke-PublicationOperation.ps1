@@ -232,6 +232,17 @@ if ($status -in @('published-conflicting', 'symbols-inconsistent-or-conflicting'
     Refuse("Operation $Order has a conflicting public state: $($operation.file)")
 }
 if ($status -notin @('not-previously-attempted-and-absent', 'symbol-upload-not-attempted')) {
+    if ([bool] (Get-RowProperty $row 'partialAvailability')) {
+        # Partial symbol availability is conclusive positive evidence of existing symbol
+        # publication. It is recorded as an owner-reconciliation requirement so that the
+        # existing manual gate refuses any later automatic upload for this operation.
+        Add-Record -Event 'manual-reconciliation-required' -State 'manual-reconciliation-required' -Detail ([ordered]@{
+            status = $status
+            reason = 'partial symbol availability requires owner reconciliation'
+            expectedPdbCount = Get-RowProperty $row 'expectedPdbCount'
+            availablePdbCount = Get-RowProperty $row 'availablePdbCount'
+        }) | Out-Null
+    }
     Add-Record -Event 'reconciliation-observed' -State $status -Detail ([ordered]@{
         status = $status
         action = [string] (Get-RowProperty $row 'action')

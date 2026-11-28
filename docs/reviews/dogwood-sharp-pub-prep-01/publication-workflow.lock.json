@@ -26,7 +26,7 @@
                   },
                   {
                       "path":  "scripts/publication/Reconcile-Publication.ps1",
-                      "blobSha":  "cbe26ac69f60e985f93b7fba90cb4177b9c2db41"
+                      "blobSha":  "d4650924294ac4cbb9a89607d14d6aedd30c6586"
                   },
                   {
                       "path":  "scripts/publication/PublicationArchive.ps1",
@@ -38,7 +38,7 @@
                   },
                   {
                       "path":  "scripts/publication/Invoke-PublicationOperation.ps1",
-                      "blobSha":  "ef1b6b8b6d86320b946af4c69360ed79efc4aa95"
+                      "blobSha":  "dfa6845122ab2f8afdfd52dd583e2aedd1b6ff9e"
                   },
                   {
                       "path":  "scripts/publication/Initialize-PublicationJournal.ps1",

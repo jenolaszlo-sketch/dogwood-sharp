@@ -1,0 +1,16 @@
+{
+    "probe":  "partial-symbol-availability-no-prior-attempt",
+    "processExitCode":  2,
+    "stdout":  "PUBLICATION_OPERATION=2 TRANSPORT=symbols FILE=DogwoodSharp.0.1.0-preview.1.snupkg\nPUBLICATION_OPERATION=2 INCOMPLETE=symbol-indexing-pending",
+    "stderr":  "",
+    "transportInvocationCount":  1,
+    "transportCommands":  [
+                              "nuget push D:\\dogwood-sharp-qual-r1-work\\baseline-tree\\docs\\reviews\\dogwood-sharp-pub-prep-01\\artifacts\\DogwoodSharp.0.1.0-preview.1.snupkg --source https://api.nuget.org/v3/index.json"
+                          ],
+    "journalValid":  true,
+    "journalLastEvent":  "reconciliation-observed",
+    "operationState":  "symbol-indexing-pending",
+    "operationEvent":  "reconciliation-observed",
+    "expectedSafeBehaviour":  "hold or manual reconciliation; no transport invocation",
+    "observedSafeBehaviour":  false
+}

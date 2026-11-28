@@ -1,0 +1,219 @@
+{
+    "schemaVersion":  1,
+    "commission":  "DOGWOOD-SHARP-PUB-REMED-01-R1",
+    "recordedAtUtc":  "2026-11-28T18:50:04.0702952Z",
+    "baseline":  {
+                     "commit":  "6f21032cf0ff27cd994a79459359c979482546e1",
+                     "tree":  "c1cc11abc77809072dcda38a03124c179749e12d"
+                 },
+    "reviewedHead":  {
+                         "commit":  "141f85e948da6298d479fb843901b88343de1967",
+                         "tree":  "612de7c1bea684b87cd434569f1b4c70558041ab"
+                     },
+    "successor":  null,
+    "manifests":  {
+                      "original42":  {
+                                         "manifest":  "C:\\Users\\Laszlos\\source\\repos\\Solo\\dogwood-sharp-pub-qual-01\\SHA256SUMS.txt",
+                                         "entries":  42,
+                                         "failures":  [
+
+                                                      ],
+                                         "passed":  true
+                                     },
+                      "successor61":  {
+                                          "manifest":  "D:\\projects\\dogwood-sharp\\docs\\reviews\\dogwood-sharp-pub-remed-01\\manifest.sha256",
+                                          "entries":  61,
+                                          "failures":  [
+
+                                                       ],
+                                          "passed":  true
+                                      },
+                      "historical27AtBaseline":  {
+                                                     "commit":  "6f21032cf0ff27cd994a79459359c979482546e1",
+                                                     "entries":  27,
+                                                     "failures":  [
+
+                                                                  ],
+                                                     "passed":  true
+                                                 },
+                      "historical27AtReviewedHead":  {
+                                                         "commit":  "141f85e948da6298d479fb843901b88343de1967",
+                                                         "entries":  27,
+                                                         "failures":  [
+                                                                          "hash mismatch at 141f85e948da6298d479fb843901b88343de1967 : docs/reviews/dogwood-sharp-pub-prep-01/README.md",
+                                                                          "hash mismatch at 141f85e948da6298d479fb843901b88343de1967 : docs/reviews/dogwood-sharp-pub-prep-01/publication-workflow.lock.json"
+                                                                      ],
+                                                         "passed":  false
+                                                     },
+                      "workflowLock":  {
+                                           "entries":  18,
+                                           "failures":  0,
+                                           "results":  [
+                                                           {
+                                                               "path":  ".github/workflows/publish.yml",
+                                                               "expected":  "8a0bef1525a395d8e7f665887412db892bf9eac4",
+                                                               "observed":  "8a0bef1525a395d8e7f665887412db892bf9eac4",
+                                                               "passed":  true
+                                                           },
+                                                           {
+                                                               "path":  "scripts/publication/Test-PublicationPlan.ps1",
+                                                               "expected":  "c16c828fa3c5e0c1819010260204ebb60cd42b4d",
+                                                               "observed":  "c16c828fa3c5e0c1819010260204ebb60cd42b4d",
+                                                               "passed":  true
+                                                           },
+                                                           {
+                                                               "path":  "scripts/publication/Test-PublicationControls.ps1",
+                                                               "expected":  "8f5894ac45e0c97b78222d6925617b78963be436",
+                                                               "observed":  "8f5894ac45e0c97b78222d6925617b78963be436",
+                                                               "passed":  true
+                                                           },
+                                                           {
+                                                               "path":  "scripts/publication/Test-WorkflowLock.ps1",
+                                                               "expected":  "c328b49def0325063a0ee314e66ca9db0b885fd8",
+                                                               "observed":  "c328b49def0325063a0ee314e66ca9db0b885fd8",
+                                                               "passed":  true
+                                                           },
+                                                           {
+                                                               "path":  "scripts/publication/Compare-PublicationPlans.ps1",
+                                                               "expected":  "0c79fe67507b14409db8f8ae5aa21352ec8132b9",
+                                                               "observed":  "0c79fe67507b14409db8f8ae5aa21352ec8132b9",
+                                                               "passed":  true
+                                                           },
+                                                           {
+                                                               "path":  "scripts/publication/Reconcile-Publication.ps1",
+                                                               "expected":  "d4650924294ac4cbb9a89607d14d6aedd30c6586",
+                                                               "observed":  "d4650924294ac4cbb9a89607d14d6aedd30c6586",
+                                                               "passed":  true
+                                                           },
+                                                           {
+                                                               "path":  "scripts/publication/PublicationArchive.ps1",
+                                                               "expected":  "5e8cae5b1134b7974f3efc0439d8e89cb02361ea",
+                                                               "observed":  "5e8cae5b1134b7974f3efc0439d8e89cb02361ea",
+                                                               "passed":  true
+                                                           },
+                                                           {
+                                                               "path":  "scripts/publication/PublicationState.ps1",
+                                                               "expected":  "1cdfa39548e00964c56c555ebf956e538a38cd5a",
+                                                               "observed":  "1cdfa39548e00964c56c555ebf956e538a38cd5a",
+                                                               "passed":  true
+                                                           },
+                                                           {
+                                                               "path":  "scripts/publication/Invoke-PublicationOperation.ps1",
+                                                               "expected":  "dfa6845122ab2f8afdfd52dd583e2aedd1b6ff9e",
+                                                               "observed":  "dfa6845122ab2f8afdfd52dd583e2aedd1b6ff9e",
+                                                               "passed":  true
+                                                           },
+                                                           {
+                                                               "path":  "scripts/publication/Initialize-PublicationJournal.ps1",
+                                                               "expected":  "4144880b249e126d3269be3ca2c4b6e759895c9d",
+                                                               "observed":  "4144880b249e126d3269be3ca2c4b6e759895c9d",
+                                                               "passed":  true
+                                                           },
+                                                           {
+                                                               "path":  "scripts/publication/Test-PublicationInputs.ps1",
+                                                               "expected":  "6c72b4acea50dba4458c7eab4b1fe9c1a003a721",
+                                                               "observed":  "6c72b4acea50dba4458c7eab4b1fe9c1a003a721",
+                                                               "passed":  true
+                                                           },
+                                                           {
+                                                               "path":  "scripts/publication/Test-WorkflowInputSafety.ps1",
+                                                               "expected":  "4c399d9f60498c4a959f1373dc54abf9d85d817b",
+                                                               "observed":  "4c399d9f60498c4a959f1373dc54abf9d85d817b",
+                                                               "passed":  true
+                                                           },
+                                                           {
+                                                               "path":  "scripts/publication/Test-PublicationCompletion.ps1",
+                                                               "expected":  "d19921036d626c209de287e4ca10fa193ba2c8d4",
+                                                               "observed":  "d19921036d626c209de287e4ca10fa193ba2c8d4",
+                                                               "passed":  true
+                                                           },
+                                                           {
+                                                               "path":  "docs/reviews/dogwood-sharp-pub-prep-01/publication-inventory.json",
+                                                               "expected":  "eb2d1f0945bfe1b45ab0344a4d56fa4d08b750b8",
+                                                               "observed":  "eb2d1f0945bfe1b45ab0344a4d56fa4d08b750b8",
+                                                               "passed":  true
+                                                           },
+                                                           {
+                                                               "path":  "docs/reviews/dogwood-sharp-pub-prep-01/OWNER-AUTHORIZATION-DRY-RUN.json",
+                                                               "expected":  "81e149a5d907122a75334af5960d063aeeb7f5d4",
+                                                               "observed":  "81e149a5d907122a75334af5960d063aeeb7f5d4",
+                                                               "passed":  true
+                                                           },
+                                                           {
+                                                               "path":  "docs/reviews/dogwood-sharp-pub-prep-01/evidence/accepted-verification-report.json",
+                                                               "expected":  "6157d05acfec8a5b9f81a7475cb66accbf8c5b29",
+                                                               "observed":  "6157d05acfec8a5b9f81a7475cb66accbf8c5b29",
+                                                               "passed":  true
+                                                           },
+                                                           {
+                                                               "path":  "docs/reviews/dogwood-sharp-pub-prep-01/evidence/accepted-package-inventory.json",
+                                                               "expected":  "1bf067cdc77eb97f05e09c94d05cb66033b404b1",
+                                                               "observed":  "1bf067cdc77eb97f05e09c94d05cb66033b404b1",
+                                                               "passed":  true
+                                                           },
+                                                           {
+                                                               "path":  "docs/reviews/dogwood-sharp-pub-prep-01/evidence/cedarsharp-package-hashes.json",
+                                                               "expected":  "88215a0722ff87b9c480bc599ba0a576889f7dec",
+                                                               "observed":  "88215a0722ff87b9c480bc599ba0a576889f7dec",
+                                                               "passed":  true
+                                                           }
+                                                       ]
+                                       }
+                  },
+    "artifacts":  [
+                      {
+                          "file":  "DogwoodSharp.0.1.0-preview.1.nupkg",
+                          "expectedSha256":  "384e013a236bfcb9b761a92ff861f0df54b2e8a736a5f2c1fb778268307b1911",
+                          "observedSha256":  "384e013a236bfcb9b761a92ff861f0df54b2e8a736a5f2c1fb778268307b1911",
+                          "sha256Unchanged":  true,
+                          "gitBlobAtBaseline":  "e170b570d135daba27d4dbe30beffc196a36cc65",
+                          "gitBlobAtHead":  "e170b570d135daba27d4dbe30beffc196a36cc65",
+                          "gitBlobUnchanged":  true
+                      },
+                      {
+                          "file":  "DogwoodSharp.0.1.0-preview.1.snupkg",
+                          "expectedSha256":  "e35ae30ef409b44402f32361dcec800a57b7499cd610e2345773d6adafbad563",
+                          "observedSha256":  "e35ae30ef409b44402f32361dcec800a57b7499cd610e2345773d6adafbad563",
+                          "sha256Unchanged":  true,
+                          "gitBlobAtBaseline":  "2058064d42b1c2bbc30e90ea809f902ec370621e",
+                          "gitBlobAtHead":  "2058064d42b1c2bbc30e90ea809f902ec370621e",
+                          "gitBlobUnchanged":  true
+                      },
+                      {
+                          "file":  "DogwoodSharp.CedarSharp.0.1.0-experimental.1.nupkg",
+                          "expectedSha256":  "3d882e6be062ed998cf05e485b06dee4868819785e22fdf702d5050ba306daa4",
+                          "observedSha256":  "3d882e6be062ed998cf05e485b06dee4868819785e22fdf702d5050ba306daa4",
+                          "sha256Unchanged":  true,
+                          "gitBlobAtBaseline":  "b39f143d2d9a2fcc16eff08952abcc265c4663ff",
+                          "gitBlobAtHead":  "b39f143d2d9a2fcc16eff08952abcc265c4663ff",
+                          "gitBlobUnchanged":  true
+                      },
+                      {
+                          "file":  "DogwoodSharp.CedarSharp.0.1.0-experimental.1.snupkg",
+                          "expectedSha256":  "49cefe0d69af687659c60decb141c56a1773b0583784586cd3ee09e5ea1803fd",
+                          "observedSha256":  "49cefe0d69af687659c60decb141c56a1773b0583784586cd3ee09e5ea1803fd",
+                          "sha256Unchanged":  true,
+                          "gitBlobAtBaseline":  "0685c3d8851a39d51aa906f5f03c64290f177388",
+                          "gitBlobAtHead":  "0685c3d8851a39d51aa906f5f03c64290f177388",
+                          "gitBlobUnchanged":  true
+                      }
+                  ],
+    "changedFiles":  [
+                         {
+                             "status":  "M",
+                             "path":  "docs/reviews/dogwood-sharp-pub-prep-01/publication-workflow.lock.json"
+                         },
+                         {
+                             "status":  "M",
+                             "path":  "scripts/publication/Invoke-PublicationOperation.ps1"
+                         },
+                         {
+                             "status":  "M",
+                             "path":  "scripts/publication/Reconcile-Publication.ps1"
+                         },
+                         {
+                             "status":  "M",
+                             "path":  "scripts/publication/tests/Mock-PublicationRegistry.ps1"
+                         }
+                     ]
+}

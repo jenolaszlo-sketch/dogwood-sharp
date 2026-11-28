@@ -420,6 +420,18 @@ foreach ($symbol in @($inventory.packages | Where-Object { $_.kind -eq 'symbols'
         $action = 'hold'
         $holds += "$($symbol.file): symbol server did not produce a conclusive response"
     }
+    elseif ($present -gt 0) {
+        # A non-empty proper subset of the expected PDB inventory is conclusive positive
+        # evidence that symbols are already published for this package. The absence of a
+        # durable attempt record does not override observed symbol availability, so a
+        # partial state is never an initial-upload state. Owner reconciliation is required
+        # and no automatic transport is authorized.
+        $status = 'symbol-state-requires-manual-reconciliation'
+        $action = 'hold'
+        $availableTfms = @($entries | Where-Object { [string] $_.status -ceq 'available-matching' } | ForEach-Object { [string] $_.tfm })
+        $absentTfms = @($entries | Where-Object { [string] $_.status -ceq 'absent' } | ForEach-Object { [string] $_.tfm })
+        $holds += "$($symbol.file): partial symbol availability ($($present) of $($entries.Count) expected PDBs present: $($availableTfms -join ', '); absent: $($absentTfms -join ', ')) requires owner reconciliation; no automatic upload is authorized"
+    }
     elseif ($null -ne $prior -and ($prior.hasAttempt -or $prior.accepted)) {
         if ($prior.accepted) {
             $status = 'symbol-indexing-pending'
@@ -448,6 +460,9 @@ foreach ($symbol in @($inventory.packages | Where-Object { $_.kind -eq 'symbols'
         version = [string] $symbol.version
         acceptedUploadSha256 = [string] $symbol.sha256
         expectedPdbCount = $entries.Count
+        availablePdbCount = $present
+        absentPdbCount = @($entries | Where-Object { [string] $_.status -ceq 'absent' }).Count
+        partialAvailability = ($present -gt 0 -and $present -lt $entries.Count)
         status = $status
         action = $action
         priorAttempt = if ($prior) { $prior.attemptPending } else { $false }

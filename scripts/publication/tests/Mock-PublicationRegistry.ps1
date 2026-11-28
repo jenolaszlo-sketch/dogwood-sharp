@@ -89,8 +89,20 @@ try {
                     Send-Bytes $context 403 $null
                     continue
                 }
+                # An optional per-PDB rule overrides the default symbol mode. The rule is
+                # selected by the exact PDB name and symbol key that the client requested.
+                $effectiveConfig = $symbolConfig
+                if ($null -ne $symbolConfig.PSObject.Properties['rules']) {
+                    foreach ($rule in @($symbolConfig.rules)) {
+                        if ($null -eq $rule) { continue }
+                        if ([string] $rule.pdbName -ceq $pdbName -and [string] $rule.symbolKey -ceq $key) {
+                            $effectiveConfig = $rule
+                            break
+                        }
+                    }
+                }
                 $sourceFile = if ($symbolConfig.directory) { Join-Path $symbolConfig.directory "$pdbName/$key/$pdbName" } else { '' }
-                $response = Get-ModeResponse $symbolConfig $sourceFile $symbolConfig.conflictFile
+                $response = Get-ModeResponse $effectiveConfig $sourceFile $symbolConfig.conflictFile
                 if ($response.status -eq -1) { $context.Response.Abort(); continue }
                 Send-Bytes $context $response.status $response.bytes
                 continue

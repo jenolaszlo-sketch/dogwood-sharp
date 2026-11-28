@@ -1,0 +1,16 @@
+{
+    "probe":  "partial-symbol-availability-no-prior-attempt",
+    "processExitCode":  2,
+    "stdout":  "PUBLICATION_OPERATION=2 HOLD=symbol-state-requires-manual-reconciliation",
+    "stderr":  "",
+    "transportInvocationCount":  0,
+    "transportCommands":  [
+
+                          ],
+    "journalValid":  true,
+    "journalLastEvent":  "reconciliation-observed",
+    "operationState":  "symbol-state-requires-manual-reconciliation",
+    "operationEvent":  "reconciliation-observed",
+    "expectedSafeBehaviour":  "hold or manual reconciliation; no transport invocation",
+    "observedSafeBehaviour":  true
+}
