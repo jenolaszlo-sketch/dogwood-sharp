@@ -48,16 +48,19 @@ Both blobs are recorded in
 | Rejected baseline (independent R1 reviewed HEAD) | `141f85e948da6298d479fb843901b88343de1967` / tree `612de7c1bea684b87cd434569f1b4c70558041ab` |
 | Canonical original baseline | `6f21032cf0ff27cd994a79459359c979482546e1` / tree `c1cc11abc77809072dcda38a03124c179749e12d` |
 | Remediation implementation | `a26bc1d6ebbec2423a04571336fa606c2847d84e` / tree `82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d` |
-| Evidence record HEAD | `b1bab6967cc04fe439226debbc230781d564ba6c` |
+| Evidence record range | `d673972a84336010d47da97a785b489838c8b206` … `27528a2b30e3223c20cc08169e910fa694eb4128` (documentation and evidence only) |
 | Accepted release candidate | `58b0a3332391d85cdf19fd7b794d79516d2ecdfe` / tree `4c535ac8640ec5a1086d0956017e80b63850ef98` |
 | Binding package-producing run | `46053558029`, attempt 1 |
 | Independent R1 hosted dry-run | `46146767254` (for comparison) |
 | Successor hosted dry-run | `46182737860`, attempt 1 |
 
 The hosted dry-run was dispatched at the implementation commit
-`a26bc1d6ebbec2423a04571336fa606c2847d84e`. The three subsequent commits add
-only documentation and evidence; the publication infrastructure is byte
-identical between `a26bc1d` and the evidence HEAD `b1bab69`.
+`a26bc1d6ebbec2423a04571336fa606c2847d84e`. The commits that follow it add
+only documentation and evidence under this package directory; the publication
+infrastructure is byte identical between `a26bc1d` and every subsequent commit
+on `main`. R2 can assert this directly with
+`git diff --name-only a26bc1d HEAD`, which must list only paths under
+`docs/reviews/dogwood-sharp-pub-remed-01-r1/`.
 
 ---
 
