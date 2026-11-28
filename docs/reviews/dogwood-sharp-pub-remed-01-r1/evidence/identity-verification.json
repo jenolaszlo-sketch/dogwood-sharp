@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
     "commission":  "DOGWOOD-SHARP-PUB-REMED-01-R1",
-    "recordedAtUtc":  "2026-11-28T18:50:04.0702952Z",
+    "recordedAtUtc":  "2026-11-28T19:48:16.2150118Z",
     "baseline":  {
                      "commit":  "6f21032cf0ff27cd994a79459359c979482546e1",
                      "tree":  "c1cc11abc77809072dcda38a03124c179749e12d"
@@ -10,7 +10,10 @@
                          "commit":  "141f85e948da6298d479fb843901b88343de1967",
                          "tree":  "612de7c1bea684b87cd434569f1b4c70558041ab"
                      },
-    "successor":  null,
+    "successor":  {
+                      "commit":  "a26bc1d6ebbec2423a04571336fa606c2847d84e",
+                      "tree":  "6b35c38ced8c9b0cd3586a2eb884510b29bdce1d"
+                  },
     "manifests":  {
                       "original42":  {
                                          "manifest":  "C:\\Users\\Laszlos\\source\\repos\\Solo\\dogwood-sharp-pub-qual-01\\SHA256SUMS.txt",
@@ -39,11 +42,16 @@
                       "historical27AtReviewedHead":  {
                                                          "commit":  "141f85e948da6298d479fb843901b88343de1967",
                                                          "entries":  27,
-                                                         "failures":  [
-                                                                          "hash mismatch at 141f85e948da6298d479fb843901b88343de1967 : docs/reviews/dogwood-sharp-pub-prep-01/README.md",
-                                                                          "hash mismatch at 141f85e948da6298d479fb843901b88343de1967 : docs/reviews/dogwood-sharp-pub-prep-01/publication-workflow.lock.json"
-                                                                      ],
-                                                         "passed":  false
+                                                         "matched":  25,
+                                                         "expectedSupersessions":  [
+                                                                                       "README.md",
+                                                                                       "publication-workflow.lock.json"
+                                                                                   ],
+                                                         "expectedSupersessionCount":  2,
+                                                         "unexpectedFailures":  [
+
+                                                                                ],
+                                                         "passed":  true
                                                      },
                       "workflowLock":  {
                                            "entries":  18,
@@ -201,7 +209,355 @@
     "changedFiles":  [
                          {
                              "status":  "M",
+                             "path":  "docs/release-operations.md"
+                         },
+                         {
+                             "status":  "M",
                              "path":  "docs/reviews/dogwood-sharp-pub-prep-01/publication-workflow.lock.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/SYMBOL-RECOVERY-DECISION-MATRIX.md"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/archive-evidence/accepted-original-self-match.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/archive-evidence/duplicate-entry-refused.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/archive-evidence/incorrect-identity-refused.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/archive-evidence/invalid-signature-refused.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/archive-evidence/missing-entry-refused.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/archive-evidence/modified-entry-refused.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/archive-evidence/unexpected-entry-refused.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/archive-evidence/unexpected-signing-content-refused.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/archive-evidence/unsafe-path-refused.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/archive-evidence/untrusted-signature-refused.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/archive-evidence/valid-repository-signing-transformation.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/github-journal-evidence/github-journal-refuses-concurrent-write.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/github-journal-evidence/github-journal-write-ahead-and-readback.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/identity-verification.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/journal-evidence/complete-four-operation-state.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/journal-evidence/journal-initialization-binds-inventory.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/journal-evidence/journal-initialization-idempotent.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/journal-evidence/journal-refuses-dry-run-authorization.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/journal-evidence/partial-sequence-refused.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/producer-19.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/producer-19.log"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/producer-archive.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/producer-archive.log"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/producer-github-journal.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/producer-github-journal.log"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/producer-input-safety.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/producer-journal.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/producer-journal.log"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/producer-recovery.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/producer-recovery.log"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/recovery-evidence/adapter-refused-before-core-verified.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/recovery-evidence/conflicting-package-becomes-visible.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/recovery-evidence/delayed-indexing-becomes-visible.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/recovery-evidence/genuine-first-publication-four-operations.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/recovery-evidence/http-404-after-ambiguous-attempt-holds.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/recovery-evidence/inconsistent-journal-refuses.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/recovery-evidence/matching-package-becomes-visible-during-reconciliation.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/recovery-evidence/operation-3-response-lost-recovers.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/recovery-evidence/operation-4-symbol-indexing-pending.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/recovery-evidence/registry-reset-is-not-absence.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/recovery-evidence/registry-status429-is-not-absence.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/recovery-evidence/registry-status503-is-not-absence.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/recovery-evidence/resume-after-completed-publication.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/recovery-evidence/runner-terminated-during-publication.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/recovery-evidence/symbol-first-publication-verified.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/recovery-evidence/symbols-accepted.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/recovery-evidence/symbols-available-and-verified.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/recovery-evidence/symbols-inconsistent-conflict.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/recovery-evidence/symbols-outcome-unknown.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/recovery-evidence/upload-accepted-response-lost.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/recovery-evidence/upload-interrupted-before-response-no-auto-retry.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/reproduction/PartialSymbolProbe-Derived.ps1"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/reproduction/baseline-partial-symbol-probe.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/reproduction/journal-comparison.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/reproduction/successor-original-probe.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/reproduction/successor-partial-symbol-probe.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/symbol-recovery-controls.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/symbol-recovery-controls.log"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/symbol-recovery-evidence/DogwoodSharp-all-absent-no-prior-attempt-initial-upload-authorized.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/symbol-recovery-evidence/DogwoodSharp-all-absent-prior-attempt-holds.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/symbol-recovery-evidence/DogwoodSharp-all-lookups-unavailable-holds.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/symbol-recovery-evidence/DogwoodSharp-all-matching-verified-no-transport.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/symbol-recovery-evidence/DogwoodSharp-inconsistent-journal-refuses-transport.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/symbol-recovery-evidence/DogwoodSharp-mixed-matching-and-unavailable-holds.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/symbol-recovery-evidence/DogwoodSharp-partial-net10-only-holds-no-transport-no-attempt.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/symbol-recovery-evidence/DogwoodSharp-partial-net8-only-holds.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/symbol-recovery-evidence/DogwoodSharp-partial-with-accepted-prior-upload-holds.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/symbol-recovery-evidence/DogwoodSharp-partial-with-ambiguous-prior-attempt-holds.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/symbol-recovery-evidence/DogwoodSharp-recorded-partial-hold-blocks-later-upload.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/symbol-recovery-evidence/DogwoodSharp-symbol-conflict-refuses.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/symbol-recovery-evidence/DogwoodSharp.CedarSharp-all-absent-no-prior-attempt-initial-upload-authorized.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/symbol-recovery-evidence/DogwoodSharp.CedarSharp-all-absent-prior-attempt-holds.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/symbol-recovery-evidence/DogwoodSharp.CedarSharp-all-lookups-unavailable-holds.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/symbol-recovery-evidence/DogwoodSharp.CedarSharp-all-matching-verified-no-transport.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/symbol-recovery-evidence/DogwoodSharp.CedarSharp-inconsistent-journal-refuses-transport.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/symbol-recovery-evidence/DogwoodSharp.CedarSharp-mixed-matching-and-unavailable-holds.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/symbol-recovery-evidence/DogwoodSharp.CedarSharp-partial-net10-only-holds-no-transport-no-attempt.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/symbol-recovery-evidence/DogwoodSharp.CedarSharp-partial-net8-only-holds.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/symbol-recovery-evidence/DogwoodSharp.CedarSharp-partial-with-accepted-prior-upload-holds.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/symbol-recovery-evidence/DogwoodSharp.CedarSharp-partial-with-ambiguous-prior-attempt-holds.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/symbol-recovery-evidence/DogwoodSharp.CedarSharp-recorded-partial-hold-blocks-later-upload.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/symbol-recovery-evidence/DogwoodSharp.CedarSharp-symbol-conflict-refuses.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/symbol-recovery-evidence/synthetic-mixed-matching-conflicting-and-absent-refuses.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/symbol-recovery-evidence/synthetic-n-minus-one-partial-holds.json"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/symbol-recovery-evidence/synthetic-one-of-3-partial-holds.json"
                          },
                          {
                              "status":  "M",
@@ -214,6 +570,10 @@
                          {
                              "status":  "M",
                              "path":  "scripts/publication/tests/Mock-PublicationRegistry.ps1"
+                         },
+                         {
+                             "status":  "A",
+                             "path":  "scripts/publication/tests/Test-PublicationSymbolRecovery.ps1"
                          }
                      ]
 }

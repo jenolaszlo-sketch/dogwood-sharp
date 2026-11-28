@@ -1,0 +1,183 @@
+{
+    "schemaVersion":  1,
+    "commission":  "DOGWOOD-SHARP-PUB-REMED-01-R1",
+    "recordedAtUtc":  "2026-11-28T19:47:37.1035620Z",
+    "run":  {
+                "runId":  46182737860,
+                "attempt":  1,
+                "event":  "workflow_dispatch",
+                "workflowName":  "Exact-artifact NuGet publication",
+                "headSha":  "a26bc1d6ebbec2423a04571336fa606c2847d84e",
+                "status":  "completed",
+                "conclusion":  "success",
+                "url":  "https://github.com/jenolaszlo-sketch/dogwood-sharp/actions/runs/46182737860",
+                "createdAt":  "2026-11-28T19:44:28Z"
+            },
+    "jobs":  [
+                 {
+                     "name":  "Verify exact publication plan",
+                     "databaseId":  141095749475,
+                     "conclusion":  "success",
+                     "stepCount":  14,
+                     "steps":  [
+                                   {
+                                       "number":  1,
+                                       "name":  "Set up job",
+                                       "conclusion":  "success"
+                                   },
+                                   {
+                                       "number":  2,
+                                       "name":  "Checkout at the invoked revision",
+                                       "conclusion":  "success"
+                                   },
+                                   {
+                                       "number":  3,
+                                       "name":  "Validate workflow inputs as inert data",
+                                       "conclusion":  "success"
+                                   },
+                                   {
+                                       "number":  4,
+                                       "name":  "Test workflow input handling",
+                                       "conclusion":  "success"
+                                   },
+                                   {
+                                       "number":  5,
+                                       "name":  "Require canonical main ref",
+                                       "conclusion":  "success"
+                                   },
+                                   {
+                                       "number":  6,
+                                       "name":  "Verify publication workflow revision lock",
+                                       "conclusion":  "success"
+                                   },
+                                   {
+                                       "number":  7,
+                                       "name":  "Require NUGET_USER for live publication",
+                                       "conclusion":  "skipped"
+                                   },
+                                   {
+                                       "number":  8,
+                                       "name":  "Fetch source run metadata",
+                                       "conclusion":  "success"
+                                   },
+                                   {
+                                       "number":  9,
+                                       "name":  "Download exact source artifact",
+                                       "conclusion":  "success"
+                                   },
+                                   {
+                                       "number":  10,
+                                       "name":  "Select authorization record",
+                                       "conclusion":  "success"
+                                   },
+                                   {
+                                       "number":  11,
+                                       "name":  "Verify exact publication plan",
+                                       "conclusion":  "success"
+                                   },
+                                   {
+                                       "number":  12,
+                                       "name":  "Upload publication plan",
+                                       "conclusion":  "success"
+                                   },
+                                   {
+                                       "number":  24,
+                                       "name":  "Post Checkout at the invoked revision",
+                                       "conclusion":  "success"
+                                   },
+                                   {
+                                       "number":  25,
+                                       "name":  "Complete job",
+                                       "conclusion":  "success"
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "Publish exact authorized artifacts",
+                     "databaseId":  141095854481,
+                     "conclusion":  "skipped",
+                     "stepCount":  0,
+                     "steps":  [
+
+                               ]
+                 }
+             ],
+    "publishJob":  {
+                       "name":  "Publish exact authorized artifacts",
+                       "conclusion":  "skipped",
+                       "stepCount":  0
+                   },
+    "plan":  {
+                 "artifactName":  "publication-plan",
+                 "artifactId":  15278515873,
+                 "artifactDigest":  "sha256:83d93b3a053b7e8a7092655d57846ff4ea4974f4a2f4c78d0f4501796eb5c016",
+                 "downloadedPlanSha256":  "4212a5ed814da84a8750b81498e1d03737f4706048bc85e981f27b5f815ead01",
+                 "downloadedSourceMetadataSha256":  "94d718069672ebb9b3ebc24354f0d07878260939a4e66b96fb6d9d0d52138122",
+                 "dryRun":  true,
+                 "credentialsRequested":  false,
+                 "uploadPerformed":  false,
+                 "rebuilt":  false,
+                 "repacked":  false,
+                 "authorizationScope":  "dry-run",
+                 "authorizationId":  "DOGWOOD-SHARP-PUB-PREP-01-DRY-RUN-1",
+                 "releaseCandidate":  "58b0a3332391d85cdf19fd7b794d79516d2ecdfe",
+                 "sourceRunId":  46053558029,
+                 "sourceRunAttempt":  1,
+                 "sourceArtifactId":  15226757191,
+                 "sourceArtifactDigest":  "sha256:86df4ea69bd39c5ad798b8cd34bc5d32b6dfed1436f85bdad37269f0772ec6ad",
+                 "destination":  "https://api.nuget.org/v3/index.json",
+                 "environment":  "nuget-publication",
+                 "inventoryId":  "DOGWOOD-SHARP-PUB-PREP-01-INVENTORY-1",
+                 "inventorySha256":  "524819fcea620889e45e62c5645a11fec0c8a01a7062973dd8c80bd3901bf252",
+                 "packageHashes":  [
+                                       {
+                                           "file":  "DogwoodSharp.0.1.0-preview.1.nupkg",
+                                           "sha256":  "384e013a236bfcb9b761a92ff861f0df54b2e8a736a5f2c1fb778268307b1911",
+                                           "size":  18772211
+                                       },
+                                       {
+                                           "file":  "DogwoodSharp.0.1.0-preview.1.snupkg",
+                                           "sha256":  "e35ae30ef409b44402f32361dcec800a57b7499cd610e2345773d6adafbad563",
+                                           "size":  26896
+                                       },
+                                       {
+                                           "file":  "DogwoodSharp.CedarSharp.0.1.0-experimental.1.nupkg",
+                                           "sha256":  "3d882e6be062ed998cf05e485b06dee4868819785e22fdf702d5050ba306daa4",
+                                           "size":  53207
+                                       },
+                                       {
+                                           "file":  "DogwoodSharp.CedarSharp.0.1.0-experimental.1.snupkg",
+                                           "sha256":  "49cefe0d69af687659c60decb141c56a1773b0583784586cd3ee09e5ea1803fd",
+                                           "size":  23593
+                                       }
+                                   ]
+             },
+    "logScan":  {
+                    "logLineCount":  411,
+                    "forbiddenPatternCounts":  {
+                                                   "nuget push":  0,
+                                                   "dotnet nuget push":  0,
+                                                   "NuGet/login":  0,
+                                                   "getIDToken":  0,
+                                                   "core.getIDToken":  0,
+                                                   "OIDC":  0,
+                                                   "NUGET_USER":  0,
+                                                   "api-key":  0,
+                                                   "apikey":  0,
+                                                   "dotnet nuget delete":  0,
+                                                   "dotnet nuget remove":  0
+                                               },
+                    "uploadMentionCount":  44,
+                    "nonArtifactUploadMentionCount":  0,
+                    "nonArtifactUploadMentions":  [
+
+                                                  ]
+                },
+    "observations":  [
+                         "The publish job was skipped with zero steps; no credential-bearing step executed.",
+                         "No OIDC token request and no NuGet login or push appear in the hosted log.",
+                         "Every \"upload\" mention in the hosted log belongs to the Actions publication-plan artifact upload.",
+                         "The plan records dryRun=true, credentialsRequested=false, uploadPerformed=false, rebuilt=false, repacked=false.",
+                         "The plan records the four accepted artifact hashes; no artifact was rebuilt, repacked or re-signed."
+                     ]
+}
