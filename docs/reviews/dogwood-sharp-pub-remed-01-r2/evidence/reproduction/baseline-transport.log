@@ -1,0 +1,1 @@
+nuget push D:\dogwood-sharp-qual-r2-work\baseline-tree\docs\reviews\dogwood-sharp-pub-prep-01\artifacts\DogwoodSharp.0.1.0-preview.1.snupkg --source https://api.nuget.org/v3/index.json

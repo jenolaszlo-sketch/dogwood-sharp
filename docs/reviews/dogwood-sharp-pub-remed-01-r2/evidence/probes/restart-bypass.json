@@ -1,0 +1,33 @@
+{
+    "probe":  "restart-bypass-after-recorded-partial-hold",
+    "repositoryHead":  "2828c84d79ed5eb01ce84a4b42e027903a489a1d",
+    "premise":  "journal already records a partial-availability manual reconciliation for the symbol operation; every expected PDB is now absent",
+    "beforeManual":  true,
+    "beforeEvents":  [
+                         "reconciliation-observed",
+                         "manual-reconciliation-required",
+                         "reconciliation-observed"
+                     ],
+    "afterEvents":  [
+                        "reconciliation-observed",
+                        "manual-reconciliation-required",
+                        "reconciliation-observed"
+                    ],
+    "newEvents":  [
+
+                  ],
+    "attemptAdded":  false,
+    "acceptedAdded":  false,
+    "processExitCode":  1,
+    "stdout":  "",
+    "stderr":  "PUBLICATION_OPERATION_REFUSED: Operation 2 is recorded as requiring owner reconciliation.",
+    "transportInvocationCount":  0,
+    "transportCommands":  [
+
+                          ],
+    "journalValid":  true,
+    "operationState":  "symbol-state-requires-manual-reconciliation",
+    "operationEvent":  "reconciliation-observed",
+    "expectedSafeBehaviour":  "refuse; no transport; no attempt-initiated; no upload-accepted",
+    "observedSafeBehaviour":  true
+}

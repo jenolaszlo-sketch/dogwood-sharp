@@ -1,0 +1,80 @@
+{
+    "first":  {
+                  "name":  "DogwoodSharp.CedarSharp-a12-first",
+                  "order":  4,
+                  "exitCode":  2,
+                  "stdout":  "PUBLICATION_OPERATION=4 HOLD=symbol-state-requires-manual-reconciliation",
+                  "stderr":  ""
+              },
+    "second":  {
+                   "name":  "DogwoodSharp.CedarSharp-a12-second",
+                   "order":  4,
+                   "exitCode":  1,
+                   "stdout":  "",
+                   "stderr":  "PUBLICATION_OPERATION_REFUSED: Operation 4 is recorded as requiring owner reconciliation."
+               },
+    "operationEvents":  [
+                            "reconciliation-observed",
+                            "manual-reconciliation-required",
+                            "reconciliation-observed"
+                        ],
+    "journal":  {
+                    "valid":  true,
+                    "error":  null,
+                    "records":  7,
+                    "lastEvent":  "reconciliation-observed",
+                    "operations":  [
+                                       {
+                                           "order":  1,
+                                           "file":  "DogwoodSharp.0.1.0-preview.1.nupkg",
+                                           "state":  null,
+                                           "event":  null,
+                                           "attemptPending":  false,
+                                           "verified":  false,
+                                           "conflict":  false,
+                                           "manual":  false,
+                                           "hasAttempt":  false,
+                                           "accepted":  false
+                                       },
+                                       {
+                                           "order":  2,
+                                           "file":  "DogwoodSharp.0.1.0-preview.1.snupkg",
+                                           "state":  null,
+                                           "event":  null,
+                                           "attemptPending":  false,
+                                           "verified":  false,
+                                           "conflict":  false,
+                                           "manual":  false,
+                                           "hasAttempt":  false,
+                                           "accepted":  false
+                                       },
+                                       {
+                                           "order":  3,
+                                           "file":  "DogwoodSharp.CedarSharp.0.1.0-experimental.1.nupkg",
+                                           "state":  "published-and-verified-matching",
+                                           "event":  "published-verified",
+                                           "attemptPending":  false,
+                                           "verified":  true,
+                                           "conflict":  false,
+                                           "manual":  false,
+                                           "hasAttempt":  true,
+                                           "accepted":  true
+                                       },
+                                       {
+                                           "order":  4,
+                                           "file":  "DogwoodSharp.CedarSharp.0.1.0-experimental.1.snupkg",
+                                           "state":  "symbol-state-requires-manual-reconciliation",
+                                           "event":  "reconciliation-observed",
+                                           "attemptPending":  false,
+                                           "verified":  false,
+                                           "conflict":  false,
+                                           "manual":  true,
+                                           "hasAttempt":  false,
+                                           "accepted":  false
+                                       }
+                                   ]
+                },
+    "transport":  [
+
+                  ]
+}

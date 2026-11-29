@@ -1,0 +1,17 @@
+{
+    "label":  "successor-original-probe",
+    "probePath":  "C:\\Users\\Laszlos\\source\\repos\\Solo\\dogwood-sharp-pub-qual-01-r1\\probes\\PartialSymbolProbe.ps1",
+    "repositoryRoot":  "D:\\projects\\dogwood-sharp",
+    "repositoryHead":  "2828c84d79ed5eb01ce84a4b42e027903a489a1d",
+    "startedAtUtc":  "2026-11-29T18:25:00.4422263Z",
+    "elapsedSeconds":  23.19,
+    "timedOut":  false,
+    "exitCode":  null,
+    "jsonArtifactWritten":  true,
+    "transportInvocationCount":  0,
+    "transportCommands":  [
+
+                          ],
+    "journalRecordCount":  7,
+    "operationStdout":  "PUBLICATION_OPERATION=2 HOLD=symbol-state-requires-manual-reconciliation"
+}

@@ -1,0 +1,17 @@
+{
+    "label":  "baseline-original-probe",
+    "probePath":  "C:\\Users\\Laszlos\\source\\repos\\Solo\\dogwood-sharp-pub-qual-01-r1\\probes\\PartialSymbolProbe.ps1",
+    "repositoryRoot":  "D:\\dogwood-sharp-qual-r2-work\\baseline-tree",
+    "repositoryHead":  "141f85e948da6298d479fb843901b88343de1967",
+    "startedAtUtc":  "2026-11-29T18:20:54.7931515Z",
+    "elapsedSeconds":  240.27,
+    "timedOut":  true,
+    "exitCode":  null,
+    "jsonArtifactWritten":  false,
+    "transportInvocationCount":  1,
+    "transportCommands":  [
+                              "nuget push D:\\dogwood-sharp-qual-r2-work\\baseline-tree\\docs\\reviews\\dogwood-sharp-pub-prep-01\\artifacts\\DogwoodSharp.0.1.0-preview.1.snupkg --source https://api.nuget.org/v3/index.json"
+                          ],
+    "journalRecordCount":  8,
+    "operationStdout":  "PUBLICATION_OPERATION=2 TRANSPORT=symbols FILE=DogwoodSharp.0.1.0-preview.1.snupkg\nPUBLICATION_OPERATION=2 INCOMPLETE=symbol-indexing-pending"
+}

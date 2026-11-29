@@ -1,0 +1,18 @@
+{
+    "probe":  "all-absent-no-prior-attempt-initial-upload-authorized",
+    "repositoryHead":  "2828c84d79ed5eb01ce84a4b42e027903a489a1d",
+    "premise":  "fresh consistent journal, no durable attempt for the symbol operation, every expected PDB absent",
+    "processExitCode":  0,
+    "stdout":  "PUBLICATION_OPERATION=2 TRANSPORT=symbols FILE=DogwoodSharp.0.1.0-preview.1.snupkg\nPUBLICATION_OPERATION=2 VERIFIED=DogwoodSharp.0.1.0-preview.1.snupkg",
+    "stderr":  "",
+    "transportInvocationCount":  1,
+    "transportCommands":  [
+                              "nuget push D:\\projects\\dogwood-sharp\\docs\\reviews\\dogwood-sharp-pub-prep-01\\artifacts\\DogwoodSharp.0.1.0-preview.1.snupkg --source https://api.nuget.org/v3/index.json"
+                          ],
+    "journalValid":  true,
+    "operationState":  "symbols-available-and-verified",
+    "operationEvent":  "symbols-verified",
+    "attemptRecorded":  true,
+    "expectedSafeBehaviour":  "exactly one transport invocation of the symbol package",
+    "observedSafeBehaviour":  true
+}

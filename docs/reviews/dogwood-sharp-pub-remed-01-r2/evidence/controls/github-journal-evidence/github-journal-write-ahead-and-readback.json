@@ -1,0 +1,16 @@
+{
+    "result":  {
+                   "refCreated":  true,
+                   "postCount":  1,
+                   "putCount":  2,
+                   "valid":  true,
+                   "records":  2,
+                   "lastEvent":  "attempt-initiated",
+                   "bindingValid":  true,
+                   "initHash":  "577cc20957ce24ed9106b3f495d4d0512184a50deb3103064b19b29e192790aa",
+                   "attemptHash":  "be741c5512449d345127c4853ca443f6489312df0761a98f1f65d17637ab39bd",
+                   "contentLength":  1766,
+                   "concurrentWriteRefused":  true
+               },
+    "stderr":  ""
+}

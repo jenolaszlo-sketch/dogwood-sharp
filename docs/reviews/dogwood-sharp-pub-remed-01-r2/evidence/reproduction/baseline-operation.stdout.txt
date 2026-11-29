@@ -1,0 +1,2 @@
+PUBLICATION_OPERATION=2 TRANSPORT=symbols FILE=DogwoodSharp.0.1.0-preview.1.snupkg
+PUBLICATION_OPERATION=2 INCOMPLETE=symbol-indexing-pending

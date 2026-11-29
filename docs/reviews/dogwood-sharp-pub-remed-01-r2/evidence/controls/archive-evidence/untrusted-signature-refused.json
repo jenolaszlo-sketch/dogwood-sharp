@@ -1,0 +1,59 @@
+{
+    "result":  {
+                   "name":  "untrusted-signature",
+                   "exitCode":  1,
+                   "reportWritten":  true,
+                   "stdout":  "PACKAGE DogwoodSharp.RemTestFixture 1.0.0 published-conflicting refuse",
+                   "stderr":  "PUBLICATION_RECONCILIATION_REFUSED: Publication conflicts: DogwoodSharp.RemTestFixture/1.0.0: repository signature verification failed",
+                   "report":  {
+                                  "schemaVersion":  2,
+                                  "destination":  "https://api.nuget.org/v3/index.json",
+                                  "offlineFeedDirectory":  "C:\\Windows\\TEMP\\dogwoodsharp-untrusted-fixture-8e497a3f97cc456a979b58a873407790\\feed",
+                                  "stateModelVersion":  1,
+                                  "journal":  {
+                                                  "configured":  false,
+                                                  "valid":  false,
+                                                  "error":  null
+                                              },
+                                  "packages":  [
+                                                   {
+                                                       "file":  "DogwoodSharp.RemTestFixture.1.0.0.nupkg",
+                                                       "id":  "DogwoodSharp.RemTestFixture",
+                                                       "version":  "1.0.0",
+                                                       "acceptedUploadSha256":  "27a03f0bf53211f6960e4fb6a10909fb56afdeda1bb8cbfa65d09b67dc89c51c",
+                                                       "publicDownloadedSha256":  "20f3572ee9705644c51b2e132c1d0682a4e60aeaed33cf6145174dd6d8e076e0",
+                                                       "payloadMatches":  true,
+                                                       "payloadMismatches":  {
+
+                                                                             },
+                                                       "publicHasRepositorySignature":  true,
+                                                       "repositorySignature":  {
+                                                                                   "verified":  false,
+                                                                                   "repository":  false,
+                                                                                   "mode":  "dotnet-nuget-verify-all",
+                                                                                   "exitCode":  1,
+                                                                                   "output":  "Verifying DogwoodSharp.RemTestFixture.1.0.0\nContent hash: rpmUfL5+/o+opmLTnTI5oXHVbkv/oOO1g4yxKyxh+QdfgjXjRtaYrnz4oZ0hDeQ9hlcFmrJp30vdrT+zHLpVRw==\n\nSignature type: Author\n  Subject Name: CN=DogwoodSharp Remediation Untrusted Fixture\n  SHA256 hash: 40B2C51EFB7B6D3E2FFBF381CB8B39D6E54536037BC9BB260BA1845A95FA2FB9\n  Valid from: 11/29/2026 7:22:59 PM to 11/29/2027 7:32:58 PM\n\nerror: NU3018: The author primary signature\u0027s signing certificate is not trusted by the trust provider.\nwarn : NU3027: The signature should be timestamped to enable long-term signature validity after the certificate has expired.\n\nPackage signature validation failed."
+                                                                               },
+                                                       "httpStatus":  200,
+                                                       "pollAttempts":  0,
+                                                       "status":  "published-conflicting",
+                                                       "action":  "refuse",
+                                                       "priorAttempt":  false,
+                                                       "detail":  null
+                                                   }
+                                               ],
+                                  "symbols":  [
+
+                                              ],
+                                  "conflicts":  [
+                                                    "DogwoodSharp.RemTestFixture/1.0.0: repository signature verification failed"
+                                                ],
+                                  "holds":  [
+
+                                            ],
+                                  "result":  "conflict"
+                              },
+                   "reportPath":  "D:\\projects\\dogwood-sharp\\artifacts\\publication-archive-controls\\78c62ae294eb43628864681e4db9cf21\\untrusted-signature\\report.json"
+               },
+    "certificateSha256":  "40B2C51EFB7B6D3E2FFBF381CB8B39D6E54536037BC9BB260BA1845A95FA2FB9"
+}

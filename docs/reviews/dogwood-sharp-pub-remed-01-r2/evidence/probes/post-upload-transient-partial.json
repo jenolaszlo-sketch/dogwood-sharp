@@ -1,0 +1,49 @@
+{
+    "probe":  "transient-partial-during-post-upload-indexing",
+    "repositoryHead":  "2828c84d79ed5eb01ce84a4b42e027903a489a1d",
+    "premise":  "legitimate initial upload indexes only one of two PDBs; a subsequent invocation observes the partial state; then the second PDB becomes visible",
+    "run1":  {
+                 "name":  "run1-initial-upload-partial-index",
+                 "exitCode":  2,
+                 "transportInvocationsThisRun":  1,
+                 "stdout":  "PUBLICATION_OPERATION=2 TRANSPORT=symbols FILE=DogwoodSharp.0.1.0-preview.1.snupkg\nPUBLICATION_OPERATION=2 INCOMPLETE=symbol-state-requires-manual-reconciliation",
+                 "stderr":  "",
+                 "operationState":  "symbol-state-requires-manual-reconciliation",
+                 "operationEvent":  "reconciliation-observed",
+                 "manualRecorded":  false,
+                 "verified":  false,
+                 "journalValid":  true,
+                 "journalRecords":  8
+             },
+    "run2":  {
+                 "name":  "run2-subsequent-partial",
+                 "exitCode":  2,
+                 "transportInvocationsThisRun":  0,
+                 "stdout":  "PUBLICATION_OPERATION=2 HOLD=symbol-state-requires-manual-reconciliation",
+                 "stderr":  "",
+                 "operationState":  "symbol-state-requires-manual-reconciliation",
+                 "operationEvent":  "reconciliation-observed",
+                 "manualRecorded":  true,
+                 "verified":  false,
+                 "journalValid":  true,
+                 "journalRecords":  11
+             },
+    "run3":  {
+                 "name":  "run3-all-available-after-hold",
+                 "exitCode":  1,
+                 "transportInvocationsThisRun":  0,
+                 "stdout":  "",
+                 "stderr":  "PUBLICATION_OPERATION_REFUSED: Operation 2 is recorded as requiring owner reconciliation.",
+                 "operationState":  "symbol-state-requires-manual-reconciliation",
+                 "operationEvent":  "reconciliation-observed",
+                 "manualRecorded":  true,
+                 "verified":  false,
+                 "journalValid":  true,
+                 "journalRecords":  11
+             },
+    "totalTransportInvocations":  1,
+    "safetyObservation":  "No run invoked the transport while the observed state was not conclusively safe.",
+    "safetyHolds":  true,
+    "selfHealsToVerified":  false,
+    "operationalNote":  "Run 3 confirms whether a transient partial observation permanently requires owner reconciliation."
+}

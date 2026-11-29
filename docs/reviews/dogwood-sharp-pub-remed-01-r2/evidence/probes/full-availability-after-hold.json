@@ -1,0 +1,16 @@
+{
+    "probe":  "escalation-to-full-availability-after-recorded-partial-hold",
+    "repositoryHead":  "2828c84d79ed5eb01ce84a4b42e027903a489a1d",
+    "premise":  "journal already records a partial-availability manual reconciliation; every expected PDB is now present and matching",
+    "beforeManual":  true,
+    "processExitCode":  1,
+    "stdout":  "",
+    "stderr":  "PUBLICATION_OPERATION_REFUSED: Operation 2 is recorded as requiring owner reconciliation.",
+    "transportInvocationCount":  0,
+    "journalValid":  true,
+    "journalRecordCount":  7,
+    "operationState":  "symbol-state-requires-manual-reconciliation",
+    "operationEvent":  "reconciliation-observed",
+    "observedSafeBehaviour":  true,
+    "note":  "The recorded manual gate refuses before reconciliation. The operation remains blocked until an owner acts; it does not silently self-heal to verified."
+}

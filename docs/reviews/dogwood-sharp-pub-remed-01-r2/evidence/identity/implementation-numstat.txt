@@ -1,0 +1,6 @@
+12	2	docs/release-operations.md
+2	2	docs/reviews/dogwood-sharp-pub-prep-01/publication-workflow.lock.json
+11	0	scripts/publication/Invoke-PublicationOperation.ps1
+15	0	scripts/publication/Reconcile-Publication.ps1
+13	1	scripts/publication/tests/Mock-PublicationRegistry.ps1
+767	0	scripts/publication/tests/Test-PublicationSymbolRecovery.ps1

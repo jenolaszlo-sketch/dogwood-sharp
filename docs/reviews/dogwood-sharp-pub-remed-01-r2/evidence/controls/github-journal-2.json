@@ -1,0 +1,22 @@
+{
+    "schemaVersion":  1,
+    "commission":  "DOGWOOD-SHARP-PUB-REMED-01",
+    "executedAtUtc":  "2026-11-29T18:37:57.6719133Z",
+    "total":  2,
+    "passed":  2,
+    "failed":  0,
+    "controls":  [
+                     {
+                         "name":  "github-journal-write-ahead-and-readback",
+                         "passed":  true,
+                         "detail":  "exit=0 result={\"refCreated\":true,\"postCount\":1,\"putCount\":2,\"valid\":true,\"records\":2,\"lastEvent\":\"attempt-initiated\",\"bindingValid\":true,\"initHash\":\"577cc20957ce24ed9106b3f495d4d0512184a50deb3103064b19b29e192790aa\",\"attemptHash\":\"be741c5512449d345127c4853ca443f6489312df0761a98f1f65d17637ab39bd\",\"contentLength\":1766,\"concurrentWriteRefused\":true}",
+                         "evidenceFile":  "D:\\dogwood-sharp-qual-r2-work\\controls\\github-journal-evidence\\github-journal-write-ahead-and-readback.json"
+                     },
+                     {
+                         "name":  "github-journal-refuses-concurrent-write",
+                         "passed":  true,
+                         "detail":  "concurrentRefused=True",
+                         "evidenceFile":  "D:\\dogwood-sharp-qual-r2-work\\controls\\github-journal-evidence\\github-journal-refuses-concurrent-write.json"
+                     }
+                 ]
+}

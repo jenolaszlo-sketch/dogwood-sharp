@@ -1,0 +1,18 @@
+{
+    "result":  {
+                   "name":  "synthetic-b1",
+                   "order":  2,
+                   "exitCode":  2,
+                   "stdout":  "PUBLICATION_OPERATION=2 HOLD=symbol-state-requires-manual-reconciliation",
+                   "stderr":  ""
+               },
+    "transport":  [
+
+                  ],
+    "expectedPdbCount":  3,
+    "operationEvents":  [
+                            "reconciliation-observed",
+                            "manual-reconciliation-required",
+                            "reconciliation-observed"
+                        ]
+}

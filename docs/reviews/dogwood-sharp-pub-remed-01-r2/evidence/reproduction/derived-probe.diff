@@ -1,0 +1,56 @@
+﻿diff --git "a/C:\\Users\\Laszlos\\source\\repos\\Solo\\dogwood-sharp-pub-qual-01-r1\\probes\\PartialSymbolProbe.ps1" "b/D:\\projects\\dogwood-sharp\\docs\\reviews\\dogwood-sharp-pub-remed-01-r1\\evidence\\reproduction\\PartialSymbolProbe-Derived.ps1"
+index 201a001..4b1d9a3 100644
+--- "a/C:\\Users\\Laszlos\\source\\repos\\Solo\\dogwood-sharp-pub-qual-01-r1\\probes\\PartialSymbolProbe.ps1"
++++ "b/D:\\projects\\dogwood-sharp\\docs\\reviews\\dogwood-sharp-pub-remed-01-r1\\evidence\\reproduction\\PartialSymbolProbe-Derived.ps1"
+@@ -1,8 +1,40 @@
++# PartialSymbolProbe-Derived.ps1
++#
++# Derived from the preserved independent R1 reproducer:
++#   C:\Users\Laszlos\source\repos\Solo\dogwood-sharp-pub-qual-01-r1\probes\PartialSymbolProbe.ps1
++#
++# The preserved original probe is NOT modified. This derived copy differs from it
++# by exactly one behavioural edit, plus a defaulted output path:
++#
++#   1. RESULT-SERIALIZATION ONLY. The original collects the transport log with
++#      `@(Get-Content $transportLog | Where-Object { $_.Trim().Length -gt 0 })`.
++#      In Windows PowerShell 5.1 those objects are ETS-augmented strings that
++#      carry PSPath / PSParentPath / PSChildName / PSDrive / PSProvider note
++#      properties. PSProvider holds the live provider instance, which holds the
++#      session state, which holds the pipeline, so `ConvertTo-Json` on that
++#      object graph does not terminate on this host. The derived copy adds
++#      `| ForEach-Object { [string]$_ }`, which projects the plain string
++#      before serialization. Nothing about the observation of the publication
++#      operation, the journal, the mock registry or the transport is changed.
++#   2. The default `-OutputPath` is redirected away from the preserved R1
++#      package so that the preserved package is never written to.
++#
++# The edit is a harness/serialization change only. It cannot change the
++# classified symbol state, the transport invocation count, the journal
++# sequence, or the exit code, because those values are captured before the
++# serialization step and are unaffected by it.
++#
++# Observed consequence of the original defect: on the rejected baseline the
++# transport log contains one invocation, so the ETS-augmented array is
++# non-empty and the original probe hangs at its final JSON write. On the
++# successor the transport log is empty, so the original probe completes
++# unmodified. Both runs are recorded.
++
+ [CmdletBinding()]
+ param(
+     [string] $RepositoryRoot = 'D:\projects\dogwood-sharp',
+-    [string] $OutputPath = 'C:\Users\Laszlos\source\repos\Solo\dogwood-sharp-pub-qual-01-r1\evidence\partial-symbol-probe.json',
+-    [string] $WorkRoot = 'D:\dogwood-sharp-qual-r1-work\partial-symbol'
++    [string] $OutputPath = 'D:\dogwood-sharp-qual-r1-work\remed-01\derived-partial-symbol-probe.json',
++    [string] $WorkRoot = 'D:\dogwood-sharp-qual-r1-work\derived-partial-symbol'
+ )
+ 
+ $ErrorActionPreference = 'Stop'
+@@ -166,7 +198,7 @@ $stderrText = if (Test-Path $stderr) { [string] (Get-Content -Raw $stderr) } els
+ if ($null -eq $stdoutText) { $stdoutText = '' }
+ if ($null -eq $stderrText) { $stderrText = '' }
+ $transport = @()
+-if (Test-Path $transportLog) { $transport = @(Get-Content $transportLog | Where-Object { $_.Trim().Length -gt 0 }) }
++if (Test-Path $transportLog) { $transport = @(Get-Content $transportLog | Where-Object { $_.Trim().Length -gt 0 } | ForEach-Object { [string]$_ }) }
+ $journal = Read-PublicationJournal $store
+ $opState = Get-PublicationOperationJournalState $journal $stableSymbols.file
+ $result = [ordered]@{

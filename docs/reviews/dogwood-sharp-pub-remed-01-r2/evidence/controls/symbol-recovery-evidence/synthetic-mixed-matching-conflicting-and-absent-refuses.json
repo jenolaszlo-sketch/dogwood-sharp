@@ -1,0 +1,13 @@
+{
+    "result":  {
+                   "name":  "synthetic-b3",
+                   "order":  2,
+                   "exitCode":  1,
+                   "stdout":  "",
+                   "stderr":  "PUBLICATION_OPERATION_REFUSED: Operation 2 has a conflicting public state: Synthetic.ThreePdb.0.1.0-preview.1.snupkg"
+               },
+    "transport":  [
+
+                  ],
+    "expectedPdbCount":  3
+}

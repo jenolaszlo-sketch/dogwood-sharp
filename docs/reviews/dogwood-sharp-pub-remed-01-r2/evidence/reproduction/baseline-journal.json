@@ -1,0 +1,100 @@
+{
+    "journalPath":  "D:\\dogwood-sharp-qual-r2-work\\baseline\\partial-symbol\\journal.jsonl",
+    "valid":  true,
+    "error":  "",
+    "recordCount":  8,
+    "records":  [
+                    {
+                        "sequence":  1,
+                        "event":  "journal-initialized",
+                        "state":  "binding-verified",
+                        "operationOrder":  "",
+                        "operationKind":  "",
+                        "operationFile":  "",
+                        "attemptId":  ""
+                    },
+                    {
+                        "sequence":  2,
+                        "event":  "attempt-initiated",
+                        "state":  "publication-attempt-initiated",
+                        "operationOrder":  "1",
+                        "operationKind":  "package",
+                        "operationFile":  "DogwoodSharp.0.1.0-preview.1.nupkg",
+                        "attemptId":  "probe-seed"
+                    },
+                    {
+                        "sequence":  3,
+                        "event":  "upload-accepted",
+                        "state":  "accepted-by-publication-endpoint-but-not-yet-visible",
+                        "operationOrder":  "1",
+                        "operationKind":  "package",
+                        "operationFile":  "DogwoodSharp.0.1.0-preview.1.nupkg",
+                        "attemptId":  "probe-seed"
+                    },
+                    {
+                        "sequence":  4,
+                        "event":  "published-verified",
+                        "state":  "published-and-verified-matching",
+                        "operationOrder":  "1",
+                        "operationKind":  "package",
+                        "operationFile":  "DogwoodSharp.0.1.0-preview.1.nupkg",
+                        "attemptId":  "probe-seed"
+                    },
+                    {
+                        "sequence":  5,
+                        "event":  "reconciliation-observed",
+                        "state":  "published-and-verified-matching",
+                        "operationOrder":  "2",
+                        "operationKind":  "symbols",
+                        "operationFile":  "DogwoodSharp.0.1.0-preview.1.snupkg",
+                        "attemptId":  "--2-20261129192056"
+                    },
+                    {
+                        "sequence":  6,
+                        "event":  "attempt-initiated",
+                        "state":  "publication-attempt-initiated",
+                        "operationOrder":  "2",
+                        "operationKind":  "symbols",
+                        "operationFile":  "DogwoodSharp.0.1.0-preview.1.snupkg",
+                        "attemptId":  "--2-20261129192056"
+                    },
+                    {
+                        "sequence":  7,
+                        "event":  "upload-accepted",
+                        "state":  "accepted-by-publication-endpoint-but-not-yet-visible",
+                        "operationOrder":  "2",
+                        "operationKind":  "symbols",
+                        "operationFile":  "DogwoodSharp.0.1.0-preview.1.snupkg",
+                        "attemptId":  "--2-20261129192056"
+                    },
+                    {
+                        "sequence":  8,
+                        "event":  "reconciliation-observed",
+                        "state":  "symbol-indexing-pending",
+                        "operationOrder":  "2",
+                        "operationKind":  "symbols",
+                        "operationFile":  "DogwoodSharp.0.1.0-preview.1.snupkg",
+                        "attemptId":  "--2-20261129192056"
+                    }
+                ],
+    "events":  [
+                   "journal-initialized",
+                   "attempt-initiated",
+                   "upload-accepted",
+                   "published-verified",
+                   "reconciliation-observed",
+                   "attempt-initiated",
+                   "upload-accepted",
+                   "reconciliation-observed"
+               ],
+    "states":  [
+                   "binding-verified",
+                   "publication-attempt-initiated",
+                   "accepted-by-publication-endpoint-but-not-yet-visible",
+                   "published-and-verified-matching",
+                   "published-and-verified-matching",
+                   "publication-attempt-initiated",
+                   "accepted-by-publication-endpoint-but-not-yet-visible",
+                   "symbol-indexing-pending"
+               ]
+}

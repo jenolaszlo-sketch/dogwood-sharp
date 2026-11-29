@@ -1,0 +1,14 @@
+docs/reviews/dogwood-sharp-pub-remed-01-r1/R2-HANDOFF.md
+docs/reviews/dogwood-sharp-pub-remed-01-r1/README.md
+docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/hosted-dry-run.json
+docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/hosted/hosted-run.log
+docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/hosted/publication-plan.json
+docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/hosted/source-metadata.json
+docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/identity-verification.json
+docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/producer-19.log
+docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/producer-archive.json
+docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/producer-github-journal.json
+docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/producer-journal.json
+docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/producer-recovery.json
+docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/symbol-recovery-controls.json
+docs/reviews/dogwood-sharp-pub-remed-01-r1/manifest.sha256

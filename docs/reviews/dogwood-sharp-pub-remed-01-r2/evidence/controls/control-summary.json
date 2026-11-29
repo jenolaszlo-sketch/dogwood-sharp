@@ -1,0 +1,80 @@
+{
+    "repositoryRoot":  "D:\\projects\\dogwood-sharp",
+    "repositoryHead":  "2828c84d79ed5eb01ce84a4b42e027903a489a1d",
+    "executedAtUtc":  "2026-11-29T18:38:15.9481091Z",
+    "suites":  [
+                   {
+                       "suite":  "symbol-recovery-27",
+                       "script":  "scripts/publication/tests/Test-PublicationSymbolRecovery.ps1",
+                       "exitCode":  0,
+                       "elapsedSeconds":  310.8,
+                       "total":  27,
+                       "passed":  27,
+                       "failed":  0,
+                       "json":  "D:\\dogwood-sharp-qual-r2-work\\controls\\symbol-recovery-27.json"
+                   },
+                   {
+                       "suite":  "producer-19",
+                       "script":  "scripts/publication/Test-PublicationControls.ps1",
+                       "exitCode":  0,
+                       "elapsedSeconds":  67.3,
+                       "total":  19,
+                       "passed":  19,
+                       "failed":  0,
+                       "json":  "D:\\dogwood-sharp-qual-r2-work\\controls\\producer-19.json"
+                   },
+                   {
+                       "suite":  "archive-11",
+                       "script":  "scripts/publication/tests/Test-PublicationArchiveControls.ps1",
+                       "exitCode":  0,
+                       "elapsedSeconds":  41,
+                       "total":  11,
+                       "passed":  11,
+                       "failed":  0,
+                       "json":  "D:\\dogwood-sharp-qual-r2-work\\controls\\archive-11.json"
+                   },
+                   {
+                       "suite":  "recovery-21",
+                       "script":  "scripts/publication/tests/Test-PublicationRecovery.ps1",
+                       "exitCode":  0,
+                       "elapsedSeconds":  281.5,
+                       "total":  21,
+                       "passed":  21,
+                       "failed":  0,
+                       "json":  "D:\\dogwood-sharp-qual-r2-work\\controls\\recovery-21.json"
+                   },
+                   {
+                       "suite":  "journal-5",
+                       "script":  "scripts/publication/tests/Test-PublicationJournalControls.ps1",
+                       "exitCode":  0,
+                       "elapsedSeconds":  6.5,
+                       "total":  5,
+                       "passed":  5,
+                       "failed":  0,
+                       "json":  "D:\\dogwood-sharp-qual-r2-work\\controls\\journal-5.json"
+                   },
+                   {
+                       "suite":  "github-journal-2",
+                       "script":  "scripts/publication/tests/Test-PublicationGitHubJournal.ps1",
+                       "exitCode":  0,
+                       "elapsedSeconds":  1.4,
+                       "total":  2,
+                       "passed":  2,
+                       "failed":  0,
+                       "json":  "D:\\dogwood-sharp-qual-r2-work\\controls\\github-journal-2.json"
+                   },
+                   {
+                       "suite":  "input-safety-21",
+                       "script":  "scripts/publication/Test-WorkflowInputSafety.ps1",
+                       "exitCode":  0,
+                       "elapsedSeconds":  18.2,
+                       "total":  21,
+                       "passed":  21,
+                       "failed":  0,
+                       "json":  "D:\\dogwood-sharp-qual-r2-work\\controls\\input-safety-21.json"
+                   }
+               ],
+    "totalControls":  106,
+    "totalPassed":  106,
+    "totalFailed":  0
+}
