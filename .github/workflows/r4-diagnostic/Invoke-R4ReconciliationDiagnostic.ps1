@@ -1,11 +1,11 @@
 param(
-    [string] $RepositoryRoot = (Get-Location).Path
+    [string] $RepositoryRoot = ''
 )
 
 $ErrorActionPreference = 'Continue'
 Set-StrictMode -Version Latest
 
-$workspace = (Resolve-Path $RepositoryRoot).Path
+$workspace = if ([string]::IsNullOrWhiteSpace($RepositoryRoot)) { (Get-Location).Path } else { (Resolve-Path $RepositoryRoot).Path }
 $transportBlocker = Join-Path $workspace '.github/workflows/r4-diagnostic/transport-blocker.sh'
 $reconcileLogger = Join-Path $workspace '.github/workflows/r4-diagnostic/R4ReconcileLogger.ps1'
 $realReconcile = Join-Path $workspace 'scripts/publication/Reconcile-Publication.ps1'
