@@ -1,0 +1,268 @@
+name: DogwoodSharp R4 production reconciliation diagnostic
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  diagnose:
+    name: Diagnose production reconciliation boundary
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout diagnostic revision
+        uses: actions/checkout@v4
+
+      - name: Verify exact rejected publication script identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          operation_blob="$(git rev-parse HEAD:scripts/publication/Invoke-PublicationOperation.ps1)"
+          reconcile_blob="$(git rev-parse HEAD:scripts/publication/Reconcile-Publication.ps1)"
+          echo "Invoke-PublicationOperation.ps1 blob: $operation_blob"
+          echo "Reconcile-Publication.ps1 blob: $reconcile_blob"
+          test "$operation_blob" = "dfa6845122ab2f8afdfd52dd583e2aedd1b6ff9e"
+          test "$reconcile_blob" = "d4650924294ac4cbb9a89607d14d6aedd30c6586"
+          test "$(git rev-parse HEAD:.github/workflows/publish.yml)" = "b50924fd5677dbeaa6248a27474dfbbd49fa9b47"
+
+      - name: Setup .NET for exact publication scripts
+        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
+        with:
+          dotnet-version: 10.0.404
+
+      - name: Record production journal identity before diagnostic
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha="$(gh api repos/jenolaszlo-sketch/dogwood-sharp/contents/publication-state/journal.jsonl?ref=publication-state --jq '.sha')"
+          echo "Production journal blob SHA before diagnostic: $sha"
+          test "$sha" = "6bc2f64969dbafc1d82974b42ff18794f136b6ab"
+
+      - name: Download and assert real live publication plan
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/r4-live-plan"
+          mkdir -p "$RUNNER_TEMP/r4-live-plan"
+          gh run download 46409060821 -n publication-plan -D "$RUNNER_TEMP/r4-live-plan"
+          test -f "$RUNNER_TEMP/r4-live-plan/publication-plan.json"
+          plan_sha="$(sha256sum "$RUNNER_TEMP/r4-live-plan/publication-plan.json" | awk '{print $1}')"
+          echo "Live publication plan SHA-256: $plan_sha"
+          test "$plan_sha" = "2d94a15a2c269d5847d5b9c030557f1788575c0989129ab0f257f04306e4f46b"
+
+      - name: Probe Start-Process argument loss separately from command-expression quoting
+        shell: pwsh
+        run: |
+          $probeScript = Join-Path $env:RUNNER_TEMP 'r4-argument-probe.ps1'
+          [System.IO.File]::WriteAllText($probeScript, "`$args | ConvertTo-Json -Compress`n", (New-Object System.Text.UTF8Encoding($false)))
+
+          $results = [ordered]@{}
+          foreach ($mode in @('command-expression', 'file-script')) {
+            $outPath = Join-Path $env:RUNNER_TEMP "r4-argument-probe-$mode.log"
+            $errPath = Join-Path $env:RUNNER_TEMP "r4-argument-probe-$mode.err"
+            Remove-Item -LiteralPath $outPath, $errPath -Force -ErrorAction SilentlyContinue
+
+            if ($mode -eq 'command-expression') {
+              $probeArguments = @(
+                '-NoProfile'
+                '-Command'
+                '$args | ConvertTo-Json -Compress'
+                '-JournalPath'
+                ''
+                '-Sentinel'
+                'non-empty-sentinel'
+              )
+              $probe = Start-Process -FilePath 'pwsh' -ArgumentList $probeArguments `
+                -NoNewWindow -Wait -PassThru `
+                -RedirectStandardOutput $outPath `
+                -RedirectStandardError $errPath
+            }
+            else {
+              $probeArguments = @(
+                '-NoProfile'
+                '-File', $probeScript
+                '-JournalPath'
+                ''
+                '-Sentinel'
+                'non-empty-sentinel'
+              )
+              $probe = Start-Process -FilePath 'pwsh' -ArgumentList $probeArguments `
+                -NoNewWindow -Wait -PassThru `
+                -RedirectStandardOutput $outPath `
+                -RedirectStandardError $errPath
+            }
+
+            $stdout = if (Test-Path -LiteralPath $outPath) { Get-Content -Raw -LiteralPath $outPath } else { '' }
+            $stderr = if (Test-Path -LiteralPath $errPath) { Get-Content -Raw -LiteralPath $errPath } else { '' }
+            $results[$mode] = [ordered]@{
+              exitCode = $probe.ExitCode
+              stdout = $stdout
+              stderr = $stderr
+            }
+            Write-Host "--- $mode argument probe ---"
+            Write-Host "exit code: $($probe.ExitCode)"
+            Write-Host "stdout: $stdout"
+            Write-Host "stderr: $stderr"
+          }
+
+          $emptyArgumentPreserved = $false
+          foreach ($mode in $results.Keys) {
+            if ($results[$mode].stdout -notmatch '"non-empty-sentinel"') {
+              throw "$mode probe did not preserve the sentinel argument."
+            }
+            if ($results[$mode].stdout -match '\[\s*"-JournalPath",\s*""') {
+              $emptyArgumentPreserved = $true
+            }
+          }
+          if ($emptyArgumentPreserved) {
+            Write-Host 'ARGUMENT_PROBE=EMPTY_ARGUMENT_PRESERVED'
+          }
+          else {
+            Write-Host 'ARGUMENT_PROBE=EMPTY_ARGUMENT_LOST'
+          }
+
+      - name: Create transport blocker and reconciliation argument logger
+        shell: pwsh
+        run: |
+          $transportBlocker = Join-Path $env:RUNNER_TEMP 'r4-transport-blocker.sh'
+          [System.IO.File]::WriteAllText($transportBlocker, @'
+#!/usr/bin/env bash
+echo "DIAGNOSTIC_TRANSPORT_ATTEMPT: $*" > "$R4_TRANSPORT_MARKER"
+exit 77
+'@, (New-Object System.Text.UTF8Encoding($false)))
+          & chmod +x $transportBlocker
+
+          $reconcileWrapper = Join-Path $env:RUNNER_TEMP 'r4-reconcile-wrapper.ps1'
+          $realReconcile = (Resolve-Path 'scripts/publication/Reconcile-Publication.ps1').Path
+          $wrapperText = @"
+`$logPath = `$env:R4_RECONCILE_LOG
+if (`$logPath) {
+  `$payload = [ordered]@{
+    invokedAtUtc = [DateTime]::UtcNow.ToString('o')
+    currentPath = (Get-Location).Path
+    realReconcileScript = '$realReconcile'
+    boundParameters = `$PSBoundParameters
+    unboundArguments = `$args
+  }
+  [System.IO.File]::AppendAllText(`$logPath, ((`$payload | ConvertTo-Json -Depth 12) + "`n"), (New-Object System.Text.UTF8Encoding(`$false)))
+}
+& '$realReconcile' @PSBoundParameters
+exit `$LASTEXITCODE
+"@
+          [System.IO.File]::WriteAllText($reconcileWrapper, $wrapperText, (New-Object System.Text.UTF8Encoding($false)))
+          Write-Host "Transport blocker: $transportBlocker"
+          Write-Host "Reconcile argument logger: $reconcileWrapper"
+
+      - name: Reproduce production operation one failure
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R4_TRANSPORT_MARKER: ${{ runner.temp }}/r4-transport-attempt.log
+          R4_RECONCILE_LOG: ${{ runner.temp }}/r4-reconcile-arguments.jsonl
+        run: |
+          Remove-Item -LiteralPath $env:R4_TRANSPORT_MARKER -Force -ErrorAction SilentlyContinue
+          Remove-Item -LiteralPath $env:R4_RECONCILE_LOG -Force -ErrorAction SilentlyContinue
+
+          Write-Host "Runner OS: $($PSVersionTable.OS)"
+          Write-Host "PowerShell Edition: $($PSVersionTable.PSEdition)"
+          Write-Host "PowerShell Version: $($PSVersionTable.PSVersion)"
+          Write-Host "Working directory: $(Get-Location)"
+
+          $reportRoot = Join-Path $env:RUNNER_TEMP ("r4-operation-report-{0}" -f ([Guid]::NewGuid().ToString('N')))
+          New-Item -ItemType Directory -Force -Path $reportRoot | Out-Null
+          $operationLog = Join-Path $reportRoot 'operation.stdout.txt'
+          $operationErr = Join-Path $reportRoot 'operation.stderr.txt'
+          $transportBlocker = Join-Path $env:RUNNER_TEMP 'r4-transport-blocker.sh'
+          $reconcileWrapper = Join-Path $env:RUNNER_TEMP 'r4-reconcile-wrapper.ps1'
+
+          $operationArguments = @(
+            '-NoProfile'
+            '-File', (Resolve-Path 'scripts/publication/Invoke-PublicationOperation.ps1')
+            '-Order', '1'
+            '-InventoryPath', 'docs/reviews/dogwood-sharp-pub-prep-01/publication-inventory.json'
+            '-ArtifactDirectory', 'docs/reviews/dogwood-sharp-pub-prep-01/artifacts'
+            '-AuthorizationPath', 'docs/reviews/dogwood-sharp-pub-prep-01/OWNER-AUTHORIZATION-PUBLICATION.json'
+            '-PlanPath', "$env:RUNNER_TEMP/r4-live-plan/publication-plan.json"
+            '-ReleaseCandidate', '58b0a3332391d85cdf19fd7b794d79516d2ecdfe'
+            '-SourceRunId', '46053558029'
+            '-SourceRunAttempt', '1'
+            '-Environment', 'nuget-publication'
+            '-Destination', 'https://api.nuget.org/v3/index.json'
+            '-OwnerAuthorizationId', 'DOGWOOD-SHARP-PUB-PREP-01-PUBLICATION-1'
+            '-JournalRepository', 'jenolaszlo-sketch/dogwood-sharp'
+            '-JournalBranch', 'publication-state'
+            '-JournalGitHubPath', 'publication-state/journal.jsonl'
+            '-JournalRefBaseSha', '147e610cad0cf439cacd18f8a77be735cd43a2b6'
+            '-SignatureVerification', 'DotnetVerify'
+            '-PollAttempts', '1'
+            '-PollDelaySeconds', '0'
+            '-DotnetPath', $transportBlocker
+            '-ReconcileScript', $reconcileWrapper
+            '-ReportDirectory', $reportRoot
+            '-RequireRepositorySignature'
+          )
+
+          $operation = Start-Process -FilePath 'pwsh' -ArgumentList $operationArguments `
+            -NoNewWindow -Wait -PassThru `
+            -RedirectStandardOutput $operationLog `
+            -RedirectStandardError $operationErr
+
+          Write-Host "Operation exit code: $($operation.ExitCode)"
+          Write-Host "Operation stdout:"
+          Get-Content -Raw -LiteralPath $operationLog
+          Write-Host "Operation stderr:"
+          Get-Content -Raw -LiteralPath $operationErr
+
+          Write-Host "Report root contents:"
+          Get-ChildItem -LiteralPath $reportRoot -Force | Format-Table -AutoSize | Out-String -Width 200
+
+          foreach ($file in @('reconcile.stdout.txt', 'reconcile.stderr.txt')) {
+            $path = Join-Path $reportRoot $file
+            if (Test-Path -LiteralPath $path) {
+              Write-Host "--- $file ---"
+              Get-Content -Raw -LiteralPath $path
+            }
+          }
+
+          foreach ($report in @(Get-ChildItem -LiteralPath $reportRoot -Filter 'reconcile-*.json' -File)) {
+            Write-Host "--- $($report.Name) ---"
+            Get-Content -Raw -LiteralPath $report.FullName
+          }
+
+          if (Test-Path -LiteralPath $env:R4_RECONCILE_LOG) {
+            Write-Host "--- exact child reconciliation invocation ---"
+            Get-Content -Raw -LiteralPath $env:R4_RECONCILE_LOG
+          }
+          else {
+            Write-Host "Reconcile wrapper was not invoked."
+          }
+
+          if (Test-Path -LiteralPath $env:R4_TRANSPORT_MARKER) {
+            Write-Host "Transport marker contents:"
+            Get-Content -Raw -LiteralPath $env:R4_TRANSPORT_MARKER
+            throw 'Package or symbol transport was attempted.'
+          }
+          Write-Host 'TRANSPORT_ATTEMPT=ABSENT'
+
+          if ($operation.ExitCode -ne 1) {
+            throw "Expected the rejected production boundary to exit 1."
+          }
+          if (-not (Test-Path -LiteralPath $env:R4_RECONCILE_LOG)) {
+            throw 'Reconciliation was not invoked.'
+          }
+
+      - name: Verify production journal was not modified
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha="$(gh api repos/jenolaszlo-sketch/dogwood-sharp/contents/publication-state/journal.jsonl?ref=publication-state --jq '.sha')"
+          echo "Production journal blob SHA after diagnostic: $sha"
+          test "$sha" = "6bc2f64969dbafc1d82974b42ff18794f136b6ab"
