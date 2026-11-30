@@ -1,0 +1,191 @@
+{
+    "schemaVersion":  1,
+    "suite":  "DOGWOOD-SHARP-PUB-REMED-01-R1 symbol recovery controls",
+    "repositoryRoot":  "D:\\projects\\dogwood-sharp",
+    "inventorySha256":  "524819fcea620889e45e62c5645a11fec0c8a01a7062973dd8c80bd3901bf252",
+    "acceptedArtifacts":  [
+                              {
+                                  "file":  "DogwoodSharp.0.1.0-preview.1.nupkg",
+                                  "sha256":  "384e013a236bfcb9b761a92ff861f0df54b2e8a736a5f2c1fb778268307b1911"
+                              },
+                              {
+                                  "file":  "DogwoodSharp.0.1.0-preview.1.snupkg",
+                                  "sha256":  "e35ae30ef409b44402f32361dcec800a57b7499cd610e2345773d6adafbad563"
+                              },
+                              {
+                                  "file":  "DogwoodSharp.CedarSharp.0.1.0-experimental.1.nupkg",
+                                  "sha256":  "3d882e6be062ed998cf05e485b06dee4868819785e22fdf702d5050ba306daa4"
+                              },
+                              {
+                                  "file":  "DogwoodSharp.CedarSharp.0.1.0-experimental.1.snupkg",
+                                  "sha256":  "49cefe0d69af687659c60decb141c56a1773b0583784586cd3ee09e5ea1803fd"
+                              }
+                          ],
+    "controls":  [
+                     {
+                         "name":  "DogwoodSharp-all-absent-no-prior-attempt-initial-upload-authorized",
+                         "passed":  true,
+                         "detail":  "exit=0 transport=1 state=symbols-available-and-verified verified=True",
+                         "evidenceFile":  "D:\\dogwood-sharp-qual-r2-f01-work\\final-r4\\controls\\symbol-recovery-evidence\\DogwoodSharp-all-absent-no-prior-attempt-initial-upload-authorized.json"
+                     },
+                     {
+                         "name":  "DogwoodSharp-all-absent-prior-attempt-holds",
+                         "passed":  true,
+                         "detail":  "exit=2 transport=0 state=symbol-upload-outcome-unknown",
+                         "evidenceFile":  "D:\\dogwood-sharp-qual-r2-f01-work\\final-r4\\controls\\symbol-recovery-evidence\\DogwoodSharp-all-absent-prior-attempt-holds.json"
+                     },
+                     {
+                         "name":  "DogwoodSharp-partial-net8-only-holds",
+                         "passed":  true,
+                         "detail":  "exit=2 transport=0 state=symbol-state-requires-manual-reconciliation",
+                         "evidenceFile":  "D:\\dogwood-sharp-qual-r2-f01-work\\final-r4\\controls\\symbol-recovery-evidence\\DogwoodSharp-partial-net8-only-holds.json"
+                     },
+                     {
+                         "name":  "DogwoodSharp-partial-net10-only-holds-no-transport-no-attempt",
+                         "passed":  true,
+                         "detail":  "exit=2 transport=0 state=symbol-state-requires-manual-reconciliation attempt-initiated=False upload-accepted=False",
+                         "evidenceFile":  "D:\\dogwood-sharp-qual-r2-f01-work\\final-r4\\controls\\symbol-recovery-evidence\\DogwoodSharp-partial-net10-only-holds-no-transport-no-attempt.json"
+                     },
+                     {
+                         "name":  "DogwoodSharp-partial-with-ambiguous-prior-attempt-holds",
+                         "passed":  true,
+                         "detail":  "exit=2 transport=0 state=symbol-state-requires-manual-reconciliation",
+                         "evidenceFile":  "D:\\dogwood-sharp-qual-r2-f01-work\\final-r4\\controls\\symbol-recovery-evidence\\DogwoodSharp-partial-with-ambiguous-prior-attempt-holds.json"
+                     },
+                     {
+                         "name":  "DogwoodSharp-partial-with-accepted-prior-upload-holds",
+                         "passed":  true,
+                         "detail":  "exit=2 transport=0 state=symbol-state-requires-manual-reconciliation",
+                         "evidenceFile":  "D:\\dogwood-sharp-qual-r2-f01-work\\final-r4\\controls\\symbol-recovery-evidence\\DogwoodSharp-partial-with-accepted-prior-upload-holds.json"
+                     },
+                     {
+                         "name":  "DogwoodSharp-all-matching-verified-no-transport",
+                         "passed":  true,
+                         "detail":  "exit=0 transport=0 state=symbols-available-and-verified verified=True",
+                         "evidenceFile":  "D:\\dogwood-sharp-qual-r2-f01-work\\final-r4\\controls\\symbol-recovery-evidence\\DogwoodSharp-all-matching-verified-no-transport.json"
+                     },
+                     {
+                         "name":  "DogwoodSharp-symbol-conflict-refuses",
+                         "passed":  true,
+                         "detail":  "exit=1 transport=0 state=published-and-conflicting conflict=True",
+                         "evidenceFile":  "D:\\dogwood-sharp-qual-r2-f01-work\\final-r4\\controls\\symbol-recovery-evidence\\DogwoodSharp-symbol-conflict-refuses.json"
+                     },
+                     {
+                         "name":  "DogwoodSharp-mixed-matching-and-unavailable-holds",
+                         "passed":  true,
+                         "detail":  "exit=2 transport=0 state=symbol-state-requires-manual-reconciliation",
+                         "evidenceFile":  "D:\\dogwood-sharp-qual-r2-f01-work\\final-r4\\controls\\symbol-recovery-evidence\\DogwoodSharp-mixed-matching-and-unavailable-holds.json"
+                     },
+                     {
+                         "name":  "DogwoodSharp-all-lookups-unavailable-holds",
+                         "passed":  true,
+                         "detail":  "exit=2 transport=0 state=symbol-state-requires-manual-reconciliation",
+                         "evidenceFile":  "D:\\dogwood-sharp-qual-r2-f01-work\\final-r4\\controls\\symbol-recovery-evidence\\DogwoodSharp-all-lookups-unavailable-holds.json"
+                     },
+                     {
+                         "name":  "DogwoodSharp-inconsistent-journal-refuses-transport",
+                         "passed":  true,
+                         "detail":  "exit=1 transport=0",
+                         "evidenceFile":  "D:\\dogwood-sharp-qual-r2-f01-work\\final-r4\\controls\\symbol-recovery-evidence\\DogwoodSharp-inconsistent-journal-refuses-transport.json"
+                     },
+                     {
+                         "name":  "DogwoodSharp-recorded-partial-hold-blocks-later-upload",
+                         "passed":  true,
+                         "detail":  "firstExit=2 firstTransport=0 manualRecorded=True secondExit=1 secondTransport=0",
+                         "evidenceFile":  "D:\\dogwood-sharp-qual-r2-f01-work\\final-r4\\controls\\symbol-recovery-evidence\\DogwoodSharp-recorded-partial-hold-blocks-later-upload.json"
+                     },
+                     {
+                         "name":  "DogwoodSharp.CedarSharp-all-absent-no-prior-attempt-initial-upload-authorized",
+                         "passed":  true,
+                         "detail":  "exit=0 transport=1 state=symbols-available-and-verified verified=True",
+                         "evidenceFile":  "D:\\dogwood-sharp-qual-r2-f01-work\\final-r4\\controls\\symbol-recovery-evidence\\DogwoodSharp.CedarSharp-all-absent-no-prior-attempt-initial-upload-authorized.json"
+                     },
+                     {
+                         "name":  "DogwoodSharp.CedarSharp-all-absent-prior-attempt-holds",
+                         "passed":  true,
+                         "detail":  "exit=2 transport=0 state=symbol-upload-outcome-unknown",
+                         "evidenceFile":  "D:\\dogwood-sharp-qual-r2-f01-work\\final-r4\\controls\\symbol-recovery-evidence\\DogwoodSharp.CedarSharp-all-absent-prior-attempt-holds.json"
+                     },
+                     {
+                         "name":  "DogwoodSharp.CedarSharp-partial-net8-only-holds",
+                         "passed":  true,
+                         "detail":  "exit=2 transport=0 state=symbol-state-requires-manual-reconciliation",
+                         "evidenceFile":  "D:\\dogwood-sharp-qual-r2-f01-work\\final-r4\\controls\\symbol-recovery-evidence\\DogwoodSharp.CedarSharp-partial-net8-only-holds.json"
+                     },
+                     {
+                         "name":  "DogwoodSharp.CedarSharp-partial-net10-only-holds-no-transport-no-attempt",
+                         "passed":  true,
+                         "detail":  "exit=2 transport=0 state=symbol-state-requires-manual-reconciliation attempt-initiated=False upload-accepted=False",
+                         "evidenceFile":  "D:\\dogwood-sharp-qual-r2-f01-work\\final-r4\\controls\\symbol-recovery-evidence\\DogwoodSharp.CedarSharp-partial-net10-only-holds-no-transport-no-attempt.json"
+                     },
+                     {
+                         "name":  "DogwoodSharp.CedarSharp-partial-with-ambiguous-prior-attempt-holds",
+                         "passed":  true,
+                         "detail":  "exit=2 transport=0 state=symbol-state-requires-manual-reconciliation",
+                         "evidenceFile":  "D:\\dogwood-sharp-qual-r2-f01-work\\final-r4\\controls\\symbol-recovery-evidence\\DogwoodSharp.CedarSharp-partial-with-ambiguous-prior-attempt-holds.json"
+                     },
+                     {
+                         "name":  "DogwoodSharp.CedarSharp-partial-with-accepted-prior-upload-holds",
+                         "passed":  true,
+                         "detail":  "exit=2 transport=0 state=symbol-state-requires-manual-reconciliation",
+                         "evidenceFile":  "D:\\dogwood-sharp-qual-r2-f01-work\\final-r4\\controls\\symbol-recovery-evidence\\DogwoodSharp.CedarSharp-partial-with-accepted-prior-upload-holds.json"
+                     },
+                     {
+                         "name":  "DogwoodSharp.CedarSharp-all-matching-verified-no-transport",
+                         "passed":  true,
+                         "detail":  "exit=0 transport=0 state=symbols-available-and-verified verified=True",
+                         "evidenceFile":  "D:\\dogwood-sharp-qual-r2-f01-work\\final-r4\\controls\\symbol-recovery-evidence\\DogwoodSharp.CedarSharp-all-matching-verified-no-transport.json"
+                     },
+                     {
+                         "name":  "DogwoodSharp.CedarSharp-symbol-conflict-refuses",
+                         "passed":  true,
+                         "detail":  "exit=1 transport=0 state=published-and-conflicting conflict=True",
+                         "evidenceFile":  "D:\\dogwood-sharp-qual-r2-f01-work\\final-r4\\controls\\symbol-recovery-evidence\\DogwoodSharp.CedarSharp-symbol-conflict-refuses.json"
+                     },
+                     {
+                         "name":  "DogwoodSharp.CedarSharp-mixed-matching-and-unavailable-holds",
+                         "passed":  true,
+                         "detail":  "exit=2 transport=0 state=symbol-state-requires-manual-reconciliation",
+                         "evidenceFile":  "D:\\dogwood-sharp-qual-r2-f01-work\\final-r4\\controls\\symbol-recovery-evidence\\DogwoodSharp.CedarSharp-mixed-matching-and-unavailable-holds.json"
+                     },
+                     {
+                         "name":  "DogwoodSharp.CedarSharp-all-lookups-unavailable-holds",
+                         "passed":  true,
+                         "detail":  "exit=2 transport=0 state=symbol-state-requires-manual-reconciliation",
+                         "evidenceFile":  "D:\\dogwood-sharp-qual-r2-f01-work\\final-r4\\controls\\symbol-recovery-evidence\\DogwoodSharp.CedarSharp-all-lookups-unavailable-holds.json"
+                     },
+                     {
+                         "name":  "DogwoodSharp.CedarSharp-inconsistent-journal-refuses-transport",
+                         "passed":  true,
+                         "detail":  "exit=1 transport=0",
+                         "evidenceFile":  "D:\\dogwood-sharp-qual-r2-f01-work\\final-r4\\controls\\symbol-recovery-evidence\\DogwoodSharp.CedarSharp-inconsistent-journal-refuses-transport.json"
+                     },
+                     {
+                         "name":  "DogwoodSharp.CedarSharp-recorded-partial-hold-blocks-later-upload",
+                         "passed":  true,
+                         "detail":  "firstExit=2 firstTransport=0 manualRecorded=True secondExit=1 secondTransport=0",
+                         "evidenceFile":  "D:\\dogwood-sharp-qual-r2-f01-work\\final-r4\\controls\\symbol-recovery-evidence\\DogwoodSharp.CedarSharp-recorded-partial-hold-blocks-later-upload.json"
+                     },
+                     {
+                         "name":  "synthetic-one-of-3-partial-holds",
+                         "passed":  true,
+                         "detail":  "expected=3 exit=2 transport=0 attempt-initiated=False",
+                         "evidenceFile":  "D:\\dogwood-sharp-qual-r2-f01-work\\final-r4\\controls\\symbol-recovery-evidence\\synthetic-one-of-3-partial-holds.json"
+                     },
+                     {
+                         "name":  "synthetic-n-minus-one-partial-holds",
+                         "passed":  true,
+                         "detail":  "expected=3 exit=2 transport=0",
+                         "evidenceFile":  "D:\\dogwood-sharp-qual-r2-f01-work\\final-r4\\controls\\symbol-recovery-evidence\\synthetic-n-minus-one-partial-holds.json"
+                     },
+                     {
+                         "name":  "synthetic-mixed-matching-conflicting-and-absent-refuses",
+                         "passed":  true,
+                         "detail":  "expected=3 exit=1 transport=0",
+                         "evidenceFile":  "D:\\dogwood-sharp-qual-r2-f01-work\\final-r4\\controls\\symbol-recovery-evidence\\synthetic-mixed-matching-conflicting-and-absent-refuses.json"
+                     }
+                 ],
+    "total":  27,
+    "passed":  27,
+    "failed":  0
+}

@@ -1,0 +1,34 @@
+=== R4 baseline and successor identities ===
+baselineCommit=0e77fc9b5c3c6bd5614d3aa69b2acfea8fca1406
+baselineTree=d7370a5f366565086fc0a154b61252ccbc32a923
+currentCommit=1bdff003d34b190f2c6e5f9f4bcf4416c2e9d4af
+currentTree=dd59bbabefae19e8c2a16e636dfcd4d347998f30
+baselineBlob scripts/publication/Reconcile-Publication.ps1=d4650924294ac4cbb9a89607d14d6aedd30c6586
+currentBlob  scripts/publication/Reconcile-Publication.ps1=d4650924294ac4cbb9a89607d14d6aedd30c6586
+baselineBlob scripts/publication/Invoke-PublicationOperation.ps1=dfa6845122ab2f8afdfd52dd583e2aedd1b6ff9e
+currentBlob  scripts/publication/Invoke-PublicationOperation.ps1=26f4a735e4947fcda5b89dcd0d85e1c5be90b714
+baselineBlob .github/workflows/publish.yml=b50924fd5677dbeaa6248a27474dfbbd49fa9b47
+currentBlob  .github/workflows/publish.yml=b50924fd5677dbeaa6248a27474dfbbd49fa9b47
+=== implementation diff ===
+.github/workflows/r4-diagnostic/Invoke-R4ReconciliationDiagnostic.ps1
+.github/workflows/r4-diagnostic/R4ReconcileLogger.ps1
+.github/workflows/r4-diagnostic/transport-blocker.sh
+.github/workflows/r4-production-reconcile-diagnostic.yml
+docs/reviews/dogwood-sharp-pub-prep-01/publication-workflow.lock.json
+scripts/publication/Invoke-PublicationOperation.ps1
+
+=== workflow lock ===
+PUBLICATION_WORKFLOW_LOCK=VERIFIED
+=== accepted artifacts ===
+DogwoodSharp.0.1.0-preview.1.nupkg 384e013a236bfcb9b761a92ff861f0df54b2e8a736a5f2c1fb778268307b1911
+DogwoodSharp.0.1.0-preview.1.snupkg e35ae30ef409b44402f32361dcec800a57b7499cd610e2345773d6adafbad563
+DogwoodSharp.CedarSharp.0.1.0-experimental.1.nupkg 3d882e6be062ed998cf05e485b06dee4868819785e22fdf702d5050ba306daa4
+DogwoodSharp.CedarSharp.0.1.0-experimental.1.snupkg 49cefe0d69af687659c60decb141c56a1773b0583784586cd3ee09e5ea1803fd
+=== live plan hash ===
+
+publication-plan.json 2d94a15a2c269d5847d5b9c030557f1788575c0989129ab0f257f04306e4f46b
+source-metadata.json 16308f820f3ffb840f45f6e669064db076dc3076b7ed2f46ead15c323c3317cc
+=== production journal unchanged ===
+6bc2f64969dbafc1d82974b42ff18794f136b6ab
+expectedBlob=6bc2f64969dbafc1d82974b42ff18794f136b6ab
+{"schemaVersion":1,"sequence":1,"recordedAtUtc":"2026-11-30T11:36:09.6580270Z","event":"journal-initialized","state":"binding-verified","inventoryId":"DOGWOOD-SHARP-PUB-PREP-01-INVENTORY-1","inventorySha256":"524819fcea620889e45e62c5645a11fec0c8a01a7062973dd8c80bd3901bf252","authorizationId":"DOGWOOD-SHARP-PUB-PREP-01-PUBLICATION-1","releaseCandidate":"58b0a3332391d85cdf19fd7b794d79516d2ecdfe","operationOrder":"","operationKind":"","operationId":"","operationVersion":"","operationFile":"","operationSha256":"","operationSize":"","attemptId":"","detail":{"ownerAuthorizationId":"DOGWOOD-SHARP-PUB-PREP-01-PUBLICATION-1","workflowRunId":"46409060821","workflowRunAttempt":"1","workflowRef":"refs/heads/main","workflowSha":"147e610cad0cf439cacd18f8a77be735cd43a2b6","journalStore":"github"}}
