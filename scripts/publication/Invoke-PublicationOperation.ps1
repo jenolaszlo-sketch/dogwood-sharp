@@ -61,7 +61,6 @@ function Invoke-Reconciliation {
         '-ArtifactDirectory', $ArtifactDirectory,
         '-OutputPath', $reportPath,
         '-Destination', $Destination,
-        '-JournalPath', $JournalPath,
         '-AuthorizationId', $OwnerAuthorizationId,
         '-FlatContainerBaseUrl', $FlatContainerBaseUrl,
         '-SymbolServerBaseUrl', $SymbolServerBaseUrl,
@@ -71,6 +70,14 @@ function Invoke-Reconciliation {
         '-DotnetPath', $DotnetPath,
         '-OnlyOperationFile', $OperationFile
     )
+    # Do not pass an empty -JournalPath value. On PowerShell Core/Unix,
+    # Start-Process can drop an empty ArgumentList element, which would cause the
+    # next parameter name to be consumed as the value and corrupt the child
+    # invocation. The durable journal is repository-backed when -JournalPath is
+    # absent, so the parameter must be omitted rather than passed as empty.
+    if (![string]::IsNullOrWhiteSpace($JournalPath)) {
+        $arguments = @('-JournalPath', $JournalPath) + $arguments
+    }
     if ($JournalRepository) {
         $arguments += @('-JournalRepository', $JournalRepository, '-JournalBranch', $JournalBranch, '-JournalGitHubPath', $JournalGitHubPath, '-JournalRefBaseSha', $JournalRefBaseSha)
     }
