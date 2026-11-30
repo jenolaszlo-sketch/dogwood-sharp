@@ -56,7 +56,19 @@ function Invoke-Reconciliation {
     $reportPath = Join-Path $ReportDirectory ("reconcile-" + [Guid]::NewGuid().ToString('N') + '.json')
     $arguments = @(
         '-NoProfile',
-        '-File', $ReconcileScript,
+        '-File', $ReconcileScript
+    )
+    # Do not pass an empty -JournalPath value. On PowerShell Core/Unix,
+    # Start-Process can drop an empty ArgumentList element, which would cause the
+    # next parameter name to be consumed as the value and corrupt the child
+    # invocation. The durable journal is repository-backed when -JournalPath is
+    # absent, so the parameter must be omitted rather than passed as empty. The
+    # parameter must remain after -File so it is passed to the child script rather
+    # than interpreted as a pwsh command-line argument.
+    if (![string]::IsNullOrWhiteSpace($JournalPath)) {
+        $arguments += @('-JournalPath', $JournalPath)
+    }
+    $arguments += @(
         '-InventoryPath', $InventoryPath,
         '-ArtifactDirectory', $ArtifactDirectory,
         '-OutputPath', $reportPath,
@@ -70,14 +82,6 @@ function Invoke-Reconciliation {
         '-DotnetPath', $DotnetPath,
         '-OnlyOperationFile', $OperationFile
     )
-    # Do not pass an empty -JournalPath value. On PowerShell Core/Unix,
-    # Start-Process can drop an empty ArgumentList element, which would cause the
-    # next parameter name to be consumed as the value and corrupt the child
-    # invocation. The durable journal is repository-backed when -JournalPath is
-    # absent, so the parameter must be omitted rather than passed as empty.
-    if (![string]::IsNullOrWhiteSpace($JournalPath)) {
-        $arguments = @('-JournalPath', $JournalPath) + $arguments
-    }
     if ($JournalRepository) {
         $arguments += @('-JournalRepository', $JournalRepository, '-JournalBranch', $JournalBranch, '-JournalGitHubPath', $JournalGitHubPath, '-JournalRefBaseSha', $JournalRefBaseSha)
     }

@@ -38,7 +38,7 @@
                   },
                   {
                       "path":  "scripts/publication/Invoke-PublicationOperation.ps1",
-                      "blobSha":  "d5c2b742a1db2df91201a496a8878e66f1c035db"
+                      "blobSha":  "26f4a735e4947fcda5b89dcd0d85e1c5be90b714"
                   },
                   {
                       "path":  "scripts/publication/Initialize-PublicationJournal.ps1",

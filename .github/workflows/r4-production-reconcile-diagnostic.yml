@@ -31,7 +31,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ "$R4_MODE" = "corrected" ]; then
-            expected_operation="d5c2b742a1db2df91201a496a8878e66f1c035db"
+            expected_operation="26f4a735e4947fcda5b89dcd0d85e1c5be90b714"
           else
             expected_operation="dfa6845122ab2f8afdfd52dd583e2aedd1b6ff9e"
           fi

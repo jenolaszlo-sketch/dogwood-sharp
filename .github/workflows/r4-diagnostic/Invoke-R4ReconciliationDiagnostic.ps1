@@ -161,9 +161,12 @@ if ($productionResult.stderr -match 'Reconciliation did not return a state') {
     throw 'Corrected mode still observed the original reconciliation report failure.'
 }
 if (-not $childInvocation) { throw 'Corrected production path did not invoke reconciliation.' }
-if ($childInvocation.boundParameters.PSObject.Properties['JournalPath']) { throw 'Corrected production path unexpectedly passed -JournalPath.' }
+if ($childInvocation.unboundArguments -contains '-JournalPath') { throw 'Corrected production path unexpectedly passed -JournalPath.' }
 foreach ($required in @('InventoryPath', 'ArtifactDirectory', 'OutputPath', 'AuthorizationId', 'JournalRepository', 'JournalBranch', 'JournalGitHubPath')) {
-    if (-not $childInvocation.boundParameters.$required) { throw "Corrected production path did not bind $required." }
+    $requiredIndex = [array]::IndexOf([array]$childInvocation.unboundArguments, "-$required")
+    if ($requiredIndex -lt 0 -or $requiredIndex + 1 -ge $childInvocation.unboundArguments.Count) {
+        throw "Corrected production path did not pass $required."
+    }
 }
 if ($productionResult.stderr -notmatch 'PUBLICATION_JOURNAL_REFUSED' -and $productionResult.stderr -notmatch 'HTTP 403') {
     throw 'Corrected production path did not reach the expected durable-journal authorization boundary.'
