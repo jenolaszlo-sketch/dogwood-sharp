@@ -1,12 +1,12 @@
 {
     "schemaVersion":  1,
-    "approvedAtCommit":  "6f21032cf0ff27cd994a79459359c979482546e1",
+    "approvedAtCommit":  "91e817d29a056131fdc36ab7aa5202d3fc710146",
     "workflowPath":  ".github/workflows/publish.yml",
     "stateModel":  "DOGWOOD-SHARP-PUB-REMED-01-v1",
     "files":  [
                   {
                       "path":  ".github/workflows/publish.yml",
-                      "blobSha":  "8a0bef1525a395d8e7f665887412db892bf9eac4"
+                      "blobSha":  "b50924fd5677dbeaa6248a27474dfbbd49fa9b47"
                   },
                   {
                       "path":  "scripts/publication/Test-PublicationPlan.ps1",

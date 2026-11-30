@@ -92,7 +92,7 @@ jobs:
         if: ${{ inputs.dry_run == false }}
         shell: bash
         env:
-          NUGET_USER: ${{ vars.NUGET_USER }}
+          NUGET_USER: ${{ secrets.NUGET_USER }}
         run: |
           if [ -z "$NUGET_USER" ]; then
             echo 'NUGET_USER is not configured; live publication is refused.' >&2
@@ -207,7 +207,7 @@ jobs:
       - name: Require NUGET_USER for live publication
         shell: bash
         env:
-          NUGET_USER: ${{ vars.NUGET_USER }}
+          NUGET_USER: ${{ secrets.NUGET_USER }}
         run: |
           if [ -z "$NUGET_USER" ]; then
             echo 'NUGET_USER is not configured; live publication is refused.' >&2
@@ -295,7 +295,7 @@ jobs:
         id: nuget
         uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841
         with:
-          user: ${{ vars.NUGET_USER }}
+          user: ${{ secrets.NUGET_USER }}
 
       - name: Publish operation 1 - DogwoodSharp package
         env:
