@@ -1,0 +1,38 @@
+$ git rev-parse HEAD
+37b729b42e354b1c97ce93e4932e24a25630b11d
+$ git rev-parse 37b729b42e354b1c97ce93e4932e24a25630b11d^{tree}
+b4724c33fbe96ea227a4805c206d2816623a5f0b
+$ git rev-parse 141f85e948da6298d479fb843901b88343de1967^{tree}
+612de7c1bea684b87cd434569f1b4c70558041ab
+$ git rev-parse a26bc1d6ebbec2423a04571336fa606c2847d84e^{tree}
+6b35c38ced8c9b0cd3586a2eb884510b29bdce1d
+$ git rev-parse 2828c84d79ed5eb01ce84a4b42e027903a489a1d^{tree}
+fe301f9121a51012a5bc237be6d40c7d8cf85b27
+$ git cat-file -t 82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d
+fatal: git cat-file: could not get object info
+exit=128
+$ git cat-file --batch-all-objects --batch-check=%(objectname)
+object-count=3026
+prefix-match-count-82e07f1=0
+$ git rev-parse a26bc1d6ebbec2423a04571336fa606c2847d84e:scripts/publication/Reconcile-Publication.ps1
+d4650924294ac4cbb9a89607d14d6aedd30c6586
+$ git rev-parse a26bc1d6ebbec2423a04571336fa606c2847d84e:scripts/publication/Invoke-PublicationOperation.ps1
+dfa6845122ab2f8afdfd52dd583e2aedd1b6ff9e
+$ git grep -n 82e07f1 HEAD
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r1/R2-HANDOFF.md:50:| Remediation implementation | `a26bc1d6ebbec2423a04571336fa606c2847d84e` / tree `82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d` |
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r1/README.md:53:| Remediation implementation tree | `82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d` |
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/BASELINE-RECONCILIATION.md:16:| Producer-declared implementation tree | ΓÇö | `82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d` | **does not exist** |
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/BASELINE-RECONCILIATION.md:29:  `82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d`ΓÇ¥;
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/BASELINE-RECONCILIATION.md:32:  `82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d`ΓÇ¥.
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/BASELINE-RECONCILIATION.md:38:- `git cat-file -e 82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d` returns a nonzero exit
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/BASELINE-RECONCILIATION.md:41:- **0** objects begin with the prefix `82e07f1`;
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/FINDINGS-REGISTER.md:17:`82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d` in
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/FINDINGS-REGISTER.md:25:- `82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d` is not a valid Git object.
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/FINDINGS-REGISTER.md:26:- The repository has 2905 objects and zero objects with prefix `82e07f1`.
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/QUALIFICATION.md:25:`82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d`. That tree **does not exist in the
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/QUALIFICATION.md:183:| `R2-F01` | The producer package declares a nonexistent remediation implementation tree `82e07f1ΓÇª`; the real tree is `6b35c38cΓÇª`. | Mandatory identity contradiction | Open, blocking, not remediated by R2 |
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/QUALIFICATION.md:212:append-only record, referencing `82e07f1ΓÇª` as a false declaration and
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/REQUIREMENTS-TRACEABILITY.md:13:| 2 | Resolve exact commit/tree/blob identities for handoff `2828c84`, implementation candidate `a26bc1d`, and baseline `141f85e`. | PASS for resolution ΓÇö exact trees and blobs resolved. FAIL for the producer-declared implementation tree: `82e07f1ΓÇª` does not exist; real tree is `6b35c38cΓÇª`. | `evidence/identity/object-identities.txt`, `evidence/identity/identity-reconciliation.json` |
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/Build-R2Evidence.ps1:96:$declaredTree = '82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d'
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/Build-R2Evidence.ps1:101:$prefixMatches = @($allObjects | Where-Object { $_.StartsWith('82e07f1') })
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/identity-reconciliation.json:15:                                    "declaredTree":  "82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d",
