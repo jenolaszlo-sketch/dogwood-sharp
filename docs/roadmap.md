@@ -28,3 +28,50 @@ Separate roadmap items: durable temporal stores and recovery, production-grade
 incremental temporal evaluation, distributed multi-agent reservation coordination,
 additional RIDs, and a future Penghou.Hufu.Dogwood adapter. These belong to
 separately commissioned work; Hufu integration never becomes a core dependency.
+
+---
+
+## Deferred Research Initiatives
+
+### TI-001 — Temporal Authorization Intelligence
+
+**Status:** DEFERRED — PENDING ARCHITECTURE AND FEASIBILITY COMMISSION
+
+**Objective:** Investigate a database-backed, queryable, bitemporal authorization platform using existing CedarSharp, DogwoodSharp and MinigrafSharp libraries.
+
+**Motivation:** Cedar provides expressive policy-based authorization but primarily addresses individual authorization decisions. We want to investigate complementary capabilities:
+- Enumerate all principals with access to a resource
+- Enumerate all resources accessible to a principal
+- Explain why a permission exists
+- Identify excessive, redundant or conflicting permissions
+- Simulate the impact of policy and entity changes
+- Reconstruct historical authorization decisions
+- Distinguish what was effective at a particular time from what the system knew at that time
+- Evaluate scheduled and future permissions
+- Support both Cedar and Dogwood policies through a unified authorization and auditing interface
+
+**Existing Components:**
+- **CedarSharp:** Stable .NET binding to native Cedar engine; authoritative evaluation semantics; potential reference oracle for differential qualification
+- **DogwoodSharp:** Temporal policy parsing, macro expansion, validation and lowering; experimental CedarSharp evaluation adapter; temporal policy expressions beyond ordinary Cedar policies
+- **MinigrafSharp:** Embedded bitemporal graph database with recursive Datalog queries; prepared queries, explicit transactions, valid-time and transaction-time queries; potential persistence and query backend
+
+**Architectural Direction:**
+- Separate integration library (no cross-dependencies between component repositories)
+- Distinguish: policy ingestion/validation → normalization/representation → temporal persistence → candidate discovery/query planning → authoritative evaluation → explanation/provenance → historical reconstruction/impact analysis
+- Three independent temporal concepts: Dogwood policy temporal conditions, valid time, transaction time
+- Pluggable persistence/query interfaces (MinigrafSharp not an irreversible dependency)
+- Alternative backends: in-memory reference, Zhinu/SQLite, LatticeDbSharp
+
+**Proposed Research Milestones:**
+- **M0** — Existing component and upstream assessment
+- **M1** — Common authorization representation
+- **M2** — In-memory reference implementation
+- **M3** — Temporal persistence feasibility
+- **M4** — Authorization intelligence (ListPrincipalsAsync, ListResourcesAsync, ExplainAccessAsync, AuthorizeAtAsync, GetPermissionHistoryAsync, SimulatePolicyChangeAsync)
+- **M5** — Policy-to-query compilation (Cedar partial evaluation, Datalog translation, sound candidate discovery)
+- **M6** — Reliability and security qualification
+- **M7** — Optional managed implementation research (only if justified)
+
+**Dependencies:** CedarSharp stabilization, DogwoodSharp D3 closure, MinigrafSharp capabilities assessment
+
+**Commission Boundaries:** Roadmap registration only. Do not commence implementation, create repository, modify existing libraries, or launch extensive research. Separate architecture and feasibility commission required.
