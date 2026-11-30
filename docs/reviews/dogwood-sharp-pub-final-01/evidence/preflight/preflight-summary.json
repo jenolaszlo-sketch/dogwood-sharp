@@ -1,0 +1,143 @@
+{
+    "schemaVersion":  1,
+    "commission":  "DOGWOOD-SHARP-PUB-FINAL-01",
+    "phase":  "preflight before production credential acquisition",
+    "recordedAtUtc":  "2026-11-30T09:45:25.9211321Z",
+    "repository":  {
+                       "localMain":  "823170f7fadcd366de69799a7bdd005edd8f8d2a",
+                       "originMain":  "823170f7fadcd366de69799a7bdd005edd8f8d2a",
+                       "localOriginAgree":  true,
+                       "localTree":  "8562542366d0773e57fdc62619c579ea665c780f",
+                       "trackedDiffEmpty":  true,
+                       "stagedDiffEmpty":  true
+                   },
+    "qualifiedIdentity":  {
+                              "implementationCommit":  "a26bc1d6ebbec2423a04571336fa606c2847d84e",
+                              "implementationTree":  "6b35c38ced8c9b0cd3586a2eb884510b29bdce1d",
+                              "implementationTreeMatchesCorrectedIdentity":  true,
+                              "reconcileBlob":  "d4650924294ac4cbb9a89607d14d6aedd30c6586",
+                              "invokeBlob":  "dfa6845122ab2f8afdfd52dd583e2aedd1b6ff9e",
+                              "reconcileBlobMatchesExpected":  true,
+                              "invokeBlobMatchesExpected":  true,
+                              "workflowBlob":  "8a0bef1525a395d8e7f665887412db892bf9eac4"
+                          },
+    "identityCorrectionManifest":  {
+                                       "package":  "docs/reviews/dogwood-sharp-pub-remed-01-r2-f01",
+                                       "entries":  16,
+                                       "failures":  [
+
+                                                    ],
+                                       "passed":  true
+                                   },
+    "publicationPlan":  {
+                            "sha256":  "4212a5ed814da84a8750b81498e1d03737f4706048bc85e981f27b5f815ead01",
+                            "expectedSha256":  "4212a5ed814da84a8750b81498e1d03737f4706048bc85e981f27b5f815ead01",
+                            "matches":  true
+                        },
+    "acceptedInventory":  {
+                              "inventorySha256":  "524819fcea620889e45e62c5645a11fec0c8a01a7062973dd8c80bd3901bf252",
+                              "artifacts":  [
+                                                {
+                                                    "order":  1,
+                                                    "id":  "DogwoodSharp",
+                                                    "version":  "0.1.0-preview.1",
+                                                    "file":  "DogwoodSharp.0.1.0-preview.1.nupkg",
+                                                    "expectedSha256":  "384e013a236bfcb9b761a92ff861f0df54b2e8a736a5f2c1fb778268307b1911",
+                                                    "observedSha256":  "384e013a236bfcb9b761a92ff861f0df54b2e8a736a5f2c1fb778268307b1911",
+                                                    "expectedSize":  18772211,
+                                                    "observedSize":  18772211,
+                                                    "identical":  true
+                                                },
+                                                {
+                                                    "order":  2,
+                                                    "id":  "DogwoodSharp",
+                                                    "version":  "0.1.0-preview.1",
+                                                    "file":  "DogwoodSharp.0.1.0-preview.1.snupkg",
+                                                    "expectedSha256":  "e35ae30ef409b44402f32361dcec800a57b7499cd610e2345773d6adafbad563",
+                                                    "observedSha256":  "e35ae30ef409b44402f32361dcec800a57b7499cd610e2345773d6adafbad563",
+                                                    "expectedSize":  26896,
+                                                    "observedSize":  26896,
+                                                    "identical":  true
+                                                },
+                                                {
+                                                    "order":  3,
+                                                    "id":  "DogwoodSharp.CedarSharp",
+                                                    "version":  "0.1.0-experimental.1",
+                                                    "file":  "DogwoodSharp.CedarSharp.0.1.0-experimental.1.nupkg",
+                                                    "expectedSha256":  "3d882e6be062ed998cf05e485b06dee4868819785e22fdf702d5050ba306daa4",
+                                                    "observedSha256":  "3d882e6be062ed998cf05e485b06dee4868819785e22fdf702d5050ba306daa4",
+                                                    "expectedSize":  53207,
+                                                    "observedSize":  53207,
+                                                    "identical":  true
+                                                },
+                                                {
+                                                    "order":  4,
+                                                    "id":  "DogwoodSharp.CedarSharp",
+                                                    "version":  "0.1.0-experimental.1",
+                                                    "file":  "DogwoodSharp.CedarSharp.0.1.0-experimental.1.snupkg",
+                                                    "expectedSha256":  "49cefe0d69af687659c60decb141c56a1773b0583784586cd3ee09e5ea1803fd",
+                                                    "observedSha256":  "49cefe0d69af687659c60decb141c56a1773b0583784586cd3ee09e5ea1803fd",
+                                                    "expectedSize":  23593,
+                                                    "observedSize":  23593,
+                                                    "identical":  true
+                                                }
+                                            ],
+                              "allArtifactsIdentical":  true
+                          },
+    "sourceArtifact":  {
+                           "id":  15226757191,
+                           "name":  "dogwoodsharp-d3-candidates",
+                           "digest":  "sha256:86df4ea69bd39c5ad798b8cd34bc5d32b6dfed1436f85bdad37269f0772ec6ad",
+                           "expectedDigest":  "sha256:86df4ea69bd39c5ad798b8cd34bc5d32b6dfed1436f85bdad37269f0772ec6ad",
+                           "expired":  false,
+                           "expiresAt":  "2027-02-25T19:00:24Z",
+                           "expiresAtMatchesInventory":  true,
+                           "retentionCurrent":  true
+                       },
+    "ownerSide":  {
+                      "liveAuthorizationFilePresent":  true,
+                      "repositoryVariableCount":  0,
+                      "nutgetUserVariableConfigured":  false,
+                      "publicationEnvironmentPresent":  true,
+                      "publicationEnvironmentName":  "nuget-publication",
+                      "nugetTrustedPublishingVerified":  false,
+                      "nugetTrustedPublishingVerificationNote":  "NuGet.org trusted publishing configuration cannot be verified without initiating live OIDC credential acquisition, which this commission prohibits before all prerequisites are established."
+                  },
+    "remoteAvailability":  {
+                               "packageIndexProbes":  [
+                                                          "https://api.nuget.org/v3-flatcontainer/dogwoodsharp/index.json status=404",
+                                                          "https://api.nuget.org/v3-flatcontainer/dogwoodsharp/0.1.0-preview.1/dogwoodsharp.0.1.0-preview.1.nupkg status=404",
+                                                          "https://api.nuget.org/v3-flatcontainer/dogwoodsharp.cedarsharp/index.json status=404",
+                                                          "https://api.nuget.org/v3-flatcontainer/dogwoodsharp.cedarsharp/0.1.0-experimental.1/dogwoodsharp.cedarsharp.0.1.0-experimental.1.nupkg status=404"
+                                                      ],
+                               "packageVersionsPublished":  false,
+                               "symbolProbeLines":  [
+                                                        "https://symbols.nuget.org/download/symbols/DogwoodSharp.pdb/00106C0A22D74A1BAE298F1BA8B30DF6ffffffff/DogwoodSharp.pdb status=403",
+                                                        "https://symbols.nuget.org/download/symbols/DogwoodSharp.pdb/AEDCBDF8980048AD9C18281ED3CD34AFffffffff/DogwoodSharp.pdb status=403",
+                                                        "https://symbols.nuget.org/download/symbols/DogwoodSharp.CedarSharp.pdb/81AEB2DE8F9846669B12B2968C31A176ffffffff/DogwoodSharp.CedarSharp.pdb status=403",
+                                                        "https://symbols.nuget.org/download/symbols/DogwoodSharp.CedarSharp.pdb/AAB34EC1682D4A44B1B5B8497C44187Affffffff/DogwoodSharp.CedarSharp.pdb status=403"
+                                                    ],
+                               "symbolAvailabilityConclusive":  false,
+                               "note":  "Symbol probes returned HTTP 403; absence was not asserted from an inconclusive symbol response."
+                           },
+    "publicationState":  {
+                             "livePublicationStateBranchPresent":  false,
+                             "journalManualGateObserved":  true,
+                             "hostedDryRun":  {
+                                                  "runId":  46182737860,
+                                                  "conclusion":  "success",
+                                                  "headSha":  "a26bc1d6ebbec2423a04571336fa606c2847d84e",
+                                                  "headShaMatchesImplementation":  true,
+                                                  "publishJobConclusion":  "skipped",
+                                                  "publishJobSteps":  0,
+                                                  "publishJobSkipped":  true
+                                              },
+                             "productionCredentialsAcquired":  false,
+                             "productionTransportInvoked":  false
+                         },
+    "blockers":  [
+                     "NUGET_USER repository variable is not configured",
+                     "NuGet trusted publishing prerequsite is not independently verified"
+                 ],
+    "preflightPassed":  false
+}

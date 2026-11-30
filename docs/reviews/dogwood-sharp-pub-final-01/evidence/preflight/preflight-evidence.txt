@@ -1,0 +1,231 @@
+--- Command: git rev-parse HEAD
+823170f7fadcd366de69799a7bdd005edd8f8d2a
+
+--- Command: git rev-parse origin/main
+823170f7fadcd366de69799a7bdd005edd8f8d2a
+
+--- Command: git rev-parse HEAD^{tree}
+8562542366d0773e57fdc62619c579ea665c780f
+
+--- Command: git rev-parse a26bc1d6ebbec2423a04571336fa606c2847d84e^{tree}
+6b35c38ced8c9b0cd3586a2eb884510b29bdce1d
+
+--- Command: git rev-parse HEAD:scripts/publication/Reconcile-Publication.ps1
+d4650924294ac4cbb9a89607d14d6aedd30c6586
+
+--- Command: git rev-parse HEAD:scripts/publication/Invoke-PublicationOperation.ps1
+dfa6845122ab2f8afdfd52dd583e2aedd1b6ff9e
+
+--- Command: git rev-parse HEAD:.github/workflows/publish.yml
+8a0bef1525a395d8e7f665887412db892bf9eac4
+
+--- Command: git diff --name-only HEAD
+
+
+--- Command: git diff --cached --name-only HEAD
+
+
+--- Command: git status --short --untracked-files=all
+?? artifacts-downloaded/console.log
+?? artifacts-downloaded/lifecycle-corrected-reference.json
+?? artifacts-downloaded/observations-corrected-reference.json
+?? console.log
+?? dispatch.json
+?? docs/reviews/dogwood-sharp-pub-final-01/evidence/preflight/hosted-dry-run-46182737860.json
+?? docs/reviews/dogwood-sharp-pub-final-01/evidence/preflight/live-journal-contents.txt
+?? docs/reviews/dogwood-sharp-pub-final-01/evidence/preflight/preflight-evidence.txt
+?? docs/reviews/dogwood-sharp-pub-final-01/evidence/preflight/preflight-summary.json
+?? docs/reviews/dogwood-sharp-pub-final-01/evidence/preflight/publication-environment.json
+?? docs/reviews/dogwood-sharp-pub-final-01/evidence/preflight/remote-heads.txt
+?? docs/reviews/dogwood-sharp-pub-final-01/evidence/preflight/remote-package-probes.txt
+?? docs/reviews/dogwood-sharp-pub-final-01/evidence/preflight/remote-symbol-probes.txt
+?? docs/reviews/dogwood-sharp-pub-final-01/evidence/preflight/repository-variables.json
+?? docs/reviews/dogwood-sharp-pub-final-01/evidence/preflight/source-artifact-metadata.json
+?? docs/reviews/dogwood-sharp-pub-prep-01/OWNER-AUTHORIZATION-PUBLICATION.json
+?? lifecycle-corrected-reference.json
+?? observations-corrected-reference.json
+
+--- Command: scripts/publication/Test-WorkflowLock.ps1 -RepositoryRoot D:\projects\dogwood-sharp -LockPath docs/reviews/dogwood-sharp-pub-prep-01/publication-workflow.lock.json
+PUBLICATION_WORKFLOW_LOCK=VERIFIED
+
+--- Command: verify identity-correction manifest docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/manifest.sha256 over committed blob bytes
+entries=16 failures=0 failures=
+
+--- Command: verify accepted artifacts against publication-inventory.json
+[
+    {
+        "order":  1,
+        "id":  "DogwoodSharp",
+        "version":  "0.1.0-preview.1",
+        "file":  "DogwoodSharp.0.1.0-preview.1.nupkg",
+        "expectedSha256":  "384e013a236bfcb9b761a92ff861f0df54b2e8a736a5f2c1fb778268307b1911",
+        "observedSha256":  "384e013a236bfcb9b761a92ff861f0df54b2e8a736a5f2c1fb778268307b1911",
+        "expectedSize":  18772211,
+        "observedSize":  18772211,
+        "identical":  true
+    },
+    {
+        "order":  2,
+        "id":  "DogwoodSharp",
+        "version":  "0.1.0-preview.1",
+        "file":  "DogwoodSharp.0.1.0-preview.1.snupkg",
+        "expectedSha256":  "e35ae30ef409b44402f32361dcec800a57b7499cd610e2345773d6adafbad563",
+        "observedSha256":  "e35ae30ef409b44402f32361dcec800a57b7499cd610e2345773d6adafbad563",
+        "expectedSize":  26896,
+        "observedSize":  26896,
+        "identical":  true
+    },
+    {
+        "order":  3,
+        "id":  "DogwoodSharp.CedarSharp",
+        "version":  "0.1.0-experimental.1",
+        "file":  "DogwoodSharp.CedarSharp.0.1.0-experimental.1.nupkg",
+        "expectedSha256":  "3d882e6be062ed998cf05e485b06dee4868819785e22fdf702d5050ba306daa4",
+        "observedSha256":  "3d882e6be062ed998cf05e485b06dee4868819785e22fdf702d5050ba306daa4",
+        "expectedSize":  53207,
+        "observedSize":  53207,
+        "identical":  true
+    },
+    {
+        "order":  4,
+        "id":  "DogwoodSharp.CedarSharp",
+        "version":  "0.1.0-experimental.1",
+        "file":  "DogwoodSharp.CedarSharp.0.1.0-experimental.1.snupkg",
+        "expectedSha256":  "49cefe0d69af687659c60decb141c56a1773b0583784586cd3ee09e5ea1803fd",
+        "observedSha256":  "49cefe0d69af687659c60decb141c56a1773b0583784586cd3ee09e5ea1803fd",
+        "expectedSize":  23593,
+        "observedSize":  23593,
+        "identical":  true
+    }
+]
+
+--- Command: git cat-file blob HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/hosted/publication-plan.json; SHA-256
+4212a5ed814da84a8750b81498e1d03737f4706048bc85e981f27b5f815ead01
+
+--- Command: accepted publication plan SHA-256 expected 4212a5ed814da84a8750b81498e1d03737f4706048bc85e981f27b5f815ead01
+match=True
+
+--- Command: gh api repos/jenolaszlo-sketch/dogwood-sharp/actions/artifacts/15226757191
+{
+    "id":  15226757191,
+    "node_id":  "MDg6QXJ0aWZhY3QxNTIyNjc1NzE5MQ==",
+    "name":  "dogwoodsharp-d3-candidates",
+    "size_in_bytes":  18794042,
+    "url":  "https://api.github.com/repos/jenolaszlo-sketch/dogwood-sharp/actions/artifacts/15226757191",
+    "archive_download_url":  "https://api.github.com/repos/jenolaszlo-sketch/dogwood-sharp/actions/artifacts/15226757191/zip",
+    "expired":  false,
+    "digest":  "sha256:86df4ea69bd39c5ad798b8cd34bc5d32b6dfed1436f85bdad37269f0772ec6ad",
+    "created_at":  "2026-11-27T19:19:21Z",
+    "updated_at":  "2026-11-27T19:19:21Z",
+    "expires_at":  "2027-02-25T19:00:24Z",
+    "workflow_run":  {
+                         "id":  46053558029,
+                         "repository_id":  1459753885,
+                         "head_repository_id":  1459753885,
+                         "head_branch":  "main",
+                         "head_sha":  "58b0a3332391d85cdf19fd7b794d79516d2ecdfe"
+                     }
+}
+
+--- Command: source artifact retention current
+expired=False expiresAt=2027-02-25T19:00:24Z valid=True
+
+--- Command: gh api repos/jenolaszlo-sketch/dogwood-sharp/actions/variables
+{
+    "variables":  [
+
+                  ],
+    "total_count":  0
+}
+
+--- Command: gh api repos/jenolaszlo-sketch/dogwood-sharp/environments/nuget-publication
+{
+    "id":  28836538123,
+    "node_id":  "EN_kwDOVwITnc8AAAAGtsqnCw",
+    "name":  "nuget-publication",
+    "url":  "https://api.github.com/repos/jenolaszlo-sketch/dogwood-sharp/environments/nuget-publication",
+    "html_url":  "https://github.com/jenolaszlo-sketch/dogwood-sharp/deployments/activity_log?environments_filter=nuget-publication",
+    "created_at":  "2026-11-28T08:56:15Z",
+    "updated_at":  "2026-11-28T08:56:15Z",
+    "can_admins_bypass":  true,
+    "protection_rules":  [
+                             {
+                                 "id":  74335444,
+                                 "node_id":  "GA_kwDOVwITnc4EbkTU",
+                                 "type":  "required_reviewers",
+                                 "prevent_self_review":  false,
+                                 "reviewers":  [
+                                                   {
+                                                       "type":  "User",
+                                                       "reviewer":  {
+                                                                        "login":  "jenolaszlo-sketch",
+                                                                        "id":  312601944,
+                                                                        "node_id":  "U_kgDOEqHtWA",
+                                                                        "avatar_url":  "https://avatars.githubusercontent.com/u/312601944?v=4",
+                                                                        "gravatar_id":  "",
+                                                                        "url":  "https://api.github.com/users/jenolaszlo-sketch",
+                                                                        "html_url":  "https://github.com/jenolaszlo-sketch",
+                                                                        "followers_url":  "https://api.github.com/users/jenolaszlo-sketch/followers",
+                                                                        "following_url":  "https://api.github.com/users/jenolaszlo-sketch/following{/other_user}",
+                                                                        "gists_url":  "https://api.github.com/users/jenolaszlo-sketch/gists{/gist_id}",
+                                                                        "starred_url":  "https://api.github.com/users/jenolaszlo-sketch/starred{/owner}{/repo}",
+                                                                        "subscriptions_url":  "https://api.github.com/users/jenolaszlo-sketch/subscriptions",
+                                                                        "organizations_url":  "https://api.github.com/users/jenolaszlo-sketch/orgs",
+                                                                        "repos_url":  "https://api.github.com/users/jenolaszlo-sketch/repos",
+                                                                        "events_url":  "https://api.github.com/users/jenolaszlo-sketch/events{/privacy}",
+                                                                        "received_events_url":  "https://api.github.com/users/jenolaszlo-sketch/received_events",
+                                                                        "type":  "User",
+                                                                        "user_view_type":  "public",
+                                                                        "site_admin":  false
+                                                                    }
+                                                   }
+                                               ]
+                             },
+                             {
+                                 "id":  74335445,
+                                 "node_id":  "GA_kwDOVwITnc4EbkTV",
+                                 "type":  "branch_policy"
+                             }
+                         ],
+    "deployment_branch_policy":  {
+                                     "protected_branches":  false,
+                                     "custom_branch_policies":  true
+                                 }
+}
+
+--- Command: Test-Path docs/reviews/dogwood-sharp-pub-prep-01/OWNER-AUTHORIZATION-PUBLICATION.json
+exists=True
+
+--- Command: git ls-remote --heads origin
+823170f7fadcd366de69799a7bdd005edd8f8d2a	refs/heads/main
+7788649b45fccf31ad40d5f8618b3a22b5ebdba7	refs/heads/publication-state-qual-r1
+3b5bbb8e122c3a670f4d8e8a4639f268fddb620a	refs/heads/publication-state-qual-r1-20261128133028
+1e13f82b3b6ad5a86123504bd4bc739df0e6f379	refs/heads/publication-state-qual-r1-corrupt
+ab508aef3cdaa00776a81feb8ad8c7d338b7d422	refs/heads/publication-state-qual-r1-corrupt-20261128133028
+6f21032cf0ff27cd994a79459359c979482546e1	refs/heads/publication-state-qual-r1-rollback
+6f21032cf0ff27cd994a79459359c979482546e1	refs/heads/publication-state-qual-r1-rollback-20261128133028
+cf924e268760e212e5d0837ef3691f50af948ec7	refs/heads/publication-state-qual-r1-truncated
+aad610c66d5589231455e4e5658adaac6ec6ad77	refs/heads/publication-state-qual-r1-truncated-20261128133028
+
+--- Command: gh api repos/jenolaszlo-sketch/dogwood-sharp/contents/publication-state/journal.jsonl?ref=publication-state
+gh.exe : gh: No commit found for the ref publication-state (HTTP 404)
+At D:\dogwood-sharp-qual-r2-f01-work\New-FinalPreflightEvidence.ps1:145 char:15
++ ... ournalApi = & gh api "repos/jenolaszlo-sketch/dogwood-sharp/contents/ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (gh: No commit f...tate (HTTP 404):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+{"message":"No commit found for the ref publication-state","documentation_url":"https://docs.github.com/v3/repos/contents/","status":"404"}
+
+--- Command: remote package availability probes (HEAD)
+https://api.nuget.org/v3-flatcontainer/dogwoodsharp/index.json status=404
+https://api.nuget.org/v3-flatcontainer/dogwoodsharp/0.1.0-preview.1/dogwoodsharp.0.1.0-preview.1.nupkg status=404
+https://api.nuget.org/v3-flatcontainer/dogwoodsharp.cedarsharp/index.json status=404
+https://api.nuget.org/v3-flatcontainer/dogwoodsharp.cedarsharp/0.1.0-experimental.1/dogwoodsharp.cedarsharp.0.1.0-experimental.1.nupkg status=404
+
+--- Command: remote symbol availability probes (HEAD)
+https://symbols.nuget.org/download/symbols/DogwoodSharp.pdb/00106C0A22D74A1BAE298F1BA8B30DF6ffffffff/DogwoodSharp.pdb status=403
+https://symbols.nuget.org/download/symbols/DogwoodSharp.pdb/AEDCBDF8980048AD9C18281ED3CD34AFffffffff/DogwoodSharp.pdb status=403
+https://symbols.nuget.org/download/symbols/DogwoodSharp.CedarSharp.pdb/81AEB2DE8F9846669B12B2968C31A176ffffffff/DogwoodSharp.CedarSharp.pdb status=403
+https://symbols.nuget.org/download/symbols/DogwoodSharp.CedarSharp.pdb/AAB34EC1682D4A44B1B5B8497C44187Affffffff/DogwoodSharp.CedarSharp.pdb status=403
+

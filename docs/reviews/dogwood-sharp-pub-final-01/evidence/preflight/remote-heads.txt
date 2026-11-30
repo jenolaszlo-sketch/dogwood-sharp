@@ -1,0 +1,9 @@
+823170f7fadcd366de69799a7bdd005edd8f8d2a	refs/heads/main
+7788649b45fccf31ad40d5f8618b3a22b5ebdba7	refs/heads/publication-state-qual-r1
+3b5bbb8e122c3a670f4d8e8a4639f268fddb620a	refs/heads/publication-state-qual-r1-20261128133028
+1e13f82b3b6ad5a86123504bd4bc739df0e6f379	refs/heads/publication-state-qual-r1-corrupt
+ab508aef3cdaa00776a81feb8ad8c7d338b7d422	refs/heads/publication-state-qual-r1-corrupt-20261128133028
+6f21032cf0ff27cd994a79459359c979482546e1	refs/heads/publication-state-qual-r1-rollback
+6f21032cf0ff27cd994a79459359c979482546e1	refs/heads/publication-state-qual-r1-rollback-20261128133028
+cf924e268760e212e5d0837ef3691f50af948ec7	refs/heads/publication-state-qual-r1-truncated
+aad610c66d5589231455e4e5658adaac6ec6ad77	refs/heads/publication-state-qual-r1-truncated-20261128133028

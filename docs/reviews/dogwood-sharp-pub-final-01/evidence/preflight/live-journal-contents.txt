@@ -1,0 +1,8 @@
+gh.exe : gh: No commit found for the ref publication-state (HTTP 404)
+At D:\dogwood-sharp-qual-r2-f01-work\New-FinalPreflightEvidence.ps1:145 char:15
++ ... ournalApi = & gh api "repos/jenolaszlo-sketch/dogwood-sharp/contents/ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (gh: No commit f...tate (HTTP 404):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+{"message":"No commit found for the ref publication-state","documentation_url":"https://docs.github.com/v3/repos/contents/","status":"404"}

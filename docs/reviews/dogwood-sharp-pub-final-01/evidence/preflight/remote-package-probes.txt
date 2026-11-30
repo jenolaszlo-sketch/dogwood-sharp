@@ -1,0 +1,4 @@
+https://api.nuget.org/v3-flatcontainer/dogwoodsharp/index.json status=404
+https://api.nuget.org/v3-flatcontainer/dogwoodsharp/0.1.0-preview.1/dogwoodsharp.0.1.0-preview.1.nupkg status=404
+https://api.nuget.org/v3-flatcontainer/dogwoodsharp.cedarsharp/index.json status=404
+https://api.nuget.org/v3-flatcontainer/dogwoodsharp.cedarsharp/0.1.0-experimental.1/dogwoodsharp.cedarsharp.0.1.0-experimental.1.nupkg status=404
