@@ -1,0 +1,13 @@
+--- Command: gh api repos/jenolaszlo-sketch/dogwood-sharp/actions/variables ---
+{"variables":[],"total_count":0}
+--- Command: gh api repos/jenolaszlo-sketch/dogwood-sharp/actions/variables/NUGET_USER ---
+gh : gh: Not Found (HTTP 404)
+At line:1 char:325
++ ... --'; $one = gh api repos/jenolaszlo-sketch/dogwood-sharp/actions/vari ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (gh: Not Found (HTTP 404):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+{"message":"Not Found","documentation_url":"https://docs.github.com/rest/actions/variables#get-a-repository-variable","status":"404"}
+--- Independent conclusion ---
+NUGET_USER repository variable is observed as absent; owner instruction that administrative prerequisites were addressed is not independently satisfied for this repository variable.

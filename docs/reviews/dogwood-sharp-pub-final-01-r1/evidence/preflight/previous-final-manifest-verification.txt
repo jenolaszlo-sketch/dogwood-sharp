@@ -1,0 +1,11 @@
+--- Previous final commission evidence manifest verification at canonical main afdb490 ---
+FINAL_MANIFEST commit=afdb490414ea6519a875fa7f6c672d045bff3840 originMain=afdb490414ea6519a875fa7f6c672d045bff3840 match=True
+FINAL_MANIFEST entries=18 failures=0
+FINAL_MANIFEST_COVERAGE committed=18 listed=18 unlisted=0 absent=0 difference=0
+FINAL_LEFTOVERS count=6 difference=1
+FINAL_PRODUCTION reconcile=d4650924294ac4cbb9a89607d14d6aedd30c6586 invoke=dfa6845122ab2f8afdfd52dd583e2aedd1b6ff9e workflow=8a0bef1525a395d8e7f665887412db892bf9eac4
+  LEFTOVERDIFF @{InputObject=docs/reviews/dogwood-sharp-pub-final-01-r1/; SideIndicator=<=}
+
+--- Previous final commission manifest file SHA-256 ---
+abd9e9d77e2fda1032a7a4316116e3b7d12677a1e2b7fa978ee5a9c9dc925715
+Expected: abd9e9d77e2fda1032a7a4316116e3b7d12677a1e2b7fa978ee5a9c9dc925715
