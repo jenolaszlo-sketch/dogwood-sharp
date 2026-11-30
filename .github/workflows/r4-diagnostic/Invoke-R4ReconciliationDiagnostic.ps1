@@ -15,6 +15,10 @@ $reconcileLog = Join-Path $env:RUNNER_TEMP 'r4-reconcile-arguments.jsonl'
 Remove-Item -LiteralPath $transportMarker -Force -ErrorAction SilentlyContinue
 Remove-Item -LiteralPath $reconcileLog -Force -ErrorAction SilentlyContinue
 
+if ($env:GH_TOKEN -and -not $env:GITHUB_TOKEN) {
+    $env:GITHUB_TOKEN = $env:GH_TOKEN
+}
+
 & chmod +x $transportBlocker
 
 Write-Host "Runner OS: $($PSVersionTable.OS)"
