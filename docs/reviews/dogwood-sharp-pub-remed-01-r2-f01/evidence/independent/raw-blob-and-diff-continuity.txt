@@ -1,0 +1,365 @@
+=== Independent verification: executable blob and diff continuity (Phase B) ===
+Repository: D:\projects\dogwood-sharp
+Date (UTC): 2026-11-30T08:26:16.2495252Z
+
+--- Section 1: blob resolution at each reviewed commit ---
+$ git rev-parse "a26bc1d6ebbec2423a04571336fa606c2847d84e:scripts/publication/Reconcile-Publication.ps1"
+d4650924294ac4cbb9a89607d14d6aedd30c6586
+EXIT=0
+
+$ git rev-parse "a26bc1d6ebbec2423a04571336fa606c2847d84e:scripts/publication/Invoke-PublicationOperation.ps1"
+dfa6845122ab2f8afdfd52dd583e2aedd1b6ff9e
+EXIT=0
+
+$ git rev-parse "2828c84d79ed5eb01ce84a4b42e027903a489a1d:scripts/publication/Reconcile-Publication.ps1"
+d4650924294ac4cbb9a89607d14d6aedd30c6586
+EXIT=0
+
+$ git rev-parse "2828c84d79ed5eb01ce84a4b42e027903a489a1d:scripts/publication/Invoke-PublicationOperation.ps1"
+dfa6845122ab2f8afdfd52dd583e2aedd1b6ff9e
+EXIT=0
+
+$ git rev-parse "37b729b42e354b1c97ce93e4932e24a25630b11d:scripts/publication/Reconcile-Publication.ps1"
+d4650924294ac4cbb9a89607d14d6aedd30c6586
+EXIT=0
+
+$ git rev-parse "37b729b42e354b1c97ce93e4932e24a25630b11d:scripts/publication/Invoke-PublicationOperation.ps1"
+dfa6845122ab2f8afdfd52dd583e2aedd1b6ff9e
+EXIT=0
+
+$ git rev-parse "6e731f04d9cd81331ab12b04544839eef63eda4b:scripts/publication/Reconcile-Publication.ps1"
+d4650924294ac4cbb9a89607d14d6aedd30c6586
+EXIT=0
+
+$ git rev-parse "6e731f04d9cd81331ab12b04544839eef63eda4b:scripts/publication/Invoke-PublicationOperation.ps1"
+dfa6845122ab2f8afdfd52dd583e2aedd1b6ff9e
+EXIT=0
+
+--- Section 2: expected blob comparison ---
+a26bc1d6ebbec2423a04571336fa606c2847d84e : scripts/publication/Reconcile-Publication.ps1 => expected d4650924294ac4cbb9a89607d14d6aedd30c6586 | got d4650924294ac4cbb9a89607d14d6aedd30c6586 | MATCH=True
+a26bc1d6ebbec2423a04571336fa606c2847d84e : scripts/publication/Invoke-PublicationOperation.ps1 => expected dfa6845122ab2f8afdfd52dd583e2aedd1b6ff9e | got dfa6845122ab2f8afdfd52dd583e2aedd1b6ff9e | MATCH=True
+2828c84d79ed5eb01ce84a4b42e027903a489a1d : scripts/publication/Reconcile-Publication.ps1 => expected d4650924294ac4cbb9a89607d14d6aedd30c6586 | got d4650924294ac4cbb9a89607d14d6aedd30c6586 | MATCH=True
+2828c84d79ed5eb01ce84a4b42e027903a489a1d : scripts/publication/Invoke-PublicationOperation.ps1 => expected dfa6845122ab2f8afdfd52dd583e2aedd1b6ff9e | got dfa6845122ab2f8afdfd52dd583e2aedd1b6ff9e | MATCH=True
+37b729b42e354b1c97ce93e4932e24a25630b11d : scripts/publication/Reconcile-Publication.ps1 => expected d4650924294ac4cbb9a89607d14d6aedd30c6586 | got d4650924294ac4cbb9a89607d14d6aedd30c6586 | MATCH=True
+37b729b42e354b1c97ce93e4932e24a25630b11d : scripts/publication/Invoke-PublicationOperation.ps1 => expected dfa6845122ab2f8afdfd52dd583e2aedd1b6ff9e | got dfa6845122ab2f8afdfd52dd583e2aedd1b6ff9e | MATCH=True
+6e731f04d9cd81331ab12b04544839eef63eda4b : scripts/publication/Reconcile-Publication.ps1 => expected d4650924294ac4cbb9a89607d14d6aedd30c6586 | got d4650924294ac4cbb9a89607d14d6aedd30c6586 | MATCH=True
+6e731f04d9cd81331ab12b04544839eef63eda4b : scripts/publication/Invoke-PublicationOperation.ps1 => expected dfa6845122ab2f8afdfd52dd583e2aedd1b6ff9e | got dfa6845122ab2f8afdfd52dd583e2aedd1b6ff9e | MATCH=True
+
+ALL_REVIEWED_COMMITS_MATCH=True
+
+--- Section 3: production implementation change detection ---
+$ git diff --name-only a26bc1d6ebbec2423a04571336fa606c2847d84e HEAD
+docs/reviews/dogwood-sharp-pub-remed-01-r1/R2-HANDOFF.md
+docs/reviews/dogwood-sharp-pub-remed-01-r1/README.md
+docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/hosted-dry-run.json
+docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/hosted/hosted-run.log
+docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/hosted/publication-plan.json
+docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/hosted/source-metadata.json
+docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/identity-verification.json
+docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/producer-19.log
+docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/producer-archive.json
+docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/producer-github-journal.json
+docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/producer-journal.json
+docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/producer-recovery.json
+docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/symbol-recovery-controls.json
+docs/reviews/dogwood-sharp-pub-remed-01-r1/manifest.sha256
+docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/IDENTITY-CORRECTION.md
+docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/IDENTITY-REFERENCE-INVENTORY.md
+docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/evidence/producer/git-identity-observations.txt
+docs/reviews/dogwood-sharp-pub-remed-01-r2/BASELINE-RECONCILIATION.md
+docs/reviews/dogwood-sharp-pub-remed-01-r2/FINDINGS-REGISTER.md
+docs/reviews/dogwood-sharp-pub-remed-01-r2/PUBLICATION-GATE-REGISTER.md
+docs/reviews/dogwood-sharp-pub-remed-01-r2/QUALIFICATION.md
+docs/reviews/dogwood-sharp-pub-remed-01-r2/REQUIREMENTS-TRACEABILITY.md
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/Run-Controls.ps1
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/archive-11.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/archive-11.log
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/archive-evidence/accepted-original-self-match.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/archive-evidence/duplicate-entry-refused.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/archive-evidence/incorrect-identity-refused.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/archive-evidence/invalid-signature-refused.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/archive-evidence/missing-entry-refused.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/archive-evidence/modified-entry-refused.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/archive-evidence/unexpected-entry-refused.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/archive-evidence/unexpected-signing-content-refused.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/archive-evidence/unsafe-path-refused.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/archive-evidence/untrusted-signature-refused.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/archive-evidence/valid-repository-signing-transformation.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/control-summary.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/github-journal-2.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/github-journal-2.log
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/github-journal-evidence/github-journal-refuses-concurrent-write.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/github-journal-evidence/github-journal-write-ahead-and-readback.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/input-safety-21.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/journal-5.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/journal-5.log
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/journal-evidence/complete-four-operation-state.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/journal-evidence/journal-initialization-binds-inventory.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/journal-evidence/journal-initialization-idempotent.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/journal-evidence/journal-refuses-dry-run-authorization.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/journal-evidence/partial-sequence-refused.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/producer-19.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/producer-19.log
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-21.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-21.log
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/adapter-refused-before-core-verified.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/conflicting-package-becomes-visible.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/delayed-indexing-becomes-visible.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/genuine-first-publication-four-operations.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/http-404-after-ambiguous-attempt-holds.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/inconsistent-journal-refuses.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/matching-package-becomes-visible-during-reconciliation.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/operation-3-response-lost-recovers.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/operation-4-symbol-indexing-pending.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/registry-reset-is-not-absence.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/registry-status429-is-not-absence.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/registry-status503-is-not-absence.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/resume-after-completed-publication.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/runner-terminated-during-publication.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/symbol-first-publication-verified.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/symbols-accepted.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/symbols-available-and-verified.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/symbols-inconsistent-conflict.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/symbols-outcome-unknown.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/upload-accepted-response-lost.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/upload-interrupted-before-response-no-auto-retry.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-27.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-27.log
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp-all-absent-no-prior-attempt-initial-upload-authorized.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp-all-absent-prior-attempt-holds.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp-all-lookups-unavailable-holds.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp-all-matching-verified-no-transport.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp-inconsistent-journal-refuses-transport.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp-mixed-matching-and-unavailable-holds.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp-partial-net10-only-holds-no-transport-no-attempt.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp-partial-net8-only-holds.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp-partial-with-accepted-prior-upload-holds.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp-partial-with-ambiguous-prior-attempt-holds.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp-recorded-partial-hold-blocks-later-upload.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp-symbol-conflict-refuses.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp.CedarSharp-all-absent-no-prior-attempt-initial-upload-authorized.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp.CedarSharp-all-absent-prior-attempt-holds.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp.CedarSharp-all-lookups-unavailable-holds.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp.CedarSharp-all-matching-verified-no-transport.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp.CedarSharp-inconsistent-journal-refuses-transport.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp.CedarSharp-mixed-matching-and-unavailable-holds.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp.CedarSharp-partial-net10-only-holds-no-transport-no-attempt.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp.CedarSharp-partial-net8-only-holds.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp.CedarSharp-partial-with-accepted-prior-upload-holds.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp.CedarSharp-partial-with-ambiguous-prior-attempt-holds.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp.CedarSharp-recorded-partial-hold-blocks-later-upload.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp.CedarSharp-symbol-conflict-refuses.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/synthetic-mixed-matching-conflicting-and-absent-refuses.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/synthetic-n-minus-one-partial-holds.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/synthetic-one-of-3-partial-holds.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/hosted/hosted-run.log
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/hosted/publication-plan.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/hosted/run.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/hosted/source-metadata.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/Build-R2Evidence.ps1
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/New-R2Manifest.ps1
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/Verify-Historical.ps1
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/Verify-R1Manifest-Blob.ps1
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/Verify-R2Inputs.ps1
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/baseline-to-handoff-files.txt
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/candidate-to-handoff-files.txt
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/identity-reconciliation.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/implementation-numstat.txt
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/manifest-verification.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/manifest-verification.log
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/object-identities.txt
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/workflow-lock.log
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/probes/full-availability-after-hold.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/probes/full-availability-after-hold.ps1
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/probes/initial-upload-positive-control.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/probes/initial-upload-positive-control.ps1
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/probes/post-upload-transient-partial.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/probes/post-upload-transient-partial.ps1
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/probes/restart-bypass.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/probes/restart-bypass.ps1
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/Dump-Journal.ps1
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/PartialSymbolProbe-Derived.ps1
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/PartialSymbolProbe-Original.ps1
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/Run-Probe.ps1
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/baseline-journal.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/baseline-journal.jsonl
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/baseline-mock-requests.jsonl
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/baseline-operation.stderr.txt
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/baseline-operation.stdout.txt
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/baseline-original-probe.runner.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/baseline-transport.log
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/derived-probe.diff
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/successor-journal.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/successor-journal.jsonl
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/successor-mock-requests.jsonl
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/successor-operation.stderr.txt
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/successor-operation.stdout.txt
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/successor-original-probe.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/successor-original-probe.runner.json
+docs/reviews/dogwood-sharp-pub-remed-01-r2/manifest.sha256
+EXIT=0
+
+$ git diff --name-status 2828c84d79ed5eb01ce84a4b42e027903a489a1d 37b729b42e354b1c97ce93e4932e24a25630b11d
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/BASELINE-RECONCILIATION.md
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/FINDINGS-REGISTER.md
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/PUBLICATION-GATE-REGISTER.md
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/QUALIFICATION.md
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/REQUIREMENTS-TRACEABILITY.md
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/Run-Controls.ps1
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/archive-11.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/archive-11.log
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/archive-evidence/accepted-original-self-match.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/archive-evidence/duplicate-entry-refused.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/archive-evidence/incorrect-identity-refused.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/archive-evidence/invalid-signature-refused.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/archive-evidence/missing-entry-refused.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/archive-evidence/modified-entry-refused.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/archive-evidence/unexpected-entry-refused.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/archive-evidence/unexpected-signing-content-refused.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/archive-evidence/unsafe-path-refused.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/archive-evidence/untrusted-signature-refused.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/archive-evidence/valid-repository-signing-transformation.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/control-summary.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/github-journal-2.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/github-journal-2.log
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/github-journal-evidence/github-journal-refuses-concurrent-write.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/github-journal-evidence/github-journal-write-ahead-and-readback.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/input-safety-21.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/journal-5.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/journal-5.log
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/journal-evidence/complete-four-operation-state.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/journal-evidence/journal-initialization-binds-inventory.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/journal-evidence/journal-initialization-idempotent.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/journal-evidence/journal-refuses-dry-run-authorization.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/journal-evidence/partial-sequence-refused.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/producer-19.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/producer-19.log
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-21.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-21.log
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/adapter-refused-before-core-verified.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/conflicting-package-becomes-visible.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/delayed-indexing-becomes-visible.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/genuine-first-publication-four-operations.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/http-404-after-ambiguous-attempt-holds.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/inconsistent-journal-refuses.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/matching-package-becomes-visible-during-reconciliation.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/operation-3-response-lost-recovers.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/operation-4-symbol-indexing-pending.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/registry-reset-is-not-absence.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/registry-status429-is-not-absence.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/registry-status503-is-not-absence.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/resume-after-completed-publication.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/runner-terminated-during-publication.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/symbol-first-publication-verified.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/symbols-accepted.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/symbols-available-and-verified.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/symbols-inconsistent-conflict.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/symbols-outcome-unknown.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/upload-accepted-response-lost.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/recovery-evidence/upload-interrupted-before-response-no-auto-retry.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-27.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-27.log
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp-all-absent-no-prior-attempt-initial-upload-authorized.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp-all-absent-prior-attempt-holds.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp-all-lookups-unavailable-holds.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp-all-matching-verified-no-transport.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp-inconsistent-journal-refuses-transport.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp-mixed-matching-and-unavailable-holds.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp-partial-net10-only-holds-no-transport-no-attempt.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp-partial-net8-only-holds.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp-partial-with-accepted-prior-upload-holds.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp-partial-with-ambiguous-prior-attempt-holds.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp-recorded-partial-hold-blocks-later-upload.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp-symbol-conflict-refuses.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp.CedarSharp-all-absent-no-prior-attempt-initial-upload-authorized.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp.CedarSharp-all-absent-prior-attempt-holds.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp.CedarSharp-all-lookups-unavailable-holds.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp.CedarSharp-all-matching-verified-no-transport.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp.CedarSharp-inconsistent-journal-refuses-transport.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp.CedarSharp-mixed-matching-and-unavailable-holds.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp.CedarSharp-partial-net10-only-holds-no-transport-no-attempt.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp.CedarSharp-partial-net8-only-holds.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp.CedarSharp-partial-with-accepted-prior-upload-holds.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp.CedarSharp-partial-with-ambiguous-prior-attempt-holds.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp.CedarSharp-recorded-partial-hold-blocks-later-upload.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/DogwoodSharp.CedarSharp-symbol-conflict-refuses.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/synthetic-mixed-matching-conflicting-and-absent-refuses.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/synthetic-n-minus-one-partial-holds.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/controls/symbol-recovery-evidence/synthetic-one-of-3-partial-holds.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/hosted/hosted-run.log
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/hosted/publication-plan.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/hosted/run.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/hosted/source-metadata.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/Build-R2Evidence.ps1
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/New-R2Manifest.ps1
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/Verify-Historical.ps1
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/Verify-R1Manifest-Blob.ps1
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/Verify-R2Inputs.ps1
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/baseline-to-handoff-files.txt
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/candidate-to-handoff-files.txt
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/identity-reconciliation.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/implementation-numstat.txt
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/manifest-verification.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/manifest-verification.log
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/object-identities.txt
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/workflow-lock.log
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/probes/full-availability-after-hold.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/probes/full-availability-after-hold.ps1
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/probes/initial-upload-positive-control.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/probes/initial-upload-positive-control.ps1
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/probes/post-upload-transient-partial.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/probes/post-upload-transient-partial.ps1
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/probes/restart-bypass.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/probes/restart-bypass.ps1
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/Dump-Journal.ps1
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/PartialSymbolProbe-Derived.ps1
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/PartialSymbolProbe-Original.ps1
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/Run-Probe.ps1
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/baseline-journal.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/baseline-journal.jsonl
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/baseline-mock-requests.jsonl
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/baseline-operation.stderr.txt
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/baseline-operation.stdout.txt
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/baseline-original-probe.runner.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/baseline-transport.log
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/derived-probe.diff
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/successor-journal.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/successor-journal.jsonl
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/successor-mock-requests.jsonl
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/successor-operation.stderr.txt
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/successor-operation.stdout.txt
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/successor-original-probe.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/reproduction/successor-original-probe.runner.json
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2/manifest.sha256
+EXIT=0
+
+$ git diff --name-status 37b729b42e354b1c97ce93e4932e24a25630b11d HEAD
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/IDENTITY-CORRECTION.md
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/IDENTITY-REFERENCE-INVENTORY.md
+A	docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/evidence/producer/git-identity-observations.txt
+EXIT=0
+
+--- Section 4: path-prefix classification ---
+2828c84->37b729b changed paths = 131, inside docs/reviews/dogwood-sharp-pub-remed-01-r2 = 131, outside = 0
+37b729b->HEAD changed paths = 3, inside docs/reviews/dogwood-sharp-pub-remed-01-r2-f01 = 3, outside = 0
+a26bc1d->HEAD changed paths = 148, outside docs/reviews = 0
+
+--- Section 5: implementation trees (scripts/, src/, .github/) unchanged since 2828c84 and 37b729b ---
+$ git diff --name-only 2828c84d79ed5eb01ce84a4b42e027903a489a1d HEAD -- scripts/ src/ .github/
+OUTPUT=[]
+EXIT=0
+
+$ git diff --name-only 37b729b42e354b1c97ce93e4932e24a25630b11d HEAD -- scripts/ src/ .github/
+OUTPUT=[]
+EXIT=0
+
+$ git diff --name-only a26bc1d6ebbec2423a04571336fa606c2847d84e HEAD -- scripts/ src/ .github/
+OUTPUT=[]
+EXIT=0
+
+--- Conclusion ---
+Executable blobs d4650924294ac4cbb9a89607d14d6aedd30c6586 (Reconcile-Publication.ps1) and dfa6845122ab2f8afdfd52dd583e2aedd1b6ff9e (Invoke-PublicationOperation.ps1) identical at a26bc1d, 2828c84, 37b729b, HEAD: True
+No production implementation change since a26bc1d (all changed paths under docs/reviews/): True
+2828c84->37b729b confined to docs/reviews/dogwood-sharp-pub-remed-01-r2: True
+37b729b->HEAD confined to docs/reviews/dogwood-sharp-pub-remed-01-r2-f01: True
+PHASE_B_VERIFIER_END

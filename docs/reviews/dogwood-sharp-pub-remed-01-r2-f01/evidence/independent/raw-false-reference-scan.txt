@@ -1,0 +1,122 @@
+=== Independent verification: false-tree reference scan (Phase B) ===
+Repository: D:\projects\dogwood-sharp
+Date (UTC): 2026-11-30T08:27:03.7127417Z
+Withdrawn (false) tree under test: 82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d
+
+--- Section 1: git grep -n 82e07f1 HEAD ---
+$ git grep -n 82e07f1 HEAD
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r1/R2-HANDOFF.md:50:| Remediation implementation | `a26bc1d6ebbec2423a04571336fa606c2847d84e` / tree `82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d` |
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r1/README.md:53:| Remediation implementation tree | `82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d` |
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/IDENTITY-CORRECTION.md:34:82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/IDENTITY-CORRECTION.md:41:| 1 | `DOGWOOD-SHARP-PUB-REMED-01-R1` producer record | `docs/reviews/dogwood-sharp-pub-remed-01-r1/README.md` | 53 | `Remediation implementation tree` | `82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d` |
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/IDENTITY-CORRECTION.md:42:| 2 | `DOGWOOD-SHARP-PUB-REMED-01-R1` handoff record | `docs/reviews/dogwood-sharp-pub-remed-01-r1/R2-HANDOFF.md` | 50 | `Remediation implementation` row, `/ tree` component | `82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d` |
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/IDENTITY-CORRECTION.md:46:- `git cat-file -t 82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d` returns
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/IDENTITY-CORRECTION.md:49:  `82e07f1`;
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/IDENTITY-CORRECTION.md:57:tree `82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d`.
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/IDENTITY-REFERENCE-INVENTORY.md:8:`82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d`. It is generated from a direct
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/IDENTITY-REFERENCE-INVENTORY.md:9:`git grep -n 82e07f1 HEAD` scan at the canonical main commit and is preserved
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/IDENTITY-REFERENCE-INVENTORY.md:40:invariant is unchanged: prefix match count for `82e07f1` is `0`.
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/IDENTITY-REFERENCE-INVENTORY.md:67:| Withdrawn false tree | `82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d` ΓÇö invalid; not an object in the repository |
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/evidence/producer/git-identity-observations.txt:11:$ git cat-file -t 82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/evidence/producer/git-identity-observations.txt:16:prefix-match-count-82e07f1=0
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/evidence/producer/git-identity-observations.txt:21:$ git grep -n 82e07f1 HEAD
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/evidence/producer/git-identity-observations.txt:22:HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r1/R2-HANDOFF.md:50:| Remediation implementation | `a26bc1d6ebbec2423a04571336fa606c2847d84e` / tree `82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d` |
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/evidence/producer/git-identity-observations.txt:23:HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r1/README.md:53:| Remediation implementation tree | `82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d` |
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/evidence/producer/git-identity-observations.txt:24:HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/BASELINE-RECONCILIATION.md:16:| Producer-declared implementation tree | ╬ô├ç├╢ | `82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d` | **does not exist** |
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/evidence/producer/git-identity-observations.txt:25:HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/BASELINE-RECONCILIATION.md:29:  `82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d`╬ô├ç┬Ñ;
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/evidence/producer/git-identity-observations.txt:26:HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/BASELINE-RECONCILIATION.md:32:  `82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d`╬ô├ç┬Ñ.
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/evidence/producer/git-identity-observations.txt:27:HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/BASELINE-RECONCILIATION.md:38:- `git cat-file -e 82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d` returns a nonzero exit
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/evidence/producer/git-identity-observations.txt:28:HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/BASELINE-RECONCILIATION.md:41:- **0** objects begin with the prefix `82e07f1`;
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/evidence/producer/git-identity-observations.txt:29:HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/FINDINGS-REGISTER.md:17:`82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d` in
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/evidence/producer/git-identity-observations.txt:30:HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/FINDINGS-REGISTER.md:25:- `82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d` is not a valid Git object.
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/evidence/producer/git-identity-observations.txt:31:HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/FINDINGS-REGISTER.md:26:- The repository has 2905 objects and zero objects with prefix `82e07f1`.
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/evidence/producer/git-identity-observations.txt:32:HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/QUALIFICATION.md:25:`82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d`. That tree **does not exist in the
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/evidence/producer/git-identity-observations.txt:33:HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/QUALIFICATION.md:183:| `R2-F01` | The producer package declares a nonexistent remediation implementation tree `82e07f1╬ô├ç┬¬`; the real tree is `6b35c38c╬ô├ç┬¬`. | Mandatory identity contradiction | Open, blocking, not remediated by R2 |
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/evidence/producer/git-identity-observations.txt:34:HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/QUALIFICATION.md:212:append-only record, referencing `82e07f1╬ô├ç┬¬` as a false declaration and
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/evidence/producer/git-identity-observations.txt:35:HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/REQUIREMENTS-TRACEABILITY.md:13:| 2 | Resolve exact commit/tree/blob identities for handoff `2828c84`, implementation candidate `a26bc1d`, and baseline `141f85e`. | PASS for resolution ╬ô├ç├╢ exact trees and blobs resolved. FAIL for the producer-declared implementation tree: `82e07f1╬ô├ç┬¬` does not exist; real tree is `6b35c38c╬ô├ç┬¬`. | `evidence/identity/object-identities.txt`, `evidence/identity/identity-reconciliation.json` |
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/evidence/producer/git-identity-observations.txt:36:HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/Build-R2Evidence.ps1:96:$declaredTree = '82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d'
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/evidence/producer/git-identity-observations.txt:37:HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/Build-R2Evidence.ps1:101:$prefixMatches = @($allObjects | Where-Object { $_.StartsWith('82e07f1') })
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/evidence/producer/git-identity-observations.txt:38:HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/identity-reconciliation.json:15:                                    "declaredTree":  "82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d",
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/BASELINE-RECONCILIATION.md:16:| Producer-declared implementation tree | ΓÇö | `82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d` | **does not exist** |
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/BASELINE-RECONCILIATION.md:29:  `82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d`ΓÇ¥;
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/BASELINE-RECONCILIATION.md:32:  `82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d`ΓÇ¥.
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/BASELINE-RECONCILIATION.md:38:- `git cat-file -e 82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d` returns a nonzero exit
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/BASELINE-RECONCILIATION.md:41:- **0** objects begin with the prefix `82e07f1`;
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/FINDINGS-REGISTER.md:17:`82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d` in
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/FINDINGS-REGISTER.md:25:- `82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d` is not a valid Git object.
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/FINDINGS-REGISTER.md:26:- The repository has 2905 objects and zero objects with prefix `82e07f1`.
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/QUALIFICATION.md:25:`82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d`. That tree **does not exist in the
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/QUALIFICATION.md:183:| `R2-F01` | The producer package declares a nonexistent remediation implementation tree `82e07f1ΓÇª`; the real tree is `6b35c38cΓÇª`. | Mandatory identity contradiction | Open, blocking, not remediated by R2 |
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/QUALIFICATION.md:212:append-only record, referencing `82e07f1ΓÇª` as a false declaration and
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/REQUIREMENTS-TRACEABILITY.md:13:| 2 | Resolve exact commit/tree/blob identities for handoff `2828c84`, implementation candidate `a26bc1d`, and baseline `141f85e`. | PASS for resolution ΓÇö exact trees and blobs resolved. FAIL for the producer-declared implementation tree: `82e07f1ΓÇª` does not exist; real tree is `6b35c38cΓÇª`. | `evidence/identity/object-identities.txt`, `evidence/identity/identity-reconciliation.json` |
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/Build-R2Evidence.ps1:96:$declaredTree = '82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d'
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/Build-R2Evidence.ps1:101:$prefixMatches = @($allObjects | Where-Object { $_.StartsWith('82e07f1') })
+HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/identity-reconciliation.json:15:                                    "declaredTree":  "82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d",
+EXIT=0
+MATCH_LINE_COUNT=47
+
+--- Section 2: git grep -n 82e07f1 37b729b42e354b1c97ce93e4932e24a25630b11d (canonical main before correction) ---
+$ git grep -n 82e07f1 37b729b42e354b1c97ce93e4932e24a25630b11d
+37b729b42e354b1c97ce93e4932e24a25630b11d:docs/reviews/dogwood-sharp-pub-remed-01-r1/R2-HANDOFF.md:50:| Remediation implementation | `a26bc1d6ebbec2423a04571336fa606c2847d84e` / tree `82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d` |
+37b729b42e354b1c97ce93e4932e24a25630b11d:docs/reviews/dogwood-sharp-pub-remed-01-r1/README.md:53:| Remediation implementation tree | `82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d` |
+37b729b42e354b1c97ce93e4932e24a25630b11d:docs/reviews/dogwood-sharp-pub-remed-01-r2/BASELINE-RECONCILIATION.md:16:| Producer-declared implementation tree | ΓÇö | `82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d` | **does not exist** |
+37b729b42e354b1c97ce93e4932e24a25630b11d:docs/reviews/dogwood-sharp-pub-remed-01-r2/BASELINE-RECONCILIATION.md:29:  `82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d`ΓÇ¥;
+37b729b42e354b1c97ce93e4932e24a25630b11d:docs/reviews/dogwood-sharp-pub-remed-01-r2/BASELINE-RECONCILIATION.md:32:  `82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d`ΓÇ¥.
+37b729b42e354b1c97ce93e4932e24a25630b11d:docs/reviews/dogwood-sharp-pub-remed-01-r2/BASELINE-RECONCILIATION.md:38:- `git cat-file -e 82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d` returns a nonzero exit
+37b729b42e354b1c97ce93e4932e24a25630b11d:docs/reviews/dogwood-sharp-pub-remed-01-r2/BASELINE-RECONCILIATION.md:41:- **0** objects begin with the prefix `82e07f1`;
+37b729b42e354b1c97ce93e4932e24a25630b11d:docs/reviews/dogwood-sharp-pub-remed-01-r2/FINDINGS-REGISTER.md:17:`82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d` in
+37b729b42e354b1c97ce93e4932e24a25630b11d:docs/reviews/dogwood-sharp-pub-remed-01-r2/FINDINGS-REGISTER.md:25:- `82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d` is not a valid Git object.
+37b729b42e354b1c97ce93e4932e24a25630b11d:docs/reviews/dogwood-sharp-pub-remed-01-r2/FINDINGS-REGISTER.md:26:- The repository has 2905 objects and zero objects with prefix `82e07f1`.
+37b729b42e354b1c97ce93e4932e24a25630b11d:docs/reviews/dogwood-sharp-pub-remed-01-r2/QUALIFICATION.md:25:`82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d`. That tree **does not exist in the
+37b729b42e354b1c97ce93e4932e24a25630b11d:docs/reviews/dogwood-sharp-pub-remed-01-r2/QUALIFICATION.md:183:| `R2-F01` | The producer package declares a nonexistent remediation implementation tree `82e07f1ΓÇª`; the real tree is `6b35c38cΓÇª`. | Mandatory identity contradiction | Open, blocking, not remediated by R2 |
+37b729b42e354b1c97ce93e4932e24a25630b11d:docs/reviews/dogwood-sharp-pub-remed-01-r2/QUALIFICATION.md:212:append-only record, referencing `82e07f1ΓÇª` as a false declaration and
+37b729b42e354b1c97ce93e4932e24a25630b11d:docs/reviews/dogwood-sharp-pub-remed-01-r2/REQUIREMENTS-TRACEABILITY.md:13:| 2 | Resolve exact commit/tree/blob identities for handoff `2828c84`, implementation candidate `a26bc1d`, and baseline `141f85e`. | PASS for resolution ΓÇö exact trees and blobs resolved. FAIL for the producer-declared implementation tree: `82e07f1ΓÇª` does not exist; real tree is `6b35c38cΓÇª`. | `evidence/identity/object-identities.txt`, `evidence/identity/identity-reconciliation.json` |
+37b729b42e354b1c97ce93e4932e24a25630b11d:docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/Build-R2Evidence.ps1:96:$declaredTree = '82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d'
+37b729b42e354b1c97ce93e4932e24a25630b11d:docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/Build-R2Evidence.ps1:101:$prefixMatches = @($allObjects | Where-Object { $_.StartsWith('82e07f1') })
+37b729b42e354b1c97ce93e4932e24a25630b11d:docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/identity-reconciliation.json:15:                                    "declaredTree":  "82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d",
+EXIT=0
+MATCH_LINE_COUNT=17
+
+--- Section 3: classification of references (file-level, HEAD) ---
+Distinct files at HEAD containing 82e07f1: 11
+Distinct files at 37b729b (canonical main) containing 82e07f1: 8
+
+Per-file classification (HEAD):
+  docs/reviews/dogwood-sharp-pub-remed-01-r1/R2-HANDOFF.md : occurrences=1 : UNCORRECTED-FALSE-PRODUCER-CLAIM (pre-existing evidence, unchanged since 2828c84)
+  docs/reviews/dogwood-sharp-pub-remed-01-r1/README.md : occurrences=1 : UNCORRECTED-FALSE-PRODUCER-CLAIM (pre-existing evidence, unchanged since 2828c84)
+  docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/IDENTITY-CORRECTION.md : occurrences=6 : correction-documentation
+  docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/IDENTITY-REFERENCE-INVENTORY.md : occurrences=4 : correction-documentation
+  docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/evidence/producer/git-identity-observations.txt : occurrences=20 : verbatim-transcript-of-scan
+  docs/reviews/dogwood-sharp-pub-remed-01-r2/BASELINE-RECONCILIATION.md : occurrences=5 : independent-finding-narrative
+  docs/reviews/dogwood-sharp-pub-remed-01-r2/FINDINGS-REGISTER.md : occurrences=3 : independent-finding-narrative
+  docs/reviews/dogwood-sharp-pub-remed-01-r2/QUALIFICATION.md : occurrences=3 : independent-finding-narrative
+  docs/reviews/dogwood-sharp-pub-remed-01-r2/REQUIREMENTS-TRACEABILITY.md : occurrences=1 : independent-finding-narrative
+  docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/Build-R2Evidence.ps1 : occurrences=2 : independent-finding-narrative
+  docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/identity/identity-reconciliation.json : occurrences=1 : independent-finding-narrative
+
+Files newly containing 82e07f1 at HEAD vs canonical main:
+  docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/IDENTITY-CORRECTION.md
+  docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/IDENTITY-REFERENCE-INVENTORY.md
+  docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/evidence/producer/git-identity-observations.txt
+Files present at canonical main but absent at HEAD:
+
+--- Section 4: no occurrence in scripts, .github, or dependency files at HEAD ---
+$ git grep -n 82e07f1 HEAD -- scripts/ .github/
+OUTPUT=[]
+EXIT=1
+
+$ git grep -n 82e07f1 HEAD -- *.csproj *.props *.sln Directory.Packages.props packages.lock.json global.json nuget.config
+OUTPUT=[]
+EXIT=1
+
+$ git grep -n 82e07f1 HEAD -- src/ tests/
+OUTPUT=[]
+EXIT=1
+
+--- Section 5: only documentation packages carry the withdrawn identity ---
+Occurrences outside docs/reviews at HEAD: 0
+
+--- Conclusion ---
+False tree 82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d is referenced only in documentation under docs/reviews/ at HEAD: True
+No script, workflow, source, or dependency file at HEAD references the withdrawn tree: True
+PHASE_B_VERIFIER_END

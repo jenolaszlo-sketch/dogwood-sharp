@@ -1,0 +1,93 @@
+=== Independent verification: Git identity evidence (Phase B, DOGWOOD-SHARP-PUB-REMED-01-R2-F01) ===
+Repository: D:\projects\dogwood-sharp
+Date (UTC): 2026-11-30T08:24:01.0744260Z
+
+--- Command: git rev-parse HEAD ---
+$ git rev-parse HEAD
+6e731f04d9cd81331ab12b04544839eef63eda4b
+EXIT=0
+
+--- Command: git rev-parse HEAD^ ---
+$ git rev-parse HEAD^
+37b729b42e354b1c97ce93e4932e24a25630b11d
+EXIT=0
+
+--- Command: git show --no-patch --format="commit %H%ntree %T%nparent %P" HEAD ---
+$ git show --no-patch --format=commit %H%ntree %T%nparent %P HEAD
+commit 6e731f04d9cd81331ab12b04544839eef63eda4b
+tree e91556611685818b66744b011018b2070bc8de33
+parent 37b729b42e354b1c97ce93e4932e24a25630b11d
+EXIT=0
+
+--- Command: git rev-parse "<commit>^{tree}" for reviewed commits (141f85e / a26bc1d / 2828c84 / 37b729b / HEAD) ---
+$ git rev-parse 6e731f04d9cd81331ab12b04544839eef63eda4b^{tree}
+e91556611685818b66744b011018b2070bc8de33
+EXIT=0
+
+$ git rev-parse "141f85e948da6298d479fb843901b88343de1967^{tree}"
+612de7c1bea684b87cd434569f1b4c70558041ab
+EXIT=0
+
+$ git rev-parse "a26bc1d6ebbec2423a04571336fa606c2847d84e^{tree}"
+6b35c38ced8c9b0cd3586a2eb884510b29bdce1d
+EXIT=0
+
+$ git rev-parse "2828c84d79ed5eb01ce84a4b42e027903a489a1d^{tree}"
+fe301f9121a51012a5bc237be6d40c7d8cf85b27
+EXIT=0
+
+$ git rev-parse "37b729b42e354b1c97ce93e4932e24a25630b11d^{tree}"
+b4724c33fbe96ea227a4805c206d2816623a5f0b
+EXIT=0
+
+$ git rev-parse "6e731f04d9cd81331ab12b04544839eef63eda4b^{tree}"
+e91556611685818b66744b011018b2070bc8de33
+EXIT=0
+
+--- Command: git cat-file -t 82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d ---
+$ git cat-file -t 82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d
+git.exe : fatal: git cat-file: could not get object info
+At D:\dogwood-sharp-qual-r2-f01-work\verify\scripts\Invoke-GitIdentityEvidence.ps1:9 char:12
++     $raw = & git -C $repo @gitArgs 2>&1 | Out-String
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: git cat-...get object info:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+EXIT=128
+
+--- Command: git cat-file --batch-all-objects --batch-check (object inventory at HEAD) ---
+ALL_OBJECTS=3036
+PREFIX_MATCHES_FOR_82e07f1=0
+MATCH: (none)
+EXIT=0
+
+--- Command: git rev-parse --verify 82e07f1cbd6beea9e5cf60f6d6cbb60ee6aee85d^{tree} ---
+git.exe : fatal: Needed a single revision
+At D:\dogwood-sharp-qual-r2-f01-work\verify\scripts\Invoke-GitIdentityEvidence.ps1:54 char:8
++ $raw = & git -C $repo rev-parse --verify "82e07f1cbd6beea9e5cf60f6d6c ...
++        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: Needed a single revision:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+EXIT=128
+
+--- Command: git status --porcelain (tracked tree cleanliness; pre-existing untracked leftovers preserved) ---
+?? artifacts-downloaded/
+?? console.log
+?? dispatch.json
+?? docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/EVIDENCE-INHERITANCE.md
+?? docs/reviews/dogwood-sharp-pub-remed-01-r2-f01/evidence/independent/
+?? lifecycle-corrected-reference.json
+?? observations-corrected-reference.json
+EXIT=0
+
+--- Conclusion ---
+HEAD (producer correction commit)      = 6e731f04d9cd81331ab12b04544839eef63eda4b
+HEAD parent (canonical main)           = 37b729b42e354b1c97ce93e4932e24a25630b11d
+Implementation commit a26bc1d tree     = 6b35c38ced8c9b0cd3586a2eb884510b29bdce1d
+Producer handoff 2828c84 tree          = fe301f9121a51012a5bc237be6d40c7d8cf85b27
+Canonical main 37b729b tree            = b4724c33fbe96ea227a4805c206d2816623a5f0b
+HEAD tree                              = e91556611685818b66744b011018b2070bc8de33
+Baseline 141f85e tree                  = 612de7c1bea684b87cd434569f1b4c70558041ab
+False tree 82e07f1... exists           = False
+Object inventory count                 = 3036
+Prefix matches for 82e07f1             = 0
+PHASE_B_VERIFIER_END

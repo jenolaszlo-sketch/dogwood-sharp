@@ -1,0 +1,48 @@
+=== Independent verification: hosted provenance reconciliation (Phase B) ===
+Repository: D:\projects\dogwood-sharp
+Date (UTC): 2026-11-30T08:32:28.8210613Z
+
+--- Section 1: gh run view 46182737860 ---
+$ gh run view 46182737860 --json status,conclusion,headSha,event,attempt,jobs
+EXIT=0
+{"attempt":1,"conclusion":"success","event":"workflow_dispatch","headSha":"a26bc1d6ebbec2423a04571336fa606c2847d84e","jobs":[{"completedAt":"2026-11-28T19:44:53Z","conclusion":"success","databaseId":141095749475,"name":"Verify exact publication plan","startedAt":"2026-11-28T19:44:32Z","status":"completed","steps":[{"completedAt":"2026-11-28T19:44:33Z","conclusion":"success","name":"Set up job","number":1,"startedAt":"2026-11-28T19:44:32Z","status":"completed"},{"completedAt":"2026-11-28T19:44:34Z","conclusion":"success","name":"Checkout at the invoked revision","number":2,"startedAt":"2026-11-28T19:44:33Z","status":"completed"},{"completedAt":"2026-11-28T19:44:35Z","conclusion":"success","name":"Validate workflow inputs as inert data","number":3,"startedAt":"2026-11-28T19:44:34Z","status":"completed"},{"completedAt":"2026-11-28T19:44:41Z","conclusion":"success","name":"Test workflow input handling","number":4,"startedAt":"2026-11-28T19:44:35Z","status":"completed"},{"completedAt":"2026-11-28T19:44:41Z","conclusion":"success","name":"Require canonical main ref","number":5,"startedAt":"2026-11-28T19:44:41Z","status":"completed"},{"completedAt":"2026-11-28T19:44:42Z","conclusion":"success","name":"Verify publication workflow revision lock","number":6,"startedAt":"2026-11-28T19:44:41Z","status":"completed"},{"completedAt":"2026-11-28T19:44:42Z","conclusion":"skipped","name":"Require NUGET_USER for live publication","number":7,"startedAt":"2026-11-28T19:44:42Z","status":"completed"},{"completedAt":"2026-11-28T19:44:43Z","conclusion":"success","name":"Fetch source run metadata","number":8,"startedAt":"2026-11-28T19:44:42Z","status":"completed"},{"completedAt":"2026-11-28T19:44:44Z","conclusion":"success","name":"Download exact source artifact","number":9,"startedAt":"2026-11-28T19:44:43Z","status":"completed"},{"completedAt":"2026-11-28T19:44:44Z","conclusion":"success","name":"Select authorization record","number":10,"startedAt":"2026-11-28T19:44:44Z","status":"completed"},{"completedAt":"2026-11-28T19:44:50Z","conclusion":"success","name":"Verify exact publication plan","number":11,"startedAt":"2026-11-28T19:44:44Z","status":"completed"},{"completedAt":"2026-11-28T19:44:51Z","conclusion":"success","name":"Upload publication plan","number":12,"startedAt":"2026-11-28T19:44:50Z","status":"completed"},{"completedAt":"2026-11-28T19:44:51Z","conclusion":"success","name":"Post Checkout at the invoked revision","number":24,"startedAt":"2026-11-28T19:44:51Z","status":"completed"},{"completedAt":"2026-11-28T19:44:52Z","conclusion":"success","name":"Complete job","number":25,"startedAt":"2026-11-28T19:44:51Z","status":"completed"}],"url":"https://github.com/jenolaszlo-sketch/dogwood-sharp/actions/runs/46182737860/job/141095749475"},{"completedAt":"2026-11-28T19:44:53Z","conclusion":"skipped","databaseId":141095854481,"name":"Publish exact authorized artifacts","startedAt":"2026-11-28T19:44:53Z","status":"completed","steps":[],"url":"https://github.com/jenolaszlo-sketch/dogwood-sharp/actions/runs/46182737860/job/141095854481"}],"status":"completed"}
+
+Raw run JSON persisted to evidence/independent/raw-hosted-run.json (3091 chars)
+
+--- Section 2: host run assertions ---
+status = completed
+conclusion = success
+event = workflow_dispatch
+attempt = 1
+headSha = a26bc1d6ebbec2423a04571336fa606c2847d84e
+headSha equals implementation commit a26bc1d6ebbec2423a04571336fa606c2847d84e = True
+run success/completed = True
+jobs: 2 -> Verify exact publication plan=success(steps=14), Publish exact authorized artifacts=skipped(steps=0)
+publish job skipped = True
+publish job step count = 0
+verification job(s) success = True
+
+--- Section 3: independently downloaded publication-plan artifact ---
+$ gh run download 46182737860 -n publication-plan -D D:\dogwood-sharp-qual-r2-f01-work\verify\hosted-artifact
+artifact directory: D:\dogwood-sharp-qual-r2-f01-work\verify\hosted-artifact
+  D:\dogwood-sharp-qual-r2-f01-work\verify\hosted-artifact\publication-plan.json  2802 bytes
+  D:\dogwood-sharp-qual-r2-f01-work\verify\hosted-artifact\source-metadata.json  24539 bytes
+download SHA-256 = 4212a5ed814da84a8750b81498e1d03737f4706048bc85e981f27b5f815ead01
+expected SHA-256 = 4212a5ed814da84a8750b81498e1d03737f4706048bc85e981f27b5f815ead01
+MATCH = True
+
+--- Section 4: comparison with R1 evidence plan (committed bytes) ---
+$ git cat-file blob HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r1/evidence/hosted/publication-plan.json
+R1 evidence plan SHA-256 (committed bytes at HEAD) = 4212a5ed814da84a8750b81498e1d03737f4706048bc85e981f27b5f815ead01
+hosted artifact plan SHA-256 = 4212a5ed814da84a8750b81498e1d03737f4706048bc85e981f27b5f815ead01
+IDENTICAL = True
+byte equality = True
+r1 length = 2802, downloaded length = 2802
+textual equality = True
+
+--- Section 5: R2 evidence plan and R2 hosted record ---
+docs/reviews/dogwood-sharp-pub-remed-01-r2/evidence/hosted/publication-plan.json SHA-256 = 4212a5ed814da84a8750b81498e1d03737f4706048bc85e981f27b5f815ead01 (identical to hosted artifact plan: True)
+
+--- Conclusion ---
+Hosted run reconciled = True
+PHASE_B_VERIFIER_END

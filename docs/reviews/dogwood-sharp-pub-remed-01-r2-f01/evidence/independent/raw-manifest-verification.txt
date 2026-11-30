@@ -1,0 +1,80 @@
+=== Independent verification: manifest and evidence integrity (Phase B) ===
+Repository: D:\projects\dogwood-sharp
+Date (UTC): 2026-11-30T08:30:13.9890553Z
+Empty-file SHA-256 reference: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+$ git archive --format=tar -o D:\dogwood-sharp-qual-r2-f01-work\verify\tmp\head.tar HEAD
+error: switch `o' requires a value
+EXIT=129
+
+Fallback direct invocation: git -C D:\projects\dogwood-sharp archive --format=tar -o D:\dogwood-sharp-qual-r2-f01-work\verify\tmp\head.tar HEAD
+EXIT=0
+
+Staged committed HEAD tree at D:\dogwood-sharp-qual-r2-f01-work\verify\tmp\head (exists=True)
+
+--- Manifest 92 : Producer remediation R1 ---
+$ git cat-file blob HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r1/manifest.sha256 > D:\dogwood-sharp-qual-r2-f01-work\verify\tmp\manifest-92.sha256
+Entries: 92
+Matched: 92
+SHA256 mismatches: 0
+Missing entries: 0
+Zero-byte entries handled with empty SHA-256: 0
+Coverage: 1
+Passed: True
+
+--- Manifest 83 : Preserved independent R1 ---
+Reading manifest from disk: C:\Users\Laszlos\source\repos\Solo\dogwood-sharp-pub-qual-01-r1\manifest.sha256
+Entries: 83
+Matched: 83
+SHA256 mismatches: 0
+Missing entries: 0
+Zero-byte entries handled with empty SHA-256: 0
+Coverage: 1
+Passed: True
+
+--- Manifest 42 : Original independent ---
+Reading manifest from disk: C:\Users\Laszlos\source\repos\Solo\dogwood-sharp-pub-qual-01\SHA256SUMS.txt
+Entries: 42
+Matched: 42
+SHA256 mismatches: 0
+Missing entries: 0
+Zero-byte entries handled with empty SHA-256: 0
+Coverage: 1
+Passed: True
+
+--- Manifest 61 : Remediation successor ---
+$ git cat-file blob HEAD:docs/reviews/dogwood-sharp-pub-remed-01/manifest.sha256 > D:\dogwood-sharp-qual-r2-f01-work\verify\tmp\manifest-61.sha256
+Entries: 61
+Matched: 61
+SHA256 mismatches: 0
+Missing entries: 0
+Zero-byte entries handled with empty SHA-256: 0
+Coverage: 1
+Passed: True
+
+--- Manifest 130 : Independent R2 ---
+$ git cat-file blob HEAD:docs/reviews/dogwood-sharp-pub-remed-01-r2/manifest.sha256 > D:\dogwood-sharp-qual-r2-f01-work\verify\tmp\manifest-130.sha256
+Entries: 130
+Matched: 130
+SHA256 mismatches: 0
+Missing entries: 0
+Zero-byte entries handled with empty SHA-256: 2
+  ZEROBYTE evidence/reproduction/baseline-operation.stderr.txt
+  ZEROBYTE evidence/reproduction/successor-operation.stderr.txt
+Coverage: 1
+Passed: True
+
+--- R2 manifest (130) full coverage over committed R2 package files ---
+Committed files under docs/reviews/dogwood-sharp-pub-remed-01-r2 (excluding manifest.sha256): 130
+Manifest entries: 130
+Committed files not covered by manifest: 0
+Manifest entries with no committed counterpart: 0
+FULL_COVERAGE: True
+
+--- Conclusion ---
+Manifest 92 (Producer remediation R1): entries=92 matched=92 mismatches=0 missing=0 coverage=1 passed=True
+Manifest 83 (Preserved independent R1): entries=83 matched=83 mismatches=0 missing=0 coverage=1 passed=True
+Manifest 42 (Original independent): entries=42 matched=42 mismatches=0 missing=0 coverage=1 passed=True
+Manifest 61 (Remediation successor): entries=61 matched=61 mismatches=0 missing=0 coverage=1 passed=True
+Manifest 130 (Independent R2): entries=130 matched=130 mismatches=0 missing=0 coverage=1 passed=True
+PHASE_B_VERIFIER_END

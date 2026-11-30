@@ -1,0 +1,75 @@
+{
+  "r1ProducerManifest": {
+    "label": "Producer remediation R1",
+    "id": 92,
+    "kind": "repo",
+    "manifest": "D:\\dogwood-sharp-qual-r2-f01-work\\verify\\tmp\\manifest-92.sha256",
+    "package": "docs/reviews/dogwood-sharp-pub-remed-01-r1",
+    "entries": 92,
+    "matched": 92,
+    "failures": 0,
+    "coverage": 1,
+    "passed": true
+  },
+  "r1IndependentManifest": {
+    "label": "Preserved independent R1",
+    "id": 83,
+    "kind": "external",
+    "manifest": "C:\\Users\\Laszlos\\source\\repos\\Solo\\dogwood-sharp-pub-qual-01-r1\\manifest.sha256",
+    "package": "",
+    "entries": 83,
+    "matched": 83,
+    "failures": 0,
+    "coverage": 1,
+    "passed": true
+  },
+  "originalIndependentManifest": {
+    "label": "Original independent",
+    "id": 42,
+    "kind": "external",
+    "manifest": "C:\\Users\\Laszlos\\source\\repos\\Solo\\dogwood-sharp-pub-qual-01\\SHA256SUMS.txt",
+    "package": "",
+    "entries": 42,
+    "matched": 42,
+    "failures": 0,
+    "coverage": 1,
+    "passed": true
+  },
+  "remediationSuccessorManifest": {
+    "label": "Remediation successor",
+    "id": 61,
+    "kind": "repo",
+    "manifest": "D:\\dogwood-sharp-qual-r2-f01-work\\verify\\tmp\\manifest-61.sha256",
+    "package": "docs/reviews/dogwood-sharp-pub-remed-01",
+    "entries": 61,
+    "matched": 61,
+    "failures": 0,
+    "coverage": 1,
+    "passed": true
+  },
+  "r2EvidenceManifest": {
+    "label": "Independent R2",
+    "id": 130,
+    "kind": "repo",
+    "manifest": "D:\\dogwood-sharp-qual-r2-f01-work\\verify\\tmp\\manifest-130.sha256",
+    "package": "docs/reviews/dogwood-sharp-pub-remed-01-r2",
+    "entries": 130,
+    "matched": 130,
+    "failures": 0,
+    "zeroByteEntries": [
+      "evidence/reproduction/baseline-operation.stderr.txt",
+      "evidence/reproduction/successor-operation.stderr.txt"
+    ],
+    "coverage": 1,
+    "passed": true
+  },
+  "r2ManifestFullCoverageOfCommittedPackage": {
+    "package": "docs/reviews/dogwood-sharp-pub-remed-01-r2",
+    "committedFileCount": 130,
+    "manifestEntries": 130,
+    "full": true
+  },
+  "emptyFileSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "generatedUtc": "2026-11-30T08:48:28.5952439Z",
+  "manifestVerificationResult": "PASS"
+}
