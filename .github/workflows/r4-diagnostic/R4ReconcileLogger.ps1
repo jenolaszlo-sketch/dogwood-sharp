@@ -12,7 +12,7 @@ if ($logPath) {
         boundParameters = $PSBoundParameters
         unboundArguments = $args
     }
-    [System.IO.File]::AppendAllText($logPath, (($payload | ConvertTo-Json -Depth 12) + "`n"), (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::AppendAllText($logPath, (($payload | ConvertTo-Json -Compress -Depth 12) + "`n"), (New-Object System.Text.UTF8Encoding($false)))
 }
 
 & $env:R4_REAL_RECONCILE @PSBoundParameters
