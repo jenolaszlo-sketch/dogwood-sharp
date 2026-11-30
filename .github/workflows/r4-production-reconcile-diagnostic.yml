@@ -1,4 +1,4 @@
-﻿name: DogwoodSharp R4 dispatch probe
+﻿name: DogwoodSharp R4 production reconciliation diagnostic
 
 on:
   workflow_dispatch:
@@ -8,8 +8,70 @@ permissions:
   actions: read
 
 jobs:
-  probe:
-    name: Dispatch probe
+  diagnose:
+    name: Diagnose production reconciliation boundary
     runs-on: ubuntu-latest
     steps:
-      - run: echo "R4_DISPATCH_PROBE=OK"
+      - name: Checkout diagnostic revision
+        uses: actions/checkout@v4
+
+      - name: Verify exact rejected publication script identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          operation_blob="$(git rev-parse HEAD:scripts/publication/Invoke-PublicationOperation.ps1)"
+          reconcile_blob="$(git rev-parse HEAD:scripts/publication/Reconcile-Publication.ps1)"
+          echo "Invoke-PublicationOperation.ps1 blob: $operation_blob"
+          echo "Reconcile-Publication.ps1 blob: $reconcile_blob"
+          test "$operation_blob" = "dfa6845122ab2f8afdfd52dd583e2aedd1b6ff9e"
+          test "$reconcile_blob" = "d4650924294ac4cbb9a89607d14d6aedd30c6586"
+          test "$(git rev-parse HEAD:.github/workflows/publish.yml)" = "b50924fd5677dbeaa6248a27474dfbbd49fa9b47"
+
+      - name: Setup .NET for exact publication scripts
+        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
+        with:
+          dotnet-version: 10.0.404
+
+      - name: Record production journal identity before diagnostic
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha="$(gh api repos/jenolaszlo-sketch/dogwood-sharp/contents/publication-state/journal.jsonl?ref=publication-state --jq '.sha')"
+          echo "Production journal blob SHA before diagnostic: $sha"
+          test "$sha" = "6bc2f64969dbafc1d82974b42ff18794f136b6ab"
+
+      - name: Download and assert real live publication plan
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/r4-live-plan"
+          mkdir -p "$RUNNER_TEMP/r4-live-plan"
+          gh run download 46409060821 -n publication-plan -D "$RUNNER_TEMP/r4-live-plan"
+          test -f "$RUNNER_TEMP/r4-live-plan/publication-plan.json"
+          plan_sha="$(sha256sum "$RUNNER_TEMP/r4-live-plan/publication-plan.json" | awk '{print $1}')"
+          echo "Live publication plan SHA-256: $plan_sha"
+          test "$plan_sha" = "2d94a15a2c269d5847d5b9c030557f1788575c0989129ab0f257f04306e4f46b"
+
+      - name: Reproduce production reconciliation boundary
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R4_PLAN_PATH: ${{ runner.temp }}/r4-live-plan/publication-plan.json
+          R4_TRANSPORT_MARKER: ${{ runner.temp }}/r4-transport-attempt.log
+          R4_RECONCILE_LOG: ${{ runner.temp }}/r4-reconcile-arguments.jsonl
+        run: |
+          pwsh -NoProfile -File .github/workflows/r4-diagnostic/Invoke-R4ReconciliationDiagnostic.ps1 -RepositoryRoot "$GITHUB_WORKSPACE"
+
+      - name: Verify production journal was not modified
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha="$(gh api repos/jenolaszlo-sketch/dogwood-sharp/contents/publication-state/journal.jsonl?ref=publication-state --jq '.sha')"
+          echo "Production journal blob SHA after diagnostic: $sha"
+          test "$sha" = "6bc2f64969dbafc1d82974b42ff18794f136b6ab"
