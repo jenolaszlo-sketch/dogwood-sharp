@@ -1,0 +1,30 @@
+=== Repository commit graph ===
+44e899a5ffdcdcdcc61007215c2e20824f22571d DOGWOOD-SHARP-PUB-FINAL-01-R5: record incomplete authorized publication state
+156aa7eaf77d924fd4904d0cd56169624b99eaa4 Register TI-001 Temporal Authorization Intelligence as deferred research initiative
+63f2d3a8677e40f547a2e0f6a79655af4a3776bf DOGWOOD-SHARP-PUB-FINAL-01-R5: record owner acceptance and preflight
+53dec509d8558bd351837074b586576d71590a1b DOGWOOD-SHARP-PUB-FINAL-01-R4: remediate production reconciliation invocation defect
+1bdff003d34b190f2c6e5f9f4bcf4416c2e9d4af DOGWOOD-SHARP-PUB-FINAL-01-R4: preserve optional journal argument after script file
+5b85f574909ff61e255bd1e3d5b715f45d45dc01 DOGWOOD-SHARP-PUB-FINAL-01-R4: pass logged arguments unchanged to reconciliation
+=== Authorized production run head ===
+46470311362 headSha=63f2d3a8677e40f547a2e0f6a79655af4a3776bf
+=== Unrelated later commit ===
+commit=156aa7eaf77d924fd4904d0cd56169624b99eaa4
+tree=5926d6a162e5eb6ee03aff9f046f63c612227b07
+parent=63f2d3a8677e40f547a2e0f6a79655af4a3776bf
+author=jenol <jenolaszlo-sketch@users.noreply.github.com> 2026-11-30T18:12:33+01:00
+committer=jenol <jenolaszlo-sketch@users.noreply.github.com> 2026-11-30T18:12:33+01:00
+subject=Register TI-001 Temporal Authorization Intelligence as deferred research initiative
+--- changed files ---
+M	docs/roadmap.md
+--- publication-critical blob comparison at 156aa7e ---
+scripts/publication/Reconcile-Publication.ps1 d4650924294ac4cbb9a89607d14d6aedd30c6586
+scripts/publication/Invoke-PublicationOperation.ps1 26f4a735e4947fcda5b89dcd0d85e1c5be90b714
+.github/workflows/publish.yml b50924fd5677dbeaa6248a27474dfbbd49fa9b47
+docs/reviews/dogwood-sharp-pub-prep-01/OWNER-AUTHORIZATION-PUBLICATION.json 0e6435721715f7dbdba7bba5a4c7943b48b3d3ee
+=== Production journal current state ===
+5a6dd35331e838ebe220423e8260d67054c3aa69
+journalBlob=ddda51ba8917a39222c6751b061ae43444eec938
+journalEvents=journal-initialized,attempt-initiated,upload-accepted,reconciliation-observed
+=== Authorized/evidence commits ===
+r5AdministrativePreflight=63f2d3a8677e40f547a2e0f6a79655af4a3776bf
+r5EvidenceInitial=44e899a5ffdcdcdcc61007215c2e20824f22571d

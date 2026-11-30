@@ -29,7 +29,7 @@ made.
 
 - No rebuild or artifact substitution occurred.
 - No implementation change was made under this commission.
-- No unrelated code, dependency, or infrastructure change was introduced.
+- No unrelated code, dependency, or infrastructure change was introduced by this commission. An unrelated later `docs/roadmap.md` commit is disclosed in `REPOSITORY-STATE.md`; it did not alter publication-critical identities.
 - Historical evidence and prior residuals preserved.
 - The five pre-existing untracked leftovers remain preserved.
 - No new qualification scope was introduced.
