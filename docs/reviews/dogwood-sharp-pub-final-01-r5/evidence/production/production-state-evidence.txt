@@ -1,0 +1,23 @@
+﻿=== R5 production run ===
+runId=46470311362
+headSha=63f2d3a8677e40f547a2e0f6a79655af4a3776bf
+status=completed/failure
+verifyJob=142030076266 success
+publishJob=142030655506 failure
+operation1=failure transportExit=0 endpointAccepted-not-visible
+operation2=skipped operation3=skipped operation4=skipped
+=== production journal blob ===
+ddda51ba8917a39222c6751b061ae43444eec938
+journalEvents=journal-initialized,attempt-initiated,upload-accepted,reconciliation-observed
+=== plan artifact ===
+publication-plan.json sha256=2d94a15a2c269d5847d5b9c030557f1788575c0989129ab0f257f04306e4f46b
+source-metadata.json sha256=94d718069672ebb9b3ebc24354f0d07878260939a4e66b96fb6d9d0d52138122
+=== remote verification ===
+https://api.nuget.org/v3-flatcontainer/dogwoodsharp/index.json status=404
+https://api.nuget.org/v3-flatcontainer/dogwoodsharp/0.1.0-preview.1/dogwoodsharp.0.1.0-preview.1.nupkg status=404
+https://api.nuget.org/v3/registration5-semle2/dogwoodsharp/index.json status=404
+https://azuresearch-usnc.nuget.org/query?q=packageid:dogwoodsharp&prerelease=true status=200 body={"totalHits":0,"data":[]}
+https://www.nuget.org/packages/DogwoodSharp/0.1.0-preview.1 status=404
+https://api.nuget.org/v3-flatcontainer/dogwoodsharp.cedarsharp/index.json status=404
+https://api.nuget.org/v3-flatcontainer/dogwoodsharp.cedarsharp/0.1.0-experimental.1/dogwoodsharp.cedarsharp.0.1.0-experimental.1.nupkg status=404
+
