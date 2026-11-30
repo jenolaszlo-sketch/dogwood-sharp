@@ -1,0 +1,11 @@
+=== Workflow correction evidence ===
+Repository secret metadata (name and update time only):
+NUGET_USER	2026-11-30T11:17:57Z
+Old qualified workflow blob: 8a0bef1525a395d8e7f665887412db892bf9eac4
+New corrected workflow blob: b50924fd5677dbeaa6248a27474dfbbd49fa9b47
+Workflow lock blob: 5c72abe35d1734c80e16b252ff9e3118344ee91c
+Workflow lock verification: PUBLICATION_WORKFLOW_LOCK=VERIFIED
+PUBLICATION_WORKFLOW_LOCK=VERIFIED
+Dry run: 46408844557 success
+Dry-run publication-plan SHA-256: 4212a5ed814da84a8750b81498e1d03737f4706048bc85e981f27b5f815ead01
+URL: https://github.com/jenolaszlo-sketch/dogwood-sharp/actions/runs/46408844557

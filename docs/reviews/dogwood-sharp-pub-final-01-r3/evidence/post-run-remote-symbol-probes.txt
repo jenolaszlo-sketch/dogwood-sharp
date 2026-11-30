@@ -1,0 +1,4 @@
+https://symbols.nuget.org/download/symbols/DogwoodSharp.pdb/00106C0A22D74A1BAE298F1BA8B30DF6ffffffff/DogwoodSharp.pdb status=403
+https://symbols.nuget.org/download/symbols/DogwoodSharp.pdb/AEDCBDF8980048AD9C18281ED3CD34AFffffffff/DogwoodSharp.pdb status=403
+https://symbols.nuget.org/download/symbols/DogwoodSharp.CedarSharp.pdb/81AEB2DE8F9846669B12B2968C31A176ffffffff/DogwoodSharp.CedarSharp.pdb status=403
+https://symbols.nuget.org/download/symbols/DogwoodSharp.CedarSharp.pdb/AAB34EC1682D4A44B1B5B8497C44187Affffffff/DogwoodSharp.CedarSharp.pdb status=403
