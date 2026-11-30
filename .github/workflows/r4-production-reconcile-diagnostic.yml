@@ -81,7 +81,7 @@ jobs:
           R4_TRANSPORT_MARKER: ${{ runner.temp }}/r4-transport-attempt.log
           R4_RECONCILE_LOG: ${{ runner.temp }}/r4-reconcile-arguments.jsonl
         run: |
-          pwsh -NoProfile -File .github/workflows/r4-diagnostic/Invoke-R4ReconciliationDiagnostic.ps1 -RepositoryRoot "$GITHUB_WORKSPACE" -Mode "$R4_MODE"
+          pwsh -NoProfile -File .github/workflows/r4-diagnostic/Invoke-R4ReconciliationDiagnostic.ps1 -RepositoryRoot "$env:GITHUB_WORKSPACE" -Mode "$env:R4_MODE"
 
       - name: Verify production journal was not modified
         shell: bash
