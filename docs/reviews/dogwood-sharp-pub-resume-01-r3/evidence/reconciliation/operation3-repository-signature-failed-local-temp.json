@@ -1,0 +1,48 @@
+{
+    "schemaVersion":  2,
+    "destination":  "https://api.nuget.org/v3/index.json",
+    "offlineFeedDirectory":  "",
+    "stateModelVersion":  1,
+    "journal":  {
+                    "configured":  true,
+                    "valid":  true,
+                    "error":  null
+                },
+    "packages":  [
+                     {
+                         "file":  "DogwoodSharp.CedarSharp.0.1.0-experimental.1.nupkg",
+                         "id":  "DogwoodSharp.CedarSharp",
+                         "version":  "0.1.0-experimental.1",
+                         "acceptedUploadSha256":  "3d882e6be062ed998cf05e485b06dee4868819785e22fdf702d5050ba306daa4",
+                         "publicDownloadedSha256":  "c702c0d8e4e5ef66cb7188a14f2ae813a0cf8cb24ffe5cee9be51e49d05341fe",
+                         "payloadMatches":  true,
+                         "payloadMismatches":  {
+
+                                               },
+                         "publicHasRepositorySignature":  true,
+                         "repositorySignature":  {
+                                                     "verified":  false,
+                                                     "repository":  false,
+                                                     "mode":  "dotnet-nuget-verify-all",
+                                                     "exitCode":  1,
+                                                     "output":  "error: Access to the path \u0027C:\\Windows\\TEMP\u0027 is denied."
+                                                 },
+                         "httpStatus":  200,
+                         "pollAttempts":  1,
+                         "status":  "published-conflicting",
+                         "action":  "refuse",
+                         "priorAttempt":  false,
+                         "detail":  null
+                     }
+                 ],
+    "symbols":  [
+
+                ],
+    "conflicts":  [
+                      "DogwoodSharp.CedarSharp/0.1.0-experimental.1: repository signature verification failed"
+                  ],
+    "holds":  [
+
+              ],
+    "result":  "conflict"
+}

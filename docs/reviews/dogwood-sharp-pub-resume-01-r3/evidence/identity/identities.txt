@@ -1,0 +1,9 @@
+HEAD=dcbf9e7ba46958315f4c9082ca478027381cae2e
+origin/main=dcbf9e7ba46958315f4c9082ca478027381cae2e
+tree=b3e0b71c59e638bdad598629ffe7dad85733dbb8
+production-run=46608783713
+dry-run-run=46608619220
+scripts/publication/Invoke-PublicationOperation.ps1 blob=caf2baa4774096447c20b0f8b4164863b0969330
+scripts/publication/Resolve-PublicationManualGate.ps1 blob=e63200372683a876543e4df7f970662b2e9b2e15
+scripts/publication/Resume-PublicationPlan.ps1 blob=7dd1d74f2e3beb527e3381604b44e5b697645ad4
+.github/workflows/publish.yml blob=037f3c11603d4ffb0fbd3ad7a1ae30b69174c52a

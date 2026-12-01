@@ -107,3 +107,7 @@ lifecycle state instead of an exceptional failure.
 **Adoption boundary:** Do not adopt this pattern by weakening publication
 authorization, durable state, or manual reconciliation. Adapt it only with
 owner-approved authorization and repository-specific qualification.
+
+**Current DogwoodSharp adoption status:** CI publication continuation is active;
+packages are published and verified, DogwoodSharp symbols are verified, and
+CedarSharp symbols remain behind a durable partial-symbol manual gate.
