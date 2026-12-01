@@ -110,4 +110,7 @@ owner-approved authorization and repository-specific qualification.
 
 **Current DogwoodSharp adoption status:** CI publication continuation is active;
 packages are published and verified, DogwoodSharp symbols are verified, and
-CedarSharp symbols remain behind a durable partial-symbol manual gate.
+CedarSharp symbols remain behind a durable partial-symbol manual gate. The
+open gate is the CedarSharp net8.0 symbol PDB, absent from the NuGet symbol
+service after an accepted upload; owner investigation is required before release
+closure (`docs/reviews/dogwood-sharp-pub-resume-01-r4/BLOCKER-REPORT.md`).

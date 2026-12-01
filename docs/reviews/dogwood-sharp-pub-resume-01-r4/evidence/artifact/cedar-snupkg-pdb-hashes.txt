@@ -1,0 +1,5 @@
+Accepted CedarSharp symbol package content verification
+artifact=DogwoodSharp.CedarSharp.0.1.0-experimental.1.snupkg sha256=49cefe0d69af687659c60decb141c56a1773b0583784585cd3ee09e5ea1803fd
+lib/net10.0/DogwoodSharp.CedarSharp.pdb len=18752 sha256=f01b81d69360125f88a0b160a551ca46797bf7689f87813d7fd2519c776995b9
+lib/net8.0/DogwoodSharp.CedarSharp.pdb len=18476 sha256=4ab913b2f208f72578be593210a5a370f67dad6de12c8c19d4242e2d66de1981
+zipEntries=6

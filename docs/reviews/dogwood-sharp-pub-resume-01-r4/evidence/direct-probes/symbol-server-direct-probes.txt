@@ -1,0 +1,11 @@
+NuGet symbol server direct probes (GET with SymbolChecksum header)
+round 1 at 2026-12-01T11:18:22+01:00
+cedar-net8.0 -> ERR code=404
+cedar-net10.0 -> ERR code=404
+control-dogwood-net8.0 -> 200 len=22636
+control-dogwood-net10.0 -> 200 len=22912
+round 2 at 2026-12-01T11:18:45+01:00
+cedar-net8.0 -> ERR code=404
+cedar-net10.0 -> ERR code=404
+control-dogwood-net8.0 -> 200 len=22636
+control-dogwood-net10.0 -> 200 len=22912

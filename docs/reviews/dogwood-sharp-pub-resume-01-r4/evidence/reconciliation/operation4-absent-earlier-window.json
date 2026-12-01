@@ -1,0 +1,62 @@
+{
+    "schemaVersion":  2,
+    "destination":  "https://api.nuget.org/v3/index.json",
+    "offlineFeedDirectory":  "",
+    "stateModelVersion":  1,
+    "journal":  {
+                    "configured":  true,
+                    "valid":  true,
+                    "error":  null
+                },
+    "packages":  [
+
+                 ],
+    "symbols":  [
+                    {
+                        "file":  "DogwoodSharp.CedarSharp.0.1.0-experimental.1.snupkg",
+                        "id":  "DogwoodSharp.CedarSharp",
+                        "version":  "0.1.0-experimental.1",
+                        "acceptedUploadSha256":  "49cefe0d69af687659c60decb141c56a1773b0583784586cd3ee09e5ea1803fd",
+                        "expectedPdbCount":  2,
+                        "availablePdbCount":  0,
+                        "absentPdbCount":  2,
+                        "partialAvailability":  false,
+                        "status":  "symbol-indexing-pending",
+                        "action":  "hold",
+                        "priorAttempt":  false,
+                        "pdbs":  [
+                                     {
+                                         "tfm":  "net10.0",
+                                         "pdbName":  "DogwoodSharp.CedarSharp.pdb",
+                                         "pdbGuid":  "81AEB2DE8F9846669B12B2968C31A176",
+                                         "symbolKey":  "81AEB2DE8F9846669B12B2968C31A176ffffffff",
+                                         "expectedPdbSha256":  "f01b81d69360125f88a0b160a551ca46797bf7689f87813d7fd2519c776995b9",
+                                         "expectedPdbChecksumSha256":  "deb2ae81988f66569b12b2968c31a1768d652041e85b2220304c36c4e172ab2b",
+                                         "observedPdbSha256":  null,
+                                         "httpStatus":  404,
+                                         "pollAttempts":  2,
+                                         "status":  "absent"
+                                     },
+                                     {
+                                         "tfm":  "net8.0",
+                                         "pdbName":  "DogwoodSharp.CedarSharp.pdb",
+                                         "pdbGuid":  "AAB34EC1682D4A44B1B5B8497C44187A",
+                                         "symbolKey":  "AAB34EC1682D4A44B1B5B8497C44187Affffffff",
+                                         "expectedPdbSha256":  "4ab913b2f208f72578be593210a5a370f67dad6de12c8c19d4242e2d66de1981",
+                                         "expectedPdbChecksumSha256":  "c14eb3aa2d6844da31b5b8497c44187a3384acc7f4d3eb39efb7d604b1a9a550",
+                                         "observedPdbSha256":  null,
+                                         "httpStatus":  404,
+                                         "pollAttempts":  2,
+                                         "status":  "absent"
+                                     }
+                                 ]
+                    }
+                ],
+    "conflicts":  [
+
+                  ],
+    "holds":  [
+                  "DogwoodSharp.CedarSharp.0.1.0-experimental.1.snupkg: symbol upload was accepted but the expected PDBs are not yet indexed; continue bounded reconciliation or owner recovery"
+              ],
+    "result":  "incomplete"
+}
