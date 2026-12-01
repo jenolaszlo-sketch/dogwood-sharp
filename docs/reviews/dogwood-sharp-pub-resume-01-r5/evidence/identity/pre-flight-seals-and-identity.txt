@@ -1,0 +1,8 @@
+R5 verification - seals, canonical identity, remote publication journal (recorded after the completing run)
+main=4247a0128f383c6210a1ef7d580f1e172827e34c
+origin/main=4247a0128f383c6210a1ef7d580f1e172827e34c
+publication-state journal blob=e5cb91d64fee9971d50001fe939c39ad95fe78b2
+publication-state journal records=30
+tags=[]
+dogwood-sharp-pub-resume-01-r3 manifest entries=26 failures=0 (verified against committed blobs)
+dogwood-sharp-pub-resume-01-r4 manifest entries=7 failures=0 (verified against committed blobs)

@@ -108,9 +108,9 @@ lifecycle state instead of an exceptional failure.
 authorization, durable state, or manual reconciliation. Adapt it only with
 owner-approved authorization and repository-specific qualification.
 
-**Current DogwoodSharp adoption status:** CI publication continuation is active;
-packages are published and verified, DogwoodSharp symbols are verified, and
-CedarSharp symbols remain behind a durable partial-symbol manual gate. The
-open gate is the CedarSharp net8.0 symbol PDB, absent from the NuGet symbol
-service after an accepted upload; owner investigation is required before release
-closure (`docs/reviews/dogwood-sharp-pub-resume-01-r4/BLOCKER-REPORT.md`).
+**Current DogwoodSharp adoption status:** CI publication continuation is
+complete. All four authorized operations are published and verified, the
+owner-authorized append-only manual-gate resolutions are recorded in the durable
+journal, and the release tag and GitHub release are created against the accepted
+product source. Evidence:
+`docs/reviews/dogwood-sharp-pub-resume-01-r5/`.

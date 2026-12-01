@@ -1,0 +1,10 @@
+Final independent public verification - 2026-12-01T12:43:57+01:00
+Package downloads (NuGet v3 flat container):
+  DogwoodSharp.0.1.0-preview.1.nupkg bytes=18785293 sha256=8a67834cdd6e1637e373cbe21a42feee68c85c9504b104335a8a170655939ca0 matches=True
+  DogwoodSharp.CedarSharp.0.1.0-experimental.1.nupkg bytes=66289 sha256=c702c0d8e4e5ef66cb7188a14f2ae813a0cf8cb24ffe5cee9be51e49d05341fe matches=True
+Symbol probes (GET, SymbolChecksum header):
+  cedar-net8.0 -> 200 length=18476
+  cedar-net10.0 -> 200 length=18752
+  dogwood-net8.0 -> 200 length=22636
+  dogwood-net10.0 -> 200 length=22912
+Full four-operation reconciliation (Reconcile-Publication.ps1, DotnetVerify, RequireRepositorySignature): NO_CONFLICT

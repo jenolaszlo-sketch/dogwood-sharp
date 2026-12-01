@@ -1,0 +1,42 @@
+﻿[
+    {
+        "dll":  "cedar-lib__net10.0__DogwoodSharp.CedarSharp.dll",
+        "guid":  "81AEB2DE8F9846669B12B2968C31A176",
+        "age":  1,
+        "pdbPath":  "/_/src/DogwoodSharp.CedarSharp/obj/Release/net10.0/DogwoodSharp.CedarSharp.pdb",
+        "algorithm":  "SHA256",
+        "pdbChecksum":  "deb2ae81988f66569b12b2968c31a1768d652041e85b2220304c36c4e172ab2b",
+        "symbolKey":  "81AEB2DE8F9846669B12B2968C31A176ffffffff",
+        "dllSha256":  "e263bfa6bbdd2d8f5d9c64977761e5ccc9b0eb2f5a59d36b1fd476eec67e3d0f"
+    },
+    {
+        "dll":  "cedar-lib__net8.0__DogwoodSharp.CedarSharp.dll",
+        "guid":  "AAB34EC1682D4A44B1B5B8497C44187A",
+        "age":  1,
+        "pdbPath":  "/_/src/DogwoodSharp.CedarSharp/obj/Release/net8.0/DogwoodSharp.CedarSharp.pdb",
+        "algorithm":  "SHA256",
+        "pdbChecksum":  "c14eb3aa2d6844da31b5b8497c44187a3384acc7f4d3eb39efb7d604b1a9a550",
+        "symbolKey":  "AAB34EC1682D4A44B1B5B8497C44187Affffffff",
+        "dllSha256":  "db19ff0a21fdce3a999f72acbeecf5f9d68f2c539f04d115ec97ff47cc3e9813"
+    },
+    {
+        "dll":  "dogwood-lib__net10.0__DogwoodSharp.dll",
+        "guid":  "00106C0A22D74A1BAE298F1BA8B30DF6",
+        "age":  1,
+        "pdbPath":  "/_/src/DogwoodSharp/obj/Release/net10.0/DogwoodSharp.pdb",
+        "algorithm":  "SHA256",
+        "pdbChecksum":  "0a6c1000d7221b3a2e298f1ba8b30df6ecae00c2b5144e0ffa0bd6153c301d5b",
+        "symbolKey":  "00106C0A22D74A1BAE298F1BA8B30DF6ffffffff",
+        "dllSha256":  "b26b86e7f89c187c1db219665bdeda4c0e168e570d0351b24099a89ccdfce0dc"
+    },
+    {
+        "dll":  "dogwood-lib__net8.0__DogwoodSharp.dll",
+        "guid":  "AEDCBDF8980048AD9C18281ED3CD34AF",
+        "age":  1,
+        "pdbPath":  "/_/src/DogwoodSharp/obj/Release/net8.0/DogwoodSharp.pdb",
+        "algorithm":  "SHA256",
+        "pdbChecksum":  "f8bddcae0098adf89c18281ed3cd34af6388d17ffbd1086b751ef01eec574917",
+        "symbolKey":  "AEDCBDF8980048AD9C18281ED3CD34AFffffffff",
+        "dllSha256":  "027a497a52413d1dbe57c4e31c84ce5290b5cb2c4f3072b89fc475b7a282c32e"
+    }
+]
