@@ -27,7 +27,32 @@
       "sha256": "49cefe0d69af687659c60decb141c56a1773b0583784586cd3ee09e5ea1803fd"
     }
   ],
+  "approvedImplementation": {
+    "resumeQualificationCommit": "e1588f7fae21203d60d58799593b37350a280b3f",
+    "resumeImplementationCommit": "3ebbaf8ee2b75edab8a6fb1f144943918fb5b39c",
+    "resumeEvidenceManifestSha256": "525fc623adc87ecc6509e193431542489cabdb4cb8acff23fd66c8d88c92602f",
+    "publicationPlanSha256": "2d94a15a2c269d5847d5b9c030557f1788575c0989129ab0f257f04306e4f46b",
+    "blobs": {
+      "scripts/publication/Invoke-PublicationOperation.ps1": "caf2baa4774096447c20b0f8b4164863b0969330",
+      "scripts/publication/Resume-PublicationPlan.ps1": "7dd1d74f2e3beb527e3381604b44e5b697645ad4",
+      ".github/workflows/publish.yml": "4416d6829399388172472ec852835ecaca1b7135",
+      "scripts/publication/Reconcile-Publication.ps1": "d4650924294ac4cbb9a89607d14d6aedd30c6586"
+    }
+  },
+  "manualGateResolution": {
+    "authorized": true,
+    "authorizedBy": "jenolaszlo-sketch",
+    "authorizedAt": "2026-12-01T00:00:00Z",
+    "reason": "Resume RESUME-F02: operation 1 is publicly published, repository-signed and payload-matching; owner authorizes append-only manual-gate resolution without reupload.",
+    "operations": [
+      {
+        "order": 1,
+        "file": "DogwoodSharp.0.1.0-preview.1.nupkg"
+      }
+    ],
+    "requiredObservedStatus": "published-matching"
+  },
   "authorizedBy": "jenolaszlo-sketch",
-  "authorizedAt": "2026-11-30T00:00:00Z",
-  "note": "Authorizes exactly the four listed artifacts for one publication attempt."
+  "authorizedAt": "2026-11-30T17:07:15Z",
+  "note": "Authorizes exactly the four listed artifacts for one publication attempt. Manual-gate resolution is limited to operation 1 and is valid only after its public state is independently observed as published-matching."
 }

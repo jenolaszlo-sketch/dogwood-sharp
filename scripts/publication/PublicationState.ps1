@@ -24,6 +24,7 @@ $script:PublicationState = [ordered]@{
     SymbolsVerified = 'symbols-available-and-verified'
     SymbolsConflicting = 'symbols-inconsistent-or-conflicting'
     SymbolManualReconciliation = 'symbol-state-requires-manual-reconciliation'
+    ManualReconciliationResolved = 'manual-reconciliation-resolved'
 }
 
 function Get-ErrorHttpStatus($ErrorRecord) {
@@ -393,6 +394,7 @@ function Get-PublicationOperationJournalState($Journal, [string] $OperationFile)
             aborted = $false
             conflict = $false
             manual = $false
+            manualResolvedSequence = 0
             lastRecord = $null
         }
     }
@@ -405,7 +407,13 @@ function Get-PublicationOperationJournalState($Journal, [string] $OperationFile)
     $aborted = @($operationRecords | Where-Object { [string] $_.record.event -ceq 'attempt-aborted-before-upload' }).Count -gt 0
     $verified = [string] $lastTerminal.event -in @('published-verified', 'symbols-verified')
     $conflict = @($operationRecords | Where-Object { [string] $_.record.event -in @('conflict-detected', 'symbols-conflicting') }).Count -gt 0
-    $manual = @($operationRecords | Where-Object { [string] $_.record.event -ceq 'manual-reconciliation-required' }).Count -gt 0
+    $manualSequence = 0
+    $manualResolvedSequence = 0
+    foreach ($record in $operationRecords) {
+        if ([string] $record.record.event -ceq 'manual-reconciliation-required') { $manualSequence = [int] $record.sequence }
+        if ([string] $record.record.event -ceq 'manual-reconciliation-resolved') { $manualResolvedSequence = [int] $record.sequence }
+    }
+    $manual = ($manualSequence -gt $manualResolvedSequence)
     $attemptPending = $hasAttempt -and !$accepted -and !$unknown -and !$aborted
     return [pscustomobject]@{
         seen = $true
@@ -419,6 +427,7 @@ function Get-PublicationOperationJournalState($Journal, [string] $OperationFile)
         aborted = $aborted
         conflict = $conflict
         manual = $manual
+        manualResolvedSequence = $manualResolvedSequence
         lastRecord = $last
         records = $operationRecords
     }

@@ -30,6 +30,11 @@ on:
         required: true
         default: true
         type: boolean
+      resolve_manual_gate:
+        description: Resolve owner-authorized durable manual-reconciliation gates
+        required: true
+        default: false
+        type: boolean
       publication_environment:
         description: Protected publication environment
         required: true
@@ -56,6 +61,7 @@ env:
   OWNER_AUTHORIZATION_ID: ${{ inputs.owner_authorization_id }}
   DRY_RUN: ${{ inputs.dry_run }}
   RESUME: ${{ inputs.resume }}
+  RESOLVE_MANUAL_GATE: ${{ inputs.resolve_manual_gate }}
   PUBLICATION_ENVIRONMENT: ${{ inputs.publication_environment }}
   DESTINATION: ${{ inputs.destination }}
 
@@ -296,6 +302,30 @@ jobs:
             -JournalBranch publication-state `
             -JournalGitHubPath publication-state/journal.jsonl `
             -JournalRefBaseSha "$env:GITHUB_SHA"
+
+      - name: Resolve owner-authorized manual-reconciliation gate
+        if: ${{ inputs.resolve_manual_gate == true }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          ./scripts/publication/Resolve-PublicationManualGate.ps1 `
+            -Order 1 `
+            -InventoryPath docs/reviews/dogwood-sharp-pub-prep-01/publication-inventory.json `
+            -ArtifactDirectory artifacts/publication/source `
+            -AuthorizationPath docs/reviews/dogwood-sharp-pub-prep-01/OWNER-AUTHORIZATION-PUBLICATION.json `
+            -PlanPath artifacts/publication/publication-plan.live.json `
+            -ReleaseCandidate "$env:RELEASE_CANDIDATE" `
+            -SourceRunId "$env:SOURCE_RUN_ID" `
+            -SourceRunAttempt "$env:SOURCE_RUN_ATTEMPT" `
+            -Environment "$env:PUBLICATION_ENVIRONMENT" `
+            -Destination "$env:DESTINATION" `
+            -OwnerAuthorizationId "$env:OWNER_AUTHORIZATION_ID" `
+            -JournalRepository "$env:GITHUB_REPOSITORY" `
+            -JournalBranch publication-state `
+            -JournalGitHubPath publication-state/journal.jsonl `
+            -JournalRefBaseSha "$env:GITHUB_SHA" `
+            -RequireRepositorySignature
 
       - name: Authenticate to NuGet with GitHub OIDC
         id: nuget

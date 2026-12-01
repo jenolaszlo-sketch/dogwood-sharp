@@ -1,12 +1,12 @@
 {
     "schemaVersion":  1,
-    "approvedAtCommit":  "2c2c51be711b099d4fdcacf5e17aed2c4a49aa83",
+    "approvedAtCommit":  "e1588f7fae21203d60d58799593b37350a280b3f",
     "workflowPath":  ".github/workflows/publish.yml",
     "stateModel":  "DOGWOOD-SHARP-PUB-REMED-01-v1",
     "files":  [
                   {
                       "path":  ".github/workflows/publish.yml",
-                      "blobSha":  "4416d6829399388172472ec852835ecaca1b7135"
+                      "blobSha":  "037f3c11603d4ffb0fbd3ad7a1ae30b69174c52a"
                   },
                   {
                       "path":  "scripts/publication/Test-PublicationPlan.ps1",
@@ -34,7 +34,7 @@
                   },
                   {
                       "path":  "scripts/publication/PublicationState.ps1",
-                      "blobSha":  "2b3b514a2b8a3861225b783ceeb36bf86eed4fa8"
+                      "blobSha":  "4ab6f11a92dc1e10e6914f45fb60d3d0291847db"
                   },
                   {
                       "path":  "scripts/publication/Invoke-PublicationOperation.ps1",
@@ -79,6 +79,10 @@
                   {
                       "path":  "scripts/publication/Resume-PublicationPlan.ps1",
                       "blobSha":  "7dd1d74f2e3beb527e3381604b44e5b697645ad4"
+                  },
+                  {
+                      "path":  "scripts/publication/Resolve-PublicationManualGate.ps1",
+                      "blobSha":  "e63200372683a876543e4df7f970662b2e9b2e15"
                   }
               ]
 }

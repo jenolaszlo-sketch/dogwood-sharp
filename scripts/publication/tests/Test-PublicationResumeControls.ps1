@@ -73,6 +73,11 @@ function New-TestAuthorization([string] $Path) {
         packages = @($inventory.packages | ForEach-Object { [ordered]@{ file = [string] $_.file; sha256 = [string] $_.sha256 } })
         authorizedBy = 'test'
         authorizedAt = '2026-12-01T00:00:00Z'
+        manualGateResolution = [ordered]@{
+            authorized = $true
+            reason = 'test owner-authorized manual-gate resolution'
+            operations = @(@{ order = 1; file = (@($inventory.packages | Where-Object { [int] $_.order -eq 1 })[0]).file })
+        }
         note = 'Resume-control fixture only; not a publication authorization.'
     })
 }
@@ -167,6 +172,7 @@ function New-Journal([string] $Path, [int] $Order, [string[]] $Events) {
         'attempt-initiated' = 'publication-attempt-initiated'
         'upload-accepted' = 'accepted-by-publication-endpoint-but-not-yet-visible'
         'reconciliation-observed' = 'accepted-by-publication-endpoint-but-not-yet-visible'
+        'manual-reconciliation-required' = 'manual-reconciliation-required'
         'published-verified' = 'published-and-verified-matching'
     }
     foreach ($event in $Events) {
@@ -415,6 +421,64 @@ $env:R4_TEST_CURRENT_ORDER = '1'
 $resumeProcess = Start-Process -FilePath (Join-Path $PSHOME 'powershell.exe') -ArgumentList $resumeArgs -NoNewWindow -Wait -PassThru -RedirectStandardOutput $resumeStdout -RedirectStandardError $resumeStderr
 $resumeOut = if (Test-Path -LiteralPath $resumeStdout) { [string] (Get-Content -Raw -LiteralPath $resumeStdout) } else { '' }
 Add-Control 'resume-entry-point-returns-pending-state' ($resumeProcess.ExitCode -eq 2 -and $resumeOut -match 'RESUME_PUBLICATION_ORDER=1 PENDING=DogwoodSharp\.0\.1\.0-preview\.1\.nupkg') "exit=$($resumeProcess.ExitCode)"
+
+# 12. Owner-authorized manual-gate resolution is append-only and verifies the
+# publicly visible operation without adding a transport attempt.
+$gateRoot = Join-Path $WorkRoot 'manual-gate-resolution'
+if (Test-Path -LiteralPath $gateRoot) { Remove-Item -LiteralPath $gateRoot -Recurse -Force }
+New-Item -ItemType Directory -Force -Path $gateRoot | Out-Null
+$gateJournal = Join-Path $gateRoot 'journal.jsonl'
+New-Journal $gateJournal 1 @('attempt-initiated', 'upload-accepted', 'manual-reconciliation-required')
+$gateState = Join-Path $gateRoot 'state.json'
+Write-JsonFile $gateState ([ordered]@{ calls = 0; states = @(@{ status = 'published-matching'; action = 'skip'; httpStatus = 200 }) })
+$gatePlan = Join-Path $gateRoot 'plan.json'
+$gateAuth = Join-Path $gateRoot 'authorization.json'
+New-TestPlan $gatePlan
+New-TestAuthorization $gateAuth
+$gateStdout = Join-Path $gateRoot 'resolve.stdout.txt'
+$gateStderr = Join-Path $gateRoot 'resolve.stderr.txt'
+$gateResolveArgs = @(
+    '-NoProfile', '-File', (Join-Path $RepositoryRoot 'scripts/publication/Resolve-PublicationManualGate.ps1'),
+    '-Order', '1',
+    '-InventoryPath', $inventoryPath,
+    '-ArtifactDirectory', $artifacts,
+    '-AuthorizationPath', $gateAuth,
+    '-PlanPath', $gatePlan,
+    '-ReleaseCandidate', $releaseCandidate,
+    '-SourceRunId', ([string] $inventory.source.runId),
+    '-SourceRunAttempt', ([string] $inventory.source.runAttempt),
+    '-Environment', [string] $inventory.environment,
+    '-Destination', [string] $inventory.destination,
+    '-OwnerAuthorizationId', $authorizationId,
+    '-JournalPath', $gateJournal,
+    '-ReconcileScript', $stubPath,
+    '-SignatureVerification', 'None',
+    '-ReportDirectory', (Join-Path $gateRoot 'report'),
+    '-SkipPlanChecks'
+)
+$env:R4_TEST_STATE_PATH = $gateState
+$env:R4_TEST_CURRENT_ORDER = '1'
+$gateProcess = Start-Process -FilePath (Join-Path $PSHOME 'powershell.exe') -ArgumentList $gateResolveArgs -NoNewWindow -Wait -PassThru -RedirectStandardOutput $gateStdout -RedirectStandardError $gateStderr
+$gateOut = if (Test-Path -LiteralPath $gateStdout) { [string] (Get-Content -Raw -LiteralPath $gateStdout) } else { '' }
+$gateErr = if (Test-Path -LiteralPath $gateStderr) { [string] (Get-Content -Raw -LiteralPath $gateStderr) } else { '' }
+. (Join-Path $RepositoryRoot 'scripts/publication/PublicationState.ps1')
+$gateStore = New-PublicationJournalStore -Path $gateJournal
+$gateParsedJournal = Read-PublicationJournal $gateStore
+$gateStateAfter = Get-PublicationOperationJournalState $gateParsedJournal 'DogwoodSharp.0.1.0-preview.1.nupkg'
+$gateEvents = @($gateParsedJournal.records | Where-Object { [string] $_.record.operationFile -ceq 'DogwoodSharp.0.1.0-preview.1.nupkg' } | ForEach-Object { [string] $_.record.event })
+$gateResolved = @($gateEvents | Where-Object { $_ -ceq 'manual-reconciliation-resolved' }).Count -gt 0
+$gateVerified = [bool] $gateStateAfter.verified
+$gateManualAfter = [bool] $gateStateAfter.manual
+$gateAttemptCount = @($gateEvents | Where-Object { $_ -ceq 'attempt-initiated' }).Count
+$gateAcceptedCount = @($gateEvents | Where-Object { $_ -ceq 'upload-accepted' }).Count
+$gateResume = Invoke-TestOperation -Order 1 -JournalPath $gateJournal -StubPath $stubPath -StatePath $gateState -Name 'manual-gate-resume-after-resolution'
+Add-Control 'owner-authorized-manual-gate-resolution-is-append-only-and-durasble' (
+        $gateProcess.ExitCode -eq 0 -and
+        ($gateOut -match 'PUBLICATION_MANUAL_GATE_RESOLVED') -and
+        $gateResolved -and $gateVerified -and (-not $gateManualAfter) -and
+        $gateAttemptCount -eq 1 -and $gateAcceptedCount -eq 1 -and
+        ($gateResume.exitCode -eq 0 -and $gateResume.transportCount -eq 0)
+    ) "resolveExit=$($gateProcess.ExitCode) events=$($gateEvents -join '/') resumeExit=$($gateResume.exitCode) transport=$($gateResume.transportCount)"
 
 $summary = [ordered]@{
     schemaVersion = 1
