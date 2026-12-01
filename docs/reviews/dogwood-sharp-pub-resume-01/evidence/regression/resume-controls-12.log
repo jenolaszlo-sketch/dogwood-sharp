@@ -1,0 +1,13 @@
+CONTROL PASS already-verified-publication-skips-operation exit=0 transport=0
+CONTROL PASS accepted-not-visible-timeout-then-later-verification timeoutExit=2 laterExit=0 transport=0
+CONTROL PASS accepted-visible-verifies-before-escalation exit=0 transport=0
+CONTROL PASS initial-upload-with-delayed-visibility-uploads-once exit=0 transport=1
+CONTROL PASS runner-interrupted-unknown-outcome-verifies-without-retry exit=0 transport=0
+CONTROL PASS runner-interrupted-unknown-outcome-absent-is-not-retried exit=2 transport=0
+CONTROL PASS http-409-429-and-503-poll-until-visible exit=0 transport=0
+CONTROL PASS conflicting-publication-identity-refuses exit=1 transport=0
+CONTROL PASS partial-symbol-availability-requires-manual-reconciliation exit=2 transport=0 manualRecorded=True
+CONTROL PASS authorization-mismatch-refuses-publication exit=1 transport=0
+CONTROL PASS recovered-artifact-identity-mismatch-refuses exit=1 transport=0
+CONTROL PASS resume-entry-point-returns-pending-state exit=2
+

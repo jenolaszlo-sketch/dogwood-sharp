@@ -1,0 +1,62 @@
+{
+    "schemaVersion":  2,
+    "destination":  "https://api.nuget.org/v3/index.json",
+    "offlineFeedDirectory":  "",
+    "stateModelVersion":  1,
+    "journal":  {
+                    "configured":  false,
+                    "valid":  false,
+                    "error":  null
+                },
+    "packages":  [
+
+                 ],
+    "symbols":  [
+                    {
+                        "file":  "DogwoodSharp.0.1.0-preview.1.snupkg",
+                        "id":  "DogwoodSharp",
+                        "version":  "0.1.0-preview.1",
+                        "acceptedUploadSha256":  "e35ae30ef409b44402f32361dcec800a57b7499cd610e2345773d6adafbad563",
+                        "expectedPdbCount":  2,
+                        "availablePdbCount":  0,
+                        "absentPdbCount":  2,
+                        "partialAvailability":  false,
+                        "status":  "symbol-upload-not-attempted",
+                        "action":  "push",
+                        "priorAttempt":  false,
+                        "pdbs":  [
+                                     {
+                                         "tfm":  "net10.0",
+                                         "pdbName":  "DogwoodSharp.pdb",
+                                         "pdbGuid":  "00106C0A22D74A1BAE298F1BA8B30DF6",
+                                         "symbolKey":  "00106C0A22D74A1BAE298F1BA8B30DF6ffffffff",
+                                         "expectedPdbSha256":  "1dec1d638dd1640d37afdddd8b7177d13b396ff8121f972ea9d9dc921a574f7b",
+                                         "expectedPdbChecksumSha256":  "0a6c1000d7221b3a2e298f1ba8b30df6ecae00c2b5144e0ffa0bd6153c301d5b",
+                                         "observedPdbSha256":  null,
+                                         "httpStatus":  404,
+                                         "pollAttempts":  1,
+                                         "status":  "absent"
+                                     },
+                                     {
+                                         "tfm":  "net8.0",
+                                         "pdbName":  "DogwoodSharp.pdb",
+                                         "pdbGuid":  "AEDCBDF8980048AD9C18281ED3CD34AF",
+                                         "symbolKey":  "AEDCBDF8980048AD9C18281ED3CD34AFffffffff",
+                                         "expectedPdbSha256":  "848274b7bc2850ebd5a85b0c9146b6985652b8723df9b01022c920754783192f",
+                                         "expectedPdbChecksumSha256":  "f8bddcae0098adf89c18281ed3cd34af6388d17ffbd1086b751ef01eec574917",
+                                         "observedPdbSha256":  null,
+                                         "httpStatus":  404,
+                                         "pollAttempts":  1,
+                                         "status":  "absent"
+                                     }
+                                 ]
+                    }
+                ],
+    "conflicts":  [
+
+                  ],
+    "holds":  [
+
+              ],
+    "result":  "no-conflict"
+}

@@ -1,0 +1,48 @@
+{
+    "schemaVersion":  2,
+    "destination":  "https://api.nuget.org/v3/index.json",
+    "offlineFeedDirectory":  "",
+    "stateModelVersion":  1,
+    "journal":  {
+                    "configured":  false,
+                    "valid":  false,
+                    "error":  null
+                },
+    "packages":  [
+                     {
+                         "file":  "DogwoodSharp.0.1.0-preview.1.nupkg",
+                         "id":  "DogwoodSharp",
+                         "version":  "0.1.0-preview.1",
+                         "acceptedUploadSha256":  "384e013a236bfcb9b761a92ff861f0df54b2e8a736a5f2c1fb778268307b1911",
+                         "publicDownloadedSha256":  "8a67834cdd6e1637e373cbe21a42feee68c85c9504b104335a8a170655939ca0",
+                         "payloadMatches":  true,
+                         "payloadMismatches":  {
+
+                                               },
+                         "publicHasRepositorySignature":  true,
+                         "repositorySignature":  {
+                                                     "verified":  true,
+                                                     "repository":  true,
+                                                     "mode":  "dotnet-nuget-verify-all",
+                                                     "exitCode":  0,
+                                                     "output":  "Verifying DogwoodSharp.0.1.0-preview.1\nContent hash: aIGBluCPHsA2kzokm1hkEirXLCwa4wH080r/ogtHKiLM4yyMlvsfqOyvLsnNk8yxcIURJsMntUR7OdtzPhX5MA==\n\nSignature type: Repository\n  Subject Name: CN=NuGet.org Repository by Microsoft, O=NuGet.org Repository by Microsoft, L=Redmond, S=Washington, C=US\n  SHA256 hash: 1F4B311D9ACC115C8DC8018B5A49E00FCE6DA8E2855F9F014CA6F34570BC482D\n  Valid from: 2/23/2024 1:00:00 AM to 5/19/2027 1:59:59 AM"
+                                                 },
+                         "httpStatus":  200,
+                         "pollAttempts":  1,
+                         "status":  "published-matching",
+                         "action":  "skip",
+                         "priorAttempt":  false,
+                         "detail":  null
+                     }
+                 ],
+    "symbols":  [
+
+                ],
+    "conflicts":  [
+
+                  ],
+    "holds":  [
+
+              ],
+    "result":  "no-conflict"
+}

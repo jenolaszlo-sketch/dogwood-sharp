@@ -75,3 +75,35 @@ separately commissioned work; Hufu integration never becomes a core dependency.
 **Dependencies:** CedarSharp stabilization, DogwoodSharp D3 closure, MinigrafSharp capabilities assessment
 
 **Commission Boundaries:** Roadmap registration only. Do not commence implementation, create repository, modify existing libraries, or launch extensive research. Separate architecture and feasibility commission required.
+
+---
+
+## Reusable Publication Resilience Pattern
+
+**Status:** RECORDED FOR ADOPTION ACROSS OTHER PENGHOU REPOSITORIES
+
+**Objective:** Treat delayed package validation/indexing as a normal publication
+lifecycle state instead of an exceptional failure.
+
+**Required properties for reusable workflow adaptation:**
+
+- Capture exact artifact identity before transport and preserve it across runs.
+- Persist a write-ahead attempt record before transport and an accepted-upload
+  record immediately after a successful transport response.
+- Distinguish `attempt-initiated`, `upload-accepted`,
+  `awaiting-visibility`, `verified`, `conflicting`, and `outcome-unknown`
+  states.
+- Resume from durable journal state; skip operations already verified.
+- Poll accepted-but-not-visible states with bounded intervals and a maximum
+  per-execution window.
+- Reconcile current public state before applying escalation or timeout rules.
+- Never automatically retry an ambiguous upload solely because a public endpoint
+  returns HTTP 404.
+- Use repository-signature-aware content verification for published packages.
+- Verify symbol availability separately using symbol-server responses.
+- Preserve an explicit manual-reconciliation gate for partial, conflicting or
+  unresolved states.
+
+**Adoption boundary:** Do not adopt this pattern by weakening publication
+authorization, durable state, or manual reconciliation. Adapt it only with
+owner-approved authorization and repository-specific qualification.
