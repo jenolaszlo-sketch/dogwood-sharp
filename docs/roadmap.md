@@ -114,3 +114,16 @@ owner-authorized append-only manual-gate resolutions are recorded in the durable
 journal, and the release tag and GitHub release are created against the accepted
 product source. Evidence:
 `docs/reviews/dogwood-sharp-pub-resume-01-r5/`.
+
+## Maintenance mode (declared 2026-12-01, `DOGWOOD-SHARP-CONSOLIDATION-01`)
+
+The repository is in **maintenance mode**: publication of
+`DogwoodSharp 0.1.0-preview.1` is complete and verified, the publication
+findings are closed, and the publication workstream is concluded. Only separately
+authorized defect correction, security remediation and compatibility maintenance
+is permitted; speculative enhancements, dependency upgrades, new versions and
+automatic releases are not. Future product development requires explicit owner
+reactivation. The future `CEDAR-DOGWOOD-WASM-PLAYGROUND-01` workstream is
+separate and does not implicitly reactivate core library development. Full
+declaration: `docs/MAINTENANCE-MODE.md`. Consolidation evidence:
+`docs/reviews/dogwood-sharp-consolidation-01/`.

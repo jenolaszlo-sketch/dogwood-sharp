@@ -1,0 +1,189 @@
+{
+  "schemaVersion": "3",
+  "commission": "DOGWOOD-SHARP-D3-IMPL-01-R5-R1",
+  "generatedAtUtc": "2026-11-26T23:53:47.6774409Z",
+  "isolation": "each destructive scenario runs in a child process against a private staged copy of the probe host directory",
+  "workRoot": "/home/runner/work/dogwood-sharp/dogwood-sharp/r5r3-work/scratch-linux-x64-net8.0",
+  "cases": [
+    {
+      "scenario": "mismatched-asset",
+      "passed": true,
+      "stageDirectory": "/home/runner/work/dogwood-sharp/dogwood-sharp/r5r3-work/scratch-linux-x64-net8.0/mismatched-asset-8c4530de2d614efd8d21b8ef6bafb675",
+      "childExitCode": 0,
+      "childStderr": "",
+      "childStdout": "{\n  \u0022scenario\u0022: \u0022mismatched-asset\u0022,\n  \u0022passed\u0022: true,\n  \u0022operationFailed\u0022: true,\n  \u0022failureBoundary\u0022: \u0022native-load-or-identity\u0022,\n  \u0022decision\u0022: null,\n  \u0022stage\u0022: null,\n  \u0022error\u0022: \u0022DogwoodBridgeException: Native asset SHA-256 differs from the manifest.\u0022,\n  \u0022checks\u0022: {\n    \u0022declaredSha256\u0022: \u0022fdf3e69ef2f5eacfb0001b8a21023f79a90c49541b090e8d69742f52f34ad205\u0022,\n    \u0022actualSha256\u0022: \u00223B9D863D97BE9B3E7BCB3997DB8C988BA41CDA2D901626CC372DE83A7D89905A\u0022,\n    \u0022manifestHashMatchesImage\u0022: false,\n    \u0022nativeIdentityGateRejected\u0022: true,\n    \u0022noAuthorizationAttemptedAfterGate\u0022: true\n  },\n  \u0022baseDirectory\u0022: \u0022/home/runner/work/dogwood-sharp/dogwood-sharp/r5r3-work/scratch-linux-x64-net8.0/mismatched-asset-8c4530de2d614efd8d21b8ef6bafb675/\u0022,\n  \u0022bridgeFailure\u0022: \u0022LoadOrIdentity\u0022\n}\n",
+      "operationFailed": true,
+      "failureBoundary": "native-load-or-identity",
+      "decision": null,
+      "stage": null,
+      "error": "DogwoodBridgeException: Native asset SHA-256 differs from the manifest.",
+      "checks": {
+        "declaredSha256": "fdf3e69ef2f5eacfb0001b8a21023f79a90c49541b090e8d69742f52f34ad205",
+        "actualSha256": "3B9D863D97BE9B3E7BCB3997DB8C988BA41CDA2D901626CC372DE83A7D89905A",
+        "manifestHashMatchesImage": false,
+        "nativeIdentityGateRejected": true,
+        "noAuthorizationAttemptedAfterGate": true
+      },
+      "baseDirectory": "/home/runner/work/dogwood-sharp/dogwood-sharp/r5r3-work/scratch-linux-x64-net8.0/mismatched-asset-8c4530de2d614efd8d21b8ef6bafb675/",
+      "bridgeFailure": "LoadOrIdentity",
+      "parentChecks": {
+        "childExitCodeZero": true,
+        "childReportedPass": true,
+        "operationFailed": true,
+        "decisionNull": true,
+        "failureBoundaryIsNativeGate": true
+      },
+      "stageRemoved": true,
+      "id": "R3-C20-04-native-failure"
+    },
+    {
+      "scenario": "missing-asset",
+      "passed": true,
+      "stageDirectory": "/home/runner/work/dogwood-sharp/dogwood-sharp/r5r3-work/scratch-linux-x64-net8.0/missing-asset-3ddd32cf75944ef0ab22e0f6ff8938ba",
+      "childExitCode": 0,
+      "childStderr": "",
+      "childStdout": "{\n  \u0022scenario\u0022: \u0022missing-asset\u0022,\n  \u0022passed\u0022: true,\n  \u0022operationFailed\u0022: true,\n  \u0022failureBoundary\u0022: \u0022native-load-or-identity\u0022,\n  \u0022decision\u0022: null,\n  \u0022stage\u0022: null,\n  \u0022error\u0022: \u0022DogwoodBridgeException: Could not load the verified DogwoodSharp asset for linux-x64.\u0022,\n  \u0022checks\u0022: {\n    \u0022adjacentDllAbsent\u0022: true,\n    \u0022nestedDllAbsent\u0022: true,\n    \u0022adjacentManifestAbsent\u0022: true,\n    \u0022nestedManifestAbsent\u0022: true,\n    \u0022nativeIdentityGateRejected\u0022: true,\n    \u0022noAuthorizationAttemptedAfterGate\u0022: true\n  },\n  \u0022baseDirectory\u0022: \u0022/home/runner/work/dogwood-sharp/dogwood-sharp/r5r3-work/scratch-linux-x64-net8.0/missing-asset-3ddd32cf75944ef0ab22e0f6ff8938ba/\u0022,\n  \u0022bridgeFailure\u0022: \u0022LoadOrIdentity\u0022\n}\n",
+      "operationFailed": true,
+      "failureBoundary": "native-load-or-identity",
+      "decision": null,
+      "stage": null,
+      "error": "DogwoodBridgeException: Could not load the verified DogwoodSharp asset for linux-x64.",
+      "checks": {
+        "adjacentDllAbsent": true,
+        "nestedDllAbsent": true,
+        "adjacentManifestAbsent": true,
+        "nestedManifestAbsent": true,
+        "nativeIdentityGateRejected": true,
+        "noAuthorizationAttemptedAfterGate": true
+      },
+      "baseDirectory": "/home/runner/work/dogwood-sharp/dogwood-sharp/r5r3-work/scratch-linux-x64-net8.0/missing-asset-3ddd32cf75944ef0ab22e0f6ff8938ba/",
+      "bridgeFailure": "LoadOrIdentity",
+      "parentChecks": {
+        "childExitCodeZero": true,
+        "childReportedPass": true,
+        "operationFailed": true,
+        "decisionNull": true,
+        "failureBoundaryIsNativeGate": true
+      },
+      "stageRemoved": true,
+      "id": "R3-C26-01-missing-asset"
+    },
+    {
+      "scenario": "mismatched-asset",
+      "passed": true,
+      "stageDirectory": "/home/runner/work/dogwood-sharp/dogwood-sharp/r5r3-work/scratch-linux-x64-net8.0/mismatched-asset-bc782506df6441d3ae24e64b642b0e43",
+      "childExitCode": 0,
+      "childStderr": "",
+      "childStdout": "{\n  \u0022scenario\u0022: \u0022mismatched-asset\u0022,\n  \u0022passed\u0022: true,\n  \u0022operationFailed\u0022: true,\n  \u0022failureBoundary\u0022: \u0022native-load-or-identity\u0022,\n  \u0022decision\u0022: null,\n  \u0022stage\u0022: null,\n  \u0022error\u0022: \u0022DogwoodBridgeException: Native asset SHA-256 differs from the manifest.\u0022,\n  \u0022checks\u0022: {\n    \u0022declaredSha256\u0022: \u0022fdf3e69ef2f5eacfb0001b8a21023f79a90c49541b090e8d69742f52f34ad205\u0022,\n    \u0022actualSha256\u0022: \u00223B9D863D97BE9B3E7BCB3997DB8C988BA41CDA2D901626CC372DE83A7D89905A\u0022,\n    \u0022manifestHashMatchesImage\u0022: false,\n    \u0022nativeIdentityGateRejected\u0022: true,\n    \u0022noAuthorizationAttemptedAfterGate\u0022: true\n  },\n  \u0022baseDirectory\u0022: \u0022/home/runner/work/dogwood-sharp/dogwood-sharp/r5r3-work/scratch-linux-x64-net8.0/mismatched-asset-bc782506df6441d3ae24e64b642b0e43/\u0022,\n  \u0022bridgeFailure\u0022: \u0022LoadOrIdentity\u0022\n}\n",
+      "operationFailed": true,
+      "failureBoundary": "native-load-or-identity",
+      "decision": null,
+      "stage": null,
+      "error": "DogwoodBridgeException: Native asset SHA-256 differs from the manifest.",
+      "checks": {
+        "declaredSha256": "fdf3e69ef2f5eacfb0001b8a21023f79a90c49541b090e8d69742f52f34ad205",
+        "actualSha256": "3B9D863D97BE9B3E7BCB3997DB8C988BA41CDA2D901626CC372DE83A7D89905A",
+        "manifestHashMatchesImage": false,
+        "nativeIdentityGateRejected": true,
+        "noAuthorizationAttemptedAfterGate": true
+      },
+      "baseDirectory": "/home/runner/work/dogwood-sharp/dogwood-sharp/r5r3-work/scratch-linux-x64-net8.0/mismatched-asset-bc782506df6441d3ae24e64b642b0e43/",
+      "bridgeFailure": "LoadOrIdentity",
+      "parentChecks": {
+        "childExitCodeZero": true,
+        "childReportedPass": true,
+        "operationFailed": true,
+        "decisionNull": true,
+        "failureBoundaryIsNativeGate": true
+      },
+      "stageRemoved": true,
+      "id": "R3-C26-02-mismatched-asset"
+    },
+    {
+      "scenario": "wrong-rid",
+      "passed": true,
+      "stageDirectory": "/home/runner/work/dogwood-sharp/dogwood-sharp/r5r3-work/scratch-linux-x64-net8.0/wrong-rid-7adcf32c91084881a5107d486c9be53f",
+      "childExitCode": 0,
+      "childStderr": "",
+      "childStdout": "{\n  \u0022scenario\u0022: \u0022wrong-rid\u0022,\n  \u0022passed\u0022: true,\n  \u0022operationFailed\u0022: true,\n  \u0022failureBoundary\u0022: \u0022native-load-or-identity\u0022,\n  \u0022decision\u0022: null,\n  \u0022stage\u0022: null,\n  \u0022error\u0022: \u0022DogwoodBridgeException: Could not load the verified DogwoodSharp asset for linux-x64.\u0022,\n  \u0022checks\u0022: {\n    \u0022actualRidDllAbsent\u0022: true,\n    \u0022wrongRidDllPresent\u0022: true,\n    \u0022wrongRidManifestPresent\u0022: true,\n    \u0022nativeIdentityGateRejected\u0022: true,\n    \u0022noAuthorizationAttemptedAfterGate\u0022: true\n  },\n  \u0022baseDirectory\u0022: \u0022/home/runner/work/dogwood-sharp/dogwood-sharp/r5r3-work/scratch-linux-x64-net8.0/wrong-rid-7adcf32c91084881a5107d486c9be53f/\u0022,\n  \u0022bridgeFailure\u0022: \u0022LoadOrIdentity\u0022\n}\n",
+      "operationFailed": true,
+      "failureBoundary": "native-load-or-identity",
+      "decision": null,
+      "stage": null,
+      "error": "DogwoodBridgeException: Could not load the verified DogwoodSharp asset for linux-x64.",
+      "checks": {
+        "actualRidDllAbsent": true,
+        "wrongRidDllPresent": true,
+        "wrongRidManifestPresent": true,
+        "nativeIdentityGateRejected": true,
+        "noAuthorizationAttemptedAfterGate": true
+      },
+      "baseDirectory": "/home/runner/work/dogwood-sharp/dogwood-sharp/r5r3-work/scratch-linux-x64-net8.0/wrong-rid-7adcf32c91084881a5107d486c9be53f/",
+      "bridgeFailure": "LoadOrIdentity",
+      "parentChecks": {
+        "childExitCodeZero": true,
+        "childReportedPass": true,
+        "operationFailed": true,
+        "decisionNull": true,
+        "failureBoundaryIsNativeGate": true
+      },
+      "stageRemoved": true,
+      "id": "R3-C26-03-wrong-rid"
+    },
+    {
+      "scenario": "incompatible-abi",
+      "passed": true,
+      "stageDirectory": "/home/runner/work/dogwood-sharp/dogwood-sharp/r5r3-work/scratch-linux-x64-net8.0/incompatible-abi-a0fbd9a2d29b4433a6564e4d6c426834",
+      "childExitCode": 0,
+      "childStderr": "",
+      "childStdout": "{\n  \u0022scenario\u0022: \u0022incompatible-abi\u0022,\n  \u0022passed\u0022: true,\n  \u0022operationFailed\u0022: true,\n  \u0022failureBoundary\u0022: \u0022native-load-or-identity\u0022,\n  \u0022decision\u0022: null,\n  \u0022stage\u0022: null,\n  \u0022error\u0022: \u0022DogwoodBridgeException: Incompatible native bridge identity or feature set.\u0022,\n  \u0022checks\u0022: {\n    \u0022declaredAbiVersion\u0022: 2,\n    \u0022declaredAbiVersionIsTwo\u0022: true,\n    \u0022nativeIdentityGateRejected\u0022: true,\n    \u0022noAuthorizationAttemptedAfterGate\u0022: true\n  },\n  \u0022baseDirectory\u0022: \u0022/home/runner/work/dogwood-sharp/dogwood-sharp/r5r3-work/scratch-linux-x64-net8.0/incompatible-abi-a0fbd9a2d29b4433a6564e4d6c426834/\u0022,\n  \u0022bridgeFailure\u0022: \u0022LoadOrIdentity\u0022\n}\n",
+      "operationFailed": true,
+      "failureBoundary": "native-load-or-identity",
+      "decision": null,
+      "stage": null,
+      "error": "DogwoodBridgeException: Incompatible native bridge identity or feature set.",
+      "checks": {
+        "declaredAbiVersion": 2,
+        "declaredAbiVersionIsTwo": true,
+        "nativeIdentityGateRejected": true,
+        "noAuthorizationAttemptedAfterGate": true
+      },
+      "baseDirectory": "/home/runner/work/dogwood-sharp/dogwood-sharp/r5r3-work/scratch-linux-x64-net8.0/incompatible-abi-a0fbd9a2d29b4433a6564e4d6c426834/",
+      "bridgeFailure": "LoadOrIdentity",
+      "parentChecks": {
+        "childExitCodeZero": true,
+        "childReportedPass": true,
+        "operationFailed": true,
+        "decisionNull": true,
+        "failureBoundaryIsNativeGate": true
+      },
+      "stageRemoved": true,
+      "id": "R3-C26-04-incompatible-asset"
+    },
+    {
+      "scenario": "resident",
+      "passed": false,
+      "operationFailed": true,
+      "decision": null,
+      "iterations": 25,
+      "checks": {
+        "loadedModuleMatchesVerifiedAsset": true,
+        "identityStable": true,
+        "singleDecisionAcrossIterations": false,
+        "noOperationFailure": false
+      },
+      "resolvedPath": "/home/runner/work/dogwood-sharp/dogwood-sharp/docs/reviews/d3-impl-01-r5-r3/evidence/differential/probe/bin/Release/net8.0/runtimes/linux-x64/native/libdogwoodsharp_bridge.so",
+      "resolvedPathSha256": "FDF3E69EF2F5EACFB0001B8A21023F79A90C49541B090E8D69742F52F34AD205",
+      "nativeIdentity": {
+        "abiVersion": 1,
+        "bridgeVersion": "0.1.0",
+        "dogwoodRevision": "929f49e7305534ac61ef06cf8e47269c596dc851",
+        "target": "x86_64-unknown-linux-gnu"
+      },
+      "modulePath": "/home/runner/work/dogwood-sharp/dogwood-sharp/docs/reviews/d3-impl-01-r5-r3/evidence/differential/probe/bin/Release/net8.0/runtimes/linux-x64/native/libdogwoodsharp_bridge.so",
+      "error": null,
+      "decisions": [],
+      "id": "R3-C26-05-resident"
+    }
+  ]
+}

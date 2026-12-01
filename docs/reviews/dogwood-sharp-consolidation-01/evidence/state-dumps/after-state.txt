@@ -1,0 +1,25 @@
+﻿=== AFTER STATE (captured 2026-12-01T14:24:15+01:00) ===
+HEAD=133d6d4b0e7952a136c1d44414bdc4ba954627e8
+origin/main=133d6d4b0e7952a136c1d44414bdc4ba954627e8
+tree=80bb00b0c2c0e0e02940923d48f10e6d5639b190
+--- worktrees ---
+D:/projects/dogwood-sharp 133d6d4 [main]
+--- local branches ---
+* main 133d6d4 [origin/main] DOGWOOD-SHARP-PUB-RESUME-01: seal closing public verification evidence
+--- remote branches ---
+  origin/HEAD -> origin/main
+  origin/main
+  origin/publication-state
+  origin/publication-state-qual-r1
+  origin/publication-state-qual-r1-20261128133028
+  origin/publication-state-qual-r1-corrupt
+  origin/publication-state-qual-r1-corrupt-20261128133028
+  origin/publication-state-qual-r1-rollback
+  origin/publication-state-qual-r1-rollback-20261128133028
+  origin/publication-state-qual-r1-truncated
+  origin/publication-state-qual-r1-truncated-20261128133028
+--- stashes ---
+--- tags ---
+v0.1.0-preview.1
+--- status ---
+?? docs/reviews/dogwood-sharp-consolidation-01/

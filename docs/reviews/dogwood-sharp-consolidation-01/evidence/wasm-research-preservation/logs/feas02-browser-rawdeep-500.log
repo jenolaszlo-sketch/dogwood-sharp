@@ -1,0 +1,458 @@
+=== URL ===
+http://127.0.0.1:5290/run?deep=500
+=== PAGE TEXT ===
+FEAS-02 combined execution run
+not run
+An unhandled error has occurred. Reload 🗙
+=== ELAPSED_MS === 120100
+=== LOGS ===
+[console.error] MONO_WASM: Maximum call stack size exceeded
+RangeError: Maximum call stack size exceeded
+    at http://127.0.0.1:5290/_framework/dotnet.native.1j58q4w3gu.wasm:wasm-function[3720]:0x244e66
+    at http://127.0.0.1:5290/_framework/dotnet.native.1j58q4w3gu.wasm:wasm-function[3749]:0x250e0c
+    at http://127.0.0.1:5290/_framework/dotnet.native.1j58q4w3gu.wasm:wasm-function[3760]:0x259764
+    at http://127.0.0.1:5290/_framework/dotnet.native.1j58q4w3gu.wasm:wasm-function[3758]:0x252d9e
+    at http://127.0.0.1:5290/_framework/dotnet.native.1j58q4w3gu.wasm:wasm-function[3753]:0x2526bd
+    at http://127.0.0.1:5290/_framework/dotnet.native.1j58q4w3gu.wasm:wasm-function[3737]:0x249979
+    at http://127.0.0.1:5290/_framework/dotnet.native.1j58q4w3gu.wasm:wasm-function[3736]:0x248a12
+    at http://127.0.0.1:5290/_framework/dotnet.native.1j58q4w3gu.wasm:wasm-function[3742]:0x24ad41
+    at http://127.0.0.1:5290/_framework/dotnet.native.1j58q4w3gu.wasm:wasm-function[3721]:0x245d8a
+    at http://127.0.0.1:5290/_framework/dotnet.native.1j58q4w3gu.wasm:wasm-function[3720]:0x244f0a
+[pageerror] Maximum call stack size exceeded
+
+[probe] TimeoutError: page.waitForFunction: Timeout 120000ms exceeded.
+=== REQUESTS ===
+GET http://127.0.0.1:5290/run?deep=500
+GET http://127.0.0.1:5290/_framework/dotnet.efoswknr8m.js
+GET http://127.0.0.1:5290/_framework/blazor.webassembly.w3qd1tpl0e.js
+GET http://127.0.0.1:5290/_framework/dotnet.runtime.v2rwe8u38b.js
+GET http://127.0.0.1:5290/_framework/dotnet.native.o1xnemc4b1.js
+GET http://127.0.0.1:5290/_framework/dotnet.native.1j58q4w3gu.wasm
+GET http://127.0.0.1:5290/_framework/System.Private.CoreLib.p61rcz9e16.wasm
+GET http://127.0.0.1:5290/_framework/System.Runtime.InteropServices.JavaScript.vs9238bmr6.wasm
+GET http://127.0.0.1:5290/_framework/CedarSharp.rpfswnn0yl.wasm
+GET http://127.0.0.1:5290/_framework/DogwoodSharp.28rk4etqhy.wasm
+GET http://127.0.0.1:5290/_framework/DogwoodSharp.CedarSharp.adrwrkob58.wasm
+GET http://127.0.0.1:5290/_framework/Feas02App.xk3v3b666a.wasm
+GET http://127.0.0.1:5290/_framework/Feas02Scenario.6h5td5s898.wasm
+GET http://127.0.0.1:5290/_framework/Microsoft.AspNetCore.Components.Web.bclvj3wmx5.wasm
+GET http://127.0.0.1:5290/_framework/Microsoft.AspNetCore.Components.WebAssembly.q3i8vs3hcq.wasm
+GET http://127.0.0.1:5290/_framework/Microsoft.AspNetCore.Components.m02w6zkkum.wasm
+GET http://127.0.0.1:5290/_framework/Microsoft.Extensions.Configuration.Abstractions.488ris6j7m.wasm
+GET http://127.0.0.1:5290/_framework/Microsoft.Extensions.Configuration.Json.tsl8t8fg2u.wasm
+GET http://127.0.0.1:5290/_framework/Microsoft.Extensions.Configuration.47mkb8d5uo.wasm
+GET http://127.0.0.1:5290/_framework/Microsoft.Extensions.DependencyInjection.cum1owb24o.wasm
+GET http://127.0.0.1:5290/_framework/Microsoft.Extensions.DependencyInjection.Abstractions.fghpx21o00.wasm
+GET http://127.0.0.1:5290/_framework/Microsoft.Extensions.Logging.Abstractions.1oz7cek80f.wasm
+GET http://127.0.0.1:5290/_framework/Microsoft.Extensions.Logging.3lly2ppfku.wasm
+GET http://127.0.0.1:5290/_framework/Microsoft.Extensions.Options.1y8ng0246k.wasm
+GET http://127.0.0.1:5290/_framework/Microsoft.Extensions.Primitives.cey721uwr9.wasm
+GET http://127.0.0.1:5290/_framework/Microsoft.JSInterop.puj8ve9xsd.wasm
+GET http://127.0.0.1:5290/_framework/Microsoft.JSInterop.WebAssembly.vjcfjtelwd.wasm
+GET http://127.0.0.1:5290/_framework/System.Collections.1b936r2vv0.wasm
+GET http://127.0.0.1:5290/_framework/System.Collections.Concurrent.w83wf9ih6l.wasm
+GET http://127.0.0.1:5290/_framework/System.Collections.Immutable.zn5vymrfmq.wasm
+GET http://127.0.0.1:5290/_framework/System.ComponentModel.s232flgnjt.wasm
+GET http://127.0.0.1:5290/_framework/System.Console.laq0stv4dv.wasm
+GET http://127.0.0.1:5290/_framework/System.Diagnostics.DiagnosticSource.a00fedao68.wasm
+GET http://127.0.0.1:5290/_framework/System.IO.Pipelines.mpr9yuumcl.wasm
+GET http://127.0.0.1:5290/_framework/System.Linq.nj8w1bty4d.wasm
+GET http://127.0.0.1:5290/_framework/System.Memory.d3illmd7fv.wasm
+GET http://127.0.0.1:5290/_framework/System.Net.Http.8j1mlx5ez6.wasm
+GET http://127.0.0.1:5290/_framework/System.Net.Primitives.iq0vh16ox0.wasm
+GET http://127.0.0.1:5290/_framework/System.Private.Uri.498myqoi6c.wasm
+GET http://127.0.0.1:5290/_framework/System.Runtime.InteropServices.9w8h34rjyc.wasm
+GET http://127.0.0.1:5290/_framework/System.Runtime.Loader.ock30he81m.wasm
+GET http://127.0.0.1:5290/_framework/System.Runtime.01esos5cje.wasm
+GET http://127.0.0.1:5290/_framework/System.Security.Cryptography.cxemq1dbq8.wasm
+GET http://127.0.0.1:5290/_framework/System.Text.Encoding.Extensions.mo66izveyc.wasm
+GET http://127.0.0.1:5290/_framework/System.Text.Encodings.Web.d1y0rmyv06.wasm
+GET http://127.0.0.1:5290/_framework/System.Text.Json.72mjn3rakt.wasm
+GET http://127.0.0.1:5290/_framework/System.Text.RegularExpressions.2ke9fx9io7.wasm
+GET http://127.0.0.1:5290/_framework/System.Threading.Tasks.Parallel.55pwlsk5l2.wasm
+GET http://127.0.0.1:5290/_framework/System.Threading.q5vyyfe0x8.wasm
+GET http://127.0.0.1:5290/_framework/icudt_EFIGS.tptq2av103.dat
+GET http://127.0.0.1:5290/favicon.png
+GET http://127.0.0.1:5290/feas02-native-integrity.json
+GET http://127.0.0.1:5290/_framework/dotnet.native.1j58q4w3gu.wasm
+=== METRICS ===
+{
+  "resources": [
+    {
+      "name": "dotnet.efoswknr8m.js",
+      "transferSize": 52455,
+      "encodedBodySize": 52155,
+      "decodedBodySize": 52155,
+      "duration": 9
+    },
+    {
+      "name": "blazor.webassembly.w3qd1tpl0e.js",
+      "transferSize": 60982,
+      "encodedBodySize": 60682,
+      "decodedBodySize": 60682,
+      "duration": 9
+    },
+    {
+      "name": "dotnet.native.o1xnemc4b1.js",
+      "transferSize": 223518,
+      "encodedBodySize": 223218,
+      "decodedBodySize": 223218,
+      "duration": 6
+    },
+    {
+      "name": "dotnet.runtime.v2rwe8u38b.js",
+      "transferSize": 198275,
+      "encodedBodySize": 197975,
+      "decodedBodySize": 197975,
+      "duration": 5
+    },
+    {
+      "name": "dotnet.native.1j58q4w3gu.wasm",
+      "transferSize": 21397502,
+      "encodedBodySize": 21397202,
+      "decodedBodySize": 21397202,
+      "duration": 140
+    },
+    {
+      "name": "System.Runtime.InteropServices.JavaScript.vs9238bmr6.wasm",
+      "transferSize": 44097,
+      "encodedBodySize": 43797,
+      "decodedBodySize": 43797,
+      "duration": 6
+    },
+    {
+      "name": "System.Private.CoreLib.p61rcz9e16.wasm",
+      "transferSize": 1719361,
+      "encodedBodySize": 1719061,
+      "decodedBodySize": 1719061,
+      "duration": 22
+    },
+    {
+      "name": "CedarSharp.rpfswnn0yl.wasm",
+      "transferSize": 65601,
+      "encodedBodySize": 65301,
+      "decodedBodySize": 65301,
+      "duration": 7
+    },
+    {
+      "name": "DogwoodSharp.28rk4etqhy.wasm",
+      "transferSize": 60993,
+      "encodedBodySize": 60693,
+      "decodedBodySize": 60693,
+      "duration": 7
+    },
+    {
+      "name": "DogwoodSharp.CedarSharp.adrwrkob58.wasm",
+      "transferSize": 39489,
+      "encodedBodySize": 39189,
+      "decodedBodySize": 39189,
+      "duration": 8
+    },
+    {
+      "name": "Feas02App.xk3v3b666a.wasm",
+      "transferSize": 18497,
+      "encodedBodySize": 18197,
+      "decodedBodySize": 18197,
+      "duration": 12
+    },
+    {
+      "name": "Feas02Scenario.6h5td5s898.wasm",
+      "transferSize": 30273,
+      "encodedBodySize": 29973,
+      "decodedBodySize": 29973,
+      "duration": 14
+    },
+    {
+      "name": "Microsoft.AspNetCore.Components.Web.bclvj3wmx5.wasm",
+      "transferSize": 58433,
+      "encodedBodySize": 58133,
+      "decodedBodySize": 58133,
+      "duration": 15
+    },
+    {
+      "name": "Microsoft.AspNetCore.Components.WebAssembly.q3i8vs3hcq.wasm",
+      "transferSize": 121409,
+      "encodedBodySize": 121109,
+      "decodedBodySize": 121109,
+      "duration": 15
+    },
+    {
+      "name": "Microsoft.AspNetCore.Components.m02w6zkkum.wasm",
+      "transferSize": 253505,
+      "encodedBodySize": 253205,
+      "decodedBodySize": 253205,
+      "duration": 19
+    },
+    {
+      "name": "Microsoft.Extensions.Configuration.Abstractions.488ris6j7m.wasm",
+      "transferSize": 7233,
+      "encodedBodySize": 6933,
+      "decodedBodySize": 6933,
+      "duration": 18
+    },
+    {
+      "name": "Microsoft.Extensions.Configuration.Json.tsl8t8fg2u.wasm",
+      "transferSize": 10817,
+      "encodedBodySize": 10517,
+      "decodedBodySize": 10517,
+      "duration": 19
+    },
+    {
+      "name": "Microsoft.Extensions.Configuration.47mkb8d5uo.wasm",
+      "transferSize": 9281,
+      "encodedBodySize": 8981,
+      "decodedBodySize": 8981,
+      "duration": 20
+    },
+    {
+      "name": "Microsoft.Extensions.DependencyInjection.cum1owb24o.wasm",
+      "transferSize": 47169,
+      "encodedBodySize": 46869,
+      "decodedBodySize": 46869,
+      "duration": 23
+    },
+    {
+      "name": "Microsoft.Extensions.DependencyInjection.Abstractions.fghpx21o00.wasm",
+      "transferSize": 26689,
+      "encodedBodySize": 26389,
+      "decodedBodySize": 26389,
+      "duration": 25
+    },
+    {
+      "name": "Microsoft.Extensions.Logging.Abstractions.1oz7cek80f.wasm",
+      "transferSize": 27713,
+      "encodedBodySize": 27413,
+      "decodedBodySize": 27413,
+      "duration": 25
+    },
+    {
+      "name": "Microsoft.Extensions.Logging.3lly2ppfku.wasm",
+      "transferSize": 17985,
+      "encodedBodySize": 17685,
+      "decodedBodySize": 17685,
+      "duration": 26
+    },
+    {
+      "name": "Microsoft.Extensions.Options.1y8ng0246k.wasm",
+      "transferSize": 17473,
+      "encodedBodySize": 17173,
+      "decodedBodySize": 17173,
+      "duration": 27
+    },
+    {
+      "name": "Microsoft.Extensions.Primitives.cey721uwr9.wasm",
+      "transferSize": 11841,
+      "encodedBodySize": 11541,
+      "decodedBodySize": 11541,
+      "duration": 28
+    },
+    {
+      "name": "Microsoft.JSInterop.puj8ve9xsd.wasm",
+      "transferSize": 46145,
+      "encodedBodySize": 45845,
+      "decodedBodySize": 45845,
+      "duration": 31
+    },
+    {
+      "name": "Microsoft.JSInterop.WebAssembly.vjcfjtelwd.wasm",
+      "transferSize": 12353,
+      "encodedBodySize": 12053,
+      "decodedBodySize": 12053,
+      "duration": 31
+    },
+    {
+      "name": "System.Collections.1b936r2vv0.wasm",
+      "transferSize": 22593,
+      "encodedBodySize": 22293,
+      "decodedBodySize": 22293,
+      "duration": 32
+    },
+    {
+      "name": "System.Collections.Concurrent.w83wf9ih6l.wasm",
+      "transferSize": 21057,
+      "encodedBodySize": 20757,
+      "decodedBodySize": 20757,
+      "duration": 32
+    },
+    {
+      "name": "System.Collections.Immutable.zn5vymrfmq.wasm",
+      "transferSize": 88129,
+      "encodedBodySize": 87829,
+      "decodedBodySize": 87829,
+      "duration": 33
+    },
+    {
+      "name": "System.ComponentModel.s232flgnjt.wasm",
+      "transferSize": 5185,
+      "encodedBodySize": 4885,
+      "decodedBodySize": 4885,
+      "duration": 35
+    },
+    {
+      "name": "System.Console.laq0stv4dv.wasm",
+      "transferSize": 15425,
+      "encodedBodySize": 15125,
+      "decodedBodySize": 15125,
+      "duration": 35
+    },
+    {
+      "name": "System.IO.Pipelines.mpr9yuumcl.wasm",
+      "transferSize": 6209,
+      "encodedBodySize": 5909,
+      "decodedBodySize": 5909,
+      "duration": 36
+    },
+    {
+      "name": "System.Diagnostics.DiagnosticSource.a00fedao68.wasm",
+      "transferSize": 42561,
+      "encodedBodySize": 42261,
+      "decodedBodySize": 42261,
+      "duration": 36
+    },
+    {
+      "name": "System.Linq.nj8w1bty4d.wasm",
+      "transferSize": 34369,
+      "encodedBodySize": 34069,
+      "decodedBodySize": 34069,
+      "duration": 37
+    },
+    {
+      "name": "System.Memory.d3illmd7fv.wasm",
+      "transferSize": 16449,
+      "encodedBodySize": 16149,
+      "decodedBodySize": 16149,
+      "duration": 39
+    },
+    {
+      "name": "System.Net.Http.8j1mlx5ez6.wasm",
+      "transferSize": 138305,
+      "encodedBodySize": 138005,
+      "decodedBodySize": 138005,
+      "duration": 41
+    },
+    {
+      "name": "System.Net.Primitives.iq0vh16ox0.wasm",
+      "transferSize": 7745,
+      "encodedBodySize": 7445,
+      "decodedBodySize": 7445,
+      "duration": 42
+    },
+    {
+      "name": "System.Private.Uri.498myqoi6c.wasm",
+      "transferSize": 66625,
+      "encodedBodySize": 66325,
+      "decodedBodySize": 66325,
+      "duration": 44
+    },
+    {
+      "name": "System.Runtime.InteropServices.9w8h34rjyc.wasm",
+      "transferSize": 9281,
+      "encodedBodySize": 8981,
+      "decodedBodySize": 8981,
+      "duration": 45
+    },
+    {
+      "name": "System.Runtime.Loader.ock30he81m.wasm",
+      "transferSize": 5185,
+      "encodedBodySize": 4885,
+      "decodedBodySize": 4885,
+      "duration": 46
+    },
+    {
+      "name": "System.Runtime.01esos5cje.wasm",
+      "transferSize": 8769,
+      "encodedBodySize": 8469,
+      "decodedBodySize": 8469,
+      "duration": 46
+    },
+    {
+      "name": "System.Security.Cryptography.cxemq1dbq8.wasm",
+      "transferSize": 23105,
+      "encodedBodySize": 22805,
+      "decodedBodySize": 22805,
+      "duration": 47
+    },
+    {
+      "name": "System.Text.Encoding.Extensions.mo66izveyc.wasm",
+      "transferSize": 5185,
+      "encodedBodySize": 4885,
+      "decodedBodySize": 4885,
+      "duration": 50
+    },
+    {
+      "name": "System.Text.Encodings.Web.d1y0rmyv06.wasm",
+      "transferSize": 30785,
+      "encodedBodySize": 30485,
+      "decodedBodySize": 30485,
+      "duration": 49
+    },
+    {
+      "name": "System.Text.RegularExpressions.2ke9fx9io7.wasm",
+      "transferSize": 141377,
+      "encodedBodySize": 141077,
+      "decodedBodySize": 141077,
+      "duration": 52
+    },
+    {
+      "name": "System.Text.Json.72mjn3rakt.wasm",
+      "transferSize": 380481,
+      "encodedBodySize": 380181,
+      "decodedBodySize": 380181,
+      "duration": 55
+    },
+    {
+      "name": "System.Threading.Tasks.Parallel.55pwlsk5l2.wasm",
+      "transferSize": 13889,
+      "encodedBodySize": 13589,
+      "decodedBodySize": 13589,
+      "duration": 52
+    },
+    {
+      "name": "System.Threading.q5vyyfe0x8.wasm",
+      "transferSize": 12353,
+      "encodedBodySize": 12053,
+      "decodedBodySize": 12053,
+      "duration": 54
+    },
+    {
+      "name": "icudt_EFIGS.tptq2av103.dat",
+      "transferSize": 551132,
+      "encodedBodySize": 550832,
+      "decodedBodySize": 550832,
+      "duration": 56
+    },
+    {
+      "name": "favicon.png",
+      "transferSize": 1448,
+      "encodedBodySize": 1148,
+      "decodedBodySize": 1148,
+      "duration": 32
+    },
+    {
+      "name": "feas02-native-integrity.json",
+      "transferSize": 3928,
+      "encodedBodySize": 3628,
+      "decodedBodySize": 3628,
+      "duration": 3
+    },
+    {
+      "name": "dotnet.native.1j58q4w3gu.wasm",
+      "transferSize": 21397502,
+      "encodedBodySize": 21397202,
+      "decodedBodySize": 21397202,
+      "duration": 36
+    }
+  ],
+  "nav": [
+    {
+      "responseStart": 3,
+      "domContentLoaded": 40,
+      "load": 40,
+      "transferSize": 2474
+    }
+  ],
+  "memory": {
+    "usedJSHeapSize": 6827692,
+    "totalJSHeapSize": 7641400
+  }
+}

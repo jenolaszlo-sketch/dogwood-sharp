@@ -1,0 +1,656 @@
+=== URL ===
+http://127.0.0.1:5290/run?integrity=identity
+=== PAGE TEXT ===
+not run=== LOAD DEBUG ===
+DllImport libcedarsharp_native abi = 1
+DllImport libdogwoodsharp_bridge abi = 1
+Load("libcedarsharp_native") handle=0x23ec94 exports: cedarsharp_abi_version:ok cedarsharp_call_v1:ok dogwoodsharp_abi_version:EntryPointNotFoundException dogwoodsharp_call_v1:EntryPointNotFoundException
+Load("libdogwoodsharp_bridge") handle=0x23eca0 exports: cedarsharp_abi_version:EntryPointNotFoundException cedarsharp_call_v1:EntryPointNotFoundException dogwoodsharp_abi_version:ok dogwoodsharp_call_v1:ok
+Load("__Internal") EXCEPTION DllNotFoundException: '__Internal': ''
+Load("dotnet.native") EXCEPTION DllNotFoundException: 'dotnet.native': ''
+
+cedar identity: Cedar 4.13.0 (language 4.5), bridge 0.1.0, ABI 1, wasm32-unknown-emscripten [ipaddr,decimal,datetime] 544e266c0e75
+dogwood identity: abi=1 bridge=0.1.0 dogwood=1.1.2@929f49e7 cedar=4.11.0 rust=1.99.1 target=wasm32-unknown-emscripten
+cedar authorize allow: decision=Allow clean=True determining=[policy0]
+dogwood lower: exported=True rules=2 policyTextSha256=a6f628bd324746d185c7b9087aa0fdf87e937fc4ae83a820362791381712e9c7
+adapter authorize read count=5: decision=Allow authorized=True clean=True
+GUARD REJECT cedar.policy.deep500: bracket nesting depth 65 exceeds the limit of 64
+GUARD REJECT cedar.policy.oversized: input is 307246 bytes, exceeds the 262144-byte limit
+GUARD REJECT cedar.entities.deep200: rejected by the managed JSON depth/shape check before any native call: ArrayDepthTooLarge, 64 LineNumber: 0 | BytePositionInLine: 64.
+interleaved 51 calls OK=True (cedar 0.40 ms, dogwood 0.89 ms, adapter 1.87 ms avg)
+repeat 400 calls OK=True in 278 ms; jsHeapDelta=1488297 B managedDelta=2224 B
+scenario total 607 ms
+=== RESULTS JSON ===
+{
+  "guard.enabled": true,
+  "guard.maxTextBytes": 262144,
+  "guard.maxNestingDepth": 64,
+  "guard.jsonMaxDepth": 64,
+  "env.cedar.target": "wasm32-unknown-emscripten",
+  "cedar.abi": 1,
+  "cedar.sdk": "4.13.0",
+  "cedar.language": "4.5",
+  "cedar.bridge": "0.1.0",
+  "cedar.rust": "1.94.0",
+  "cedar.features": "datetime,decimal,ipaddr",
+  "env.cedar.nativePath": "browser-wasm:libcedarsharp_native",
+  "env.cedar.sha256": "544e266c0e758bc72dd4415928f55ab8a5104defa1b01e7ba3dbbcffefc008c9",
+  "env.dogwood.target": "wasm32-unknown-emscripten",
+  "dogwood.abi": 1,
+  "dogwood.bridge": "0.1.0",
+  "dogwood.revision": "929f49e7305534ac61ef06cf8e47269c596dc851",
+  "dogwood.version": "1.1.2",
+  "dogwood.cedar": "4.11.0",
+  "dogwood.rust": "1.99.1",
+  "cedar.allow.isSuccess": true,
+  "cedar.allow.decision": "Allow",
+  "cedar.allow.cleanAllow": true,
+  "cedar.allow.determining": "policy0",
+  "cedar.deny.isSuccess": true,
+  "cedar.deny.decision": "Deny",
+  "cedar.deny.cleanDeny": true,
+  "cedar.allowWithErrors.isSuccess": true,
+  "cedar.allowWithErrors.decision": "Allow",
+  "cedar.allowWithErrors.policyErrorCount": 1,
+  "cedar.allowWithErrors.cleanAllow": false,
+  "cedar.validate.valid.isValid": true,
+  "cedar.validate.invalid.isSuccess": false,
+  "cedar.validate.invalid.errorCount": 0,
+  "cedar.check.invalid.isSuccess": false,
+  "cedar.check.invalid.errorCount": 1,
+  "cedar.check.invalid.firstError": "failed to parse policies from string: unexpected token \u0060a\u0060",
+  "cedar.malformedEntities.exception": "System.Text.Json.JsonReaderException",
+  "cedar.oversizedContext.exception": "System.ArgumentException",
+  "dogwood.unpairedSurrogate.exception": "System.ArgumentException",
+  "dogwood.parse.success": true,
+  "dogwood.parse.policyCount": 2,
+  "dogwood.parseInvalid.success": false,
+  "dogwood.parseInvalid.diagnosticCount": 1,
+  "dogwood.parseInvalid.firstDiagnostic": "unexpected token \u0060not\u0060, expected \u0060permit\u0060, \u0060forbid\u0060, or a macro definition",
+  "dogwood.validate.passed": true,
+  "dogwood.validate.ruleCount": 2,
+  "dogwood.lower.exported": true,
+  "dogwood.lower.selfContained": true,
+  "dogwood.lower.ruleIds": "policy_0,policy_1",
+  "dogwood.lower.policyTextSha256": "a6f628bd324746d185c7b9087aa0fdf87e937fc4ae83a820362791381712e9c7",
+  "dogwood.lower.schemaJsonSha256": "5949d14f41a57060f38b9d1b099270159ffe98b90fa3546d5e7826fe081c9db1",
+  "dogwood.deep2000.success": false,
+  "dogwood.deep2000.firstDiagnostic": "nesting exceeds the maximum depth of 32",
+  "guard.dogwoodDeep2000": "REJECTED before native call: bracket nesting depth 65 exceeds the limit of 64",
+  "adapter.policyIds": "policy_0,policy_1",
+  "adapter.selfContained": true,
+  "adapter.allow.operationFailed": false,
+  "adapter.allow.stage": "Evaluation",
+  "adapter.allow.decision": "Allow",
+  "adapter.allow.authorized": true,
+  "adapter.allow.cleanAllow": true,
+  "adapter.allow.determining": "policy_0,policy_1",
+  "adapter.deny.operationFailed": false,
+  "adapter.deny.decision": "Deny",
+  "adapter.deny.authorized": false,
+  "adapter.malformedContext.operationFailed": true,
+  "adapter.malformedContext.stage": "RequestConstruction",
+  "adapter.malformedContext.decision": null,
+  "adapter.malformedContext.authorized": false,
+  "guard.deepParens500": "rejected",
+  "guard.oversizedPolicy": "REJECTED before native call: input is 307246 bytes, exceeds the 262144-byte limit",
+  "guard.oversizedPolicy300KiB": "rejected",
+  "guard.deepJsonEntities": "REJECTED before native call: rejected by the managed JSON depth/shape check before any native call: ArrayDepthTooLarge, 64 LineNumber: 0 | BytePositionInLine: 64.",
+  "guard.deepJsonEntities200": "rejected",
+  "guard.parensInsideStringAccepted": "accepted",
+  "guard.afterRejections.modulesAlive": true,
+  "interleave.iterations": 51,
+  "interleave.allOk": true,
+  "env.interleave.cedarAvgMs": 0.4,
+  "env.interleave.dogwoodAvgMs": 0.889,
+  "env.interleave.adapterAvgMs": 1.867,
+  "repeat.calls": 400,
+  "repeat.allOk": true,
+  "env.repeat.totalMs": 277.9,
+  "env.repeat.avgMsPerCall": 0.695,
+  "env.repeat.jsHeapDeltaBytes": 1488297,
+  "env.repeat.managedDeltaBytes": 2224,
+  "env.totalMs": 606.8,
+  "env.pageInitMs": 613.2
+}
+=== ELAPSED_MS === 1249
+=== LOGS ===
+[console.log] not run=== LOAD DEBUG ===
+[console.log] DllImport libcedarsharp_native abi = 1
+[console.log] DllImport libdogwoodsharp_bridge abi = 1
+[console.log] Load("libcedarsharp_native") handle=0x23ec94 exports: cedarsharp_abi_version:ok cedarsharp_call_v1:ok dogwoodsharp_abi_version:EntryPointNotFoundException dogwoodsharp_call_v1:EntryPointNotFoundException
+[console.log] Load("libdogwoodsharp_bridge") handle=0x23eca0 exports: cedarsharp_abi_version:EntryPointNotFoundException cedarsharp_call_v1:EntryPointNotFoundException dogwoodsharp_abi_version:ok dogwoodsharp_call_v1:ok
+[console.log] Load("__Internal") EXCEPTION DllNotFoundException: '__Internal': ''
+[console.log] Load("dotnet.native") EXCEPTION DllNotFoundException: 'dotnet.native': ''
+[console.log] 
+[console.log] cedar identity: Cedar 4.13.0 (language 4.5), bridge 0.1.0, ABI 1, wasm32-unknown-emscripten [ipaddr,decimal,datetime] 544e266c0e75
+[console.log] dogwood identity: abi=1 bridge=0.1.0 dogwood=1.1.2@929f49e7 cedar=4.11.0 rust=1.99.1 target=wasm32-unknown-emscripten
+[console.log] cedar authorize allow: decision=Allow clean=True determining=[policy0]
+[console.log] dogwood lower: exported=True rules=2 policyTextSha256=a6f628bd324746d185c7b9087aa0fdf87e937fc4ae83a820362791381712e9c7
+[console.log] adapter authorize read count=5: decision=Allow authorized=True clean=True
+[console.log] GUARD REJECT cedar.policy.deep500: bracket nesting depth 65 exceeds the limit of 64
+[console.log] GUARD REJECT cedar.policy.oversized: input is 307246 bytes, exceeds the 262144-byte limit
+[console.log] GUARD REJECT cedar.entities.deep200: rejected by the managed JSON depth/shape check before any native call: ArrayDepthTooLarge, 64 LineNumber: 0 | BytePositionInLine: 64.
+[console.log] interleaved 51 calls OK=True (cedar 0.40 ms, dogwood 0.89 ms, adapter 1.87 ms avg)
+[console.log] repeat 400 calls OK=True in 278 ms; jsHeapDelta=1488297 B managedDelta=2224 B
+[console.log] scenario total 607 ms
+[console.log] === RESULTS JSON ===
+[console.log] {
+[console.log]   "guard.enabled": true,
+[console.log]   "guard.maxTextBytes": 262144,
+[console.log]   "guard.maxNestingDepth": 64,
+[console.log]   "guard.jsonMaxDepth": 64,
+[console.log]   "env.cedar.target": "wasm32-unknown-emscripten",
+[console.log]   "cedar.abi": 1,
+[console.log]   "cedar.sdk": "4.13.0",
+[console.log]   "cedar.language": "4.5",
+[console.log]   "cedar.bridge": "0.1.0",
+[console.log]   "cedar.rust": "1.94.0",
+[console.log]   "cedar.features": "datetime,decimal,ipaddr",
+[console.log]   "env.cedar.nativePath": "browser-wasm:libcedarsharp_native",
+[console.log]   "env.cedar.sha256": "544e266c0e758bc72dd4415928f55ab8a5104defa1b01e7ba3dbbcffefc008c9",
+[console.log]   "env.dogwood.target": "wasm32-unknown-emscripten",
+[console.log]   "dogwood.abi": 1,
+[console.log]   "dogwood.bridge": "0.1.0",
+[console.log]   "dogwood.revision": "929f49e7305534ac61ef06cf8e47269c596dc851",
+[console.log]   "dogwood.version": "1.1.2",
+[console.log]   "dogwood.cedar": "4.11.0",
+[console.log]   "dogwood.rust": "1.99.1",
+[console.log]   "cedar.allow.isSuccess": true,
+[console.log]   "cedar.allow.decision": "Allow",
+[console.log]   "cedar.allow.cleanAllow": true,
+[console.log]   "cedar.allow.determining": "policy0",
+[console.log]   "cedar.deny.isSuccess": true,
+[console.log]   "cedar.deny.decision": "Deny",
+[console.log]   "cedar.deny.cleanDeny": true,
+[console.log]   "cedar.allowWithErrors.isSuccess": true,
+[console.log]   "cedar.allowWithErrors.decision": "Allow",
+[console.log]   "cedar.allowWithErrors.policyErrorCount": 1,
+[console.log]   "cedar.allowWithErrors.cleanAllow": false,
+[console.log]   "cedar.validate.valid.isValid": true,
+[console.log]   "cedar.validate.invalid.isSuccess": false,
+[console.log]   "cedar.validate.invalid.errorCount": 0,
+[console.log]   "cedar.check.invalid.isSuccess": false,
+[console.log]   "cedar.check.invalid.errorCount": 1,
+[console.log]   "cedar.check.invalid.firstError": "failed to parse policies from string: unexpected token \u0060a\u0060",
+[console.log]   "cedar.malformedEntities.exception": "System.Text.Json.JsonReaderException",
+[console.log]   "cedar.oversizedContext.exception": "System.ArgumentException",
+[console.log]   "dogwood.unpairedSurrogate.exception": "System.ArgumentException",
+[console.log]   "dogwood.parse.success": true,
+[console.log]   "dogwood.parse.policyCount": 2,
+[console.log]   "dogwood.parseInvalid.success": false,
+[console.log]   "dogwood.parseInvalid.diagnosticCount": 1,
+[console.log]   "dogwood.parseInvalid.firstDiagnostic": "unexpected token \u0060not\u0060, expected \u0060permit\u0060, \u0060forbid\u0060, or a macro definition",
+[console.log]   "dogwood.validate.passed": true,
+[console.log]   "dogwood.validate.ruleCount": 2,
+[console.log]   "dogwood.lower.exported": true,
+[console.log]   "dogwood.lower.selfContained": true,
+[console.log]   "dogwood.lower.ruleIds": "policy_0,policy_1",
+[console.log]   "dogwood.lower.policyTextSha256": "a6f628bd324746d185c7b9087aa0fdf87e937fc4ae83a820362791381712e9c7",
+[console.log]   "dogwood.lower.schemaJsonSha256": "5949d14f41a57060f38b9d1b099270159ffe98b90fa3546d5e7826fe081c9db1",
+[console.log]   "dogwood.deep2000.success": false,
+[console.log]   "dogwood.deep2000.firstDiagnostic": "nesting exceeds the maximum depth of 32",
+[console.log]   "guard.dogwoodDeep2000": "REJECTED before native call: bracket nesting depth 65 exceeds the limit of 64",
+[console.log]   "adapter.policyIds": "policy_0,policy_1",
+[console.log]   "adapter.selfContained": true,
+[console.log]   "adapter.allow.operationFailed": false,
+[console.log]   "adapter.allow.stage": "Evaluation",
+[console.log]   "adapter.allow.decision": "Allow",
+[console.log]   "adapter.allow.authorized": true,
+[console.log]   "adapter.allow.cleanAllow": true,
+[console.log]   "adapter.allow.determining": "policy_0,policy_1",
+[console.log]   "adapter.deny.operationFailed": false,
+[console.log]   "adapter.deny.decision": "Deny",
+[console.log]   "adapter.deny.authorized": false,
+[console.log]   "adapter.malformedContext.operationFailed": true,
+[console.log]   "adapter.malformedContext.stage": "RequestConstruction",
+[console.log]   "adapter.malformedContext.decision": null,
+[console.log]   "adapter.malformedContext.authorized": false,
+[console.log]   "guard.deepParens500": "rejected",
+[console.log]   "guard.oversizedPolicy": "REJECTED before native call: input is 307246 bytes, exceeds the 262144-byte limit",
+[console.log]   "guard.oversizedPolicy300KiB": "rejected",
+[console.log]   "guard.deepJsonEntities": "REJECTED before native call: rejected by the managed JSON depth/shape check before any native call: ArrayDepthTooLarge, 64 LineNumber: 0 | BytePositionInLine: 64.",
+[console.log]   "guard.deepJsonEntities200": "rejected",
+[console.log]   "guard.parensInsideStringAccepted": "accepted",
+[console.log]   "guard.afterRejections.modulesAlive": true,
+[console.log]   "interleave.iterations": 51,
+[console.log]   "interleave.allOk": true,
+[console.log]   "env.interleave.cedarAvgMs": 0.4,
+[console.log]   "env.interleave.dogwoodAvgMs": 0.889,
+[console.log]   "env.interleave.adapterAvgMs": 1.867,
+[console.log]   "repeat.calls": 400,
+[console.log]   "repeat.allOk": true,
+[console.log]   "env.repeat.totalMs": 277.9,
+[console.log]   "env.repeat.avgMsPerCall": 0.695,
+[console.log]   "env.repeat.jsHeapDeltaBytes": 1488297,
+[console.log]   "env.repeat.managedDeltaBytes": 2224,
+[console.log]   "env.totalMs": 606.8,
+[console.log]   "env.pageInitMs": 613.2
+[console.log] }
+=== REQUESTS ===
+GET http://127.0.0.1:5290/run?integrity=identity
+GET http://127.0.0.1:5290/_framework/dotnet.efoswknr8m.js
+GET http://127.0.0.1:5290/_framework/blazor.webassembly.w3qd1tpl0e.js
+GET http://127.0.0.1:5290/_framework/dotnet.runtime.v2rwe8u38b.js
+GET http://127.0.0.1:5290/_framework/dotnet.native.o1xnemc4b1.js
+GET http://127.0.0.1:5290/_framework/dotnet.native.1j58q4w3gu.wasm
+GET http://127.0.0.1:5290/_framework/System.Private.CoreLib.p61rcz9e16.wasm
+GET http://127.0.0.1:5290/_framework/System.Runtime.InteropServices.JavaScript.vs9238bmr6.wasm
+GET http://127.0.0.1:5290/_framework/CedarSharp.rpfswnn0yl.wasm
+GET http://127.0.0.1:5290/_framework/DogwoodSharp.28rk4etqhy.wasm
+GET http://127.0.0.1:5290/_framework/DogwoodSharp.CedarSharp.adrwrkob58.wasm
+GET http://127.0.0.1:5290/_framework/Feas02App.xk3v3b666a.wasm
+GET http://127.0.0.1:5290/_framework/Feas02Scenario.6h5td5s898.wasm
+GET http://127.0.0.1:5290/_framework/Microsoft.AspNetCore.Components.Web.bclvj3wmx5.wasm
+GET http://127.0.0.1:5290/_framework/Microsoft.AspNetCore.Components.WebAssembly.q3i8vs3hcq.wasm
+GET http://127.0.0.1:5290/_framework/Microsoft.AspNetCore.Components.m02w6zkkum.wasm
+GET http://127.0.0.1:5290/_framework/Microsoft.Extensions.Configuration.Abstractions.488ris6j7m.wasm
+GET http://127.0.0.1:5290/_framework/Microsoft.Extensions.Configuration.Json.tsl8t8fg2u.wasm
+GET http://127.0.0.1:5290/_framework/Microsoft.Extensions.Configuration.47mkb8d5uo.wasm
+GET http://127.0.0.1:5290/_framework/Microsoft.Extensions.DependencyInjection.cum1owb24o.wasm
+GET http://127.0.0.1:5290/_framework/Microsoft.Extensions.DependencyInjection.Abstractions.fghpx21o00.wasm
+GET http://127.0.0.1:5290/_framework/Microsoft.Extensions.Logging.Abstractions.1oz7cek80f.wasm
+GET http://127.0.0.1:5290/_framework/Microsoft.Extensions.Logging.3lly2ppfku.wasm
+GET http://127.0.0.1:5290/_framework/Microsoft.Extensions.Options.1y8ng0246k.wasm
+GET http://127.0.0.1:5290/_framework/Microsoft.Extensions.Primitives.cey721uwr9.wasm
+GET http://127.0.0.1:5290/_framework/Microsoft.JSInterop.puj8ve9xsd.wasm
+GET http://127.0.0.1:5290/_framework/Microsoft.JSInterop.WebAssembly.vjcfjtelwd.wasm
+GET http://127.0.0.1:5290/_framework/System.Collections.1b936r2vv0.wasm
+GET http://127.0.0.1:5290/_framework/System.Collections.Concurrent.w83wf9ih6l.wasm
+GET http://127.0.0.1:5290/_framework/System.Collections.Immutable.zn5vymrfmq.wasm
+GET http://127.0.0.1:5290/_framework/System.ComponentModel.s232flgnjt.wasm
+GET http://127.0.0.1:5290/_framework/System.Console.laq0stv4dv.wasm
+GET http://127.0.0.1:5290/_framework/System.Diagnostics.DiagnosticSource.a00fedao68.wasm
+GET http://127.0.0.1:5290/_framework/System.IO.Pipelines.mpr9yuumcl.wasm
+GET http://127.0.0.1:5290/_framework/System.Linq.nj8w1bty4d.wasm
+GET http://127.0.0.1:5290/_framework/System.Memory.d3illmd7fv.wasm
+GET http://127.0.0.1:5290/_framework/System.Net.Http.8j1mlx5ez6.wasm
+GET http://127.0.0.1:5290/_framework/System.Net.Primitives.iq0vh16ox0.wasm
+GET http://127.0.0.1:5290/_framework/System.Private.Uri.498myqoi6c.wasm
+GET http://127.0.0.1:5290/_framework/System.Runtime.InteropServices.9w8h34rjyc.wasm
+GET http://127.0.0.1:5290/_framework/System.Runtime.Loader.ock30he81m.wasm
+GET http://127.0.0.1:5290/_framework/System.Runtime.01esos5cje.wasm
+GET http://127.0.0.1:5290/_framework/System.Security.Cryptography.cxemq1dbq8.wasm
+GET http://127.0.0.1:5290/_framework/System.Text.Encoding.Extensions.mo66izveyc.wasm
+GET http://127.0.0.1:5290/_framework/System.Text.Encodings.Web.d1y0rmyv06.wasm
+GET http://127.0.0.1:5290/_framework/System.Text.Json.72mjn3rakt.wasm
+GET http://127.0.0.1:5290/_framework/System.Text.RegularExpressions.2ke9fx9io7.wasm
+GET http://127.0.0.1:5290/_framework/System.Threading.Tasks.Parallel.55pwlsk5l2.wasm
+GET http://127.0.0.1:5290/_framework/System.Threading.q5vyyfe0x8.wasm
+GET http://127.0.0.1:5290/_framework/icudt_EFIGS.tptq2av103.dat
+GET http://127.0.0.1:5290/favicon.png
+GET http://127.0.0.1:5290/feas02-native-integrity.json
+=== METRICS ===
+{
+  "resources": [
+    {
+      "name": "dotnet.efoswknr8m.js",
+      "transferSize": 52455,
+      "encodedBodySize": 52155,
+      "decodedBodySize": 52155,
+      "duration": 8
+    },
+    {
+      "name": "blazor.webassembly.w3qd1tpl0e.js",
+      "transferSize": 60982,
+      "encodedBodySize": 60682,
+      "decodedBodySize": 60682,
+      "duration": 8
+    },
+    {
+      "name": "dotnet.runtime.v2rwe8u38b.js",
+      "transferSize": 198275,
+      "encodedBodySize": 197975,
+      "decodedBodySize": 197975,
+      "duration": 6
+    },
+    {
+      "name": "dotnet.native.o1xnemc4b1.js",
+      "transferSize": 223518,
+      "encodedBodySize": 223218,
+      "decodedBodySize": 223218,
+      "duration": 7
+    },
+    {
+      "name": "dotnet.native.1j58q4w3gu.wasm",
+      "transferSize": 21397502,
+      "encodedBodySize": 21397202,
+      "decodedBodySize": 21397202,
+      "duration": 103
+    },
+    {
+      "name": "System.Private.CoreLib.p61rcz9e16.wasm",
+      "transferSize": 1719361,
+      "encodedBodySize": 1719061,
+      "decodedBodySize": 1719061,
+      "duration": 21
+    },
+    {
+      "name": "System.Runtime.InteropServices.JavaScript.vs9238bmr6.wasm",
+      "transferSize": 44097,
+      "encodedBodySize": 43797,
+      "decodedBodySize": 43797,
+      "duration": 6
+    },
+    {
+      "name": "CedarSharp.rpfswnn0yl.wasm",
+      "transferSize": 65601,
+      "encodedBodySize": 65301,
+      "decodedBodySize": 65301,
+      "duration": 8
+    },
+    {
+      "name": "DogwoodSharp.28rk4etqhy.wasm",
+      "transferSize": 60993,
+      "encodedBodySize": 60693,
+      "decodedBodySize": 60693,
+      "duration": 8
+    },
+    {
+      "name": "DogwoodSharp.CedarSharp.adrwrkob58.wasm",
+      "transferSize": 39489,
+      "encodedBodySize": 39189,
+      "decodedBodySize": 39189,
+      "duration": 10
+    },
+    {
+      "name": "Feas02App.xk3v3b666a.wasm",
+      "transferSize": 18497,
+      "encodedBodySize": 18197,
+      "decodedBodySize": 18197,
+      "duration": 12
+    },
+    {
+      "name": "Feas02Scenario.6h5td5s898.wasm",
+      "transferSize": 30273,
+      "encodedBodySize": 29973,
+      "decodedBodySize": 29973,
+      "duration": 13
+    },
+    {
+      "name": "Microsoft.AspNetCore.Components.Web.bclvj3wmx5.wasm",
+      "transferSize": 58433,
+      "encodedBodySize": 58133,
+      "decodedBodySize": 58133,
+      "duration": 12
+    },
+    {
+      "name": "Microsoft.AspNetCore.Components.WebAssembly.q3i8vs3hcq.wasm",
+      "transferSize": 121409,
+      "encodedBodySize": 121109,
+      "decodedBodySize": 121109,
+      "duration": 14
+    },
+    {
+      "name": "Microsoft.AspNetCore.Components.m02w6zkkum.wasm",
+      "transferSize": 253505,
+      "encodedBodySize": 253205,
+      "decodedBodySize": 253205,
+      "duration": 18
+    },
+    {
+      "name": "Microsoft.Extensions.Configuration.Abstractions.488ris6j7m.wasm",
+      "transferSize": 7233,
+      "encodedBodySize": 6933,
+      "decodedBodySize": 6933,
+      "duration": 17
+    },
+    {
+      "name": "Microsoft.Extensions.Configuration.Json.tsl8t8fg2u.wasm",
+      "transferSize": 10817,
+      "encodedBodySize": 10517,
+      "decodedBodySize": 10517,
+      "duration": 17
+    },
+    {
+      "name": "Microsoft.Extensions.Configuration.47mkb8d5uo.wasm",
+      "transferSize": 9281,
+      "encodedBodySize": 8981,
+      "decodedBodySize": 8981,
+      "duration": 19
+    },
+    {
+      "name": "Microsoft.Extensions.DependencyInjection.cum1owb24o.wasm",
+      "transferSize": 47169,
+      "encodedBodySize": 46869,
+      "decodedBodySize": 46869,
+      "duration": 21
+    },
+    {
+      "name": "Microsoft.Extensions.DependencyInjection.Abstractions.fghpx21o00.wasm",
+      "transferSize": 26689,
+      "encodedBodySize": 26389,
+      "decodedBodySize": 26389,
+      "duration": 22
+    },
+    {
+      "name": "Microsoft.Extensions.Logging.Abstractions.1oz7cek80f.wasm",
+      "transferSize": 27713,
+      "encodedBodySize": 27413,
+      "decodedBodySize": 27413,
+      "duration": 22
+    },
+    {
+      "name": "Microsoft.Extensions.Logging.3lly2ppfku.wasm",
+      "transferSize": 17985,
+      "encodedBodySize": 17685,
+      "decodedBodySize": 17685,
+      "duration": 22
+    },
+    {
+      "name": "Microsoft.Extensions.Options.1y8ng0246k.wasm",
+      "transferSize": 17473,
+      "encodedBodySize": 17173,
+      "decodedBodySize": 17173,
+      "duration": 25
+    },
+    {
+      "name": "Microsoft.Extensions.Primitives.cey721uwr9.wasm",
+      "transferSize": 11841,
+      "encodedBodySize": 11541,
+      "decodedBodySize": 11541,
+      "duration": 26
+    },
+    {
+      "name": "Microsoft.JSInterop.puj8ve9xsd.wasm",
+      "transferSize": 46145,
+      "encodedBodySize": 45845,
+      "decodedBodySize": 45845,
+      "duration": 27
+    },
+    {
+      "name": "Microsoft.JSInterop.WebAssembly.vjcfjtelwd.wasm",
+      "transferSize": 12353,
+      "encodedBodySize": 12053,
+      "decodedBodySize": 12053,
+      "duration": 29
+    },
+    {
+      "name": "System.Collections.1b936r2vv0.wasm",
+      "transferSize": 22593,
+      "encodedBodySize": 22293,
+      "decodedBodySize": 22293,
+      "duration": 29
+    },
+    {
+      "name": "System.Collections.Concurrent.w83wf9ih6l.wasm",
+      "transferSize": 21057,
+      "encodedBodySize": 20757,
+      "decodedBodySize": 20757,
+      "duration": 30
+    },
+    {
+      "name": "System.Collections.Immutable.zn5vymrfmq.wasm",
+      "transferSize": 88129,
+      "encodedBodySize": 87829,
+      "decodedBodySize": 87829,
+      "duration": 30
+    },
+    {
+      "name": "System.ComponentModel.s232flgnjt.wasm",
+      "transferSize": 5185,
+      "encodedBodySize": 4885,
+      "decodedBodySize": 4885,
+      "duration": 33
+    },
+    {
+      "name": "System.Console.laq0stv4dv.wasm",
+      "transferSize": 15425,
+      "encodedBodySize": 15125,
+      "decodedBodySize": 15125,
+      "duration": 33
+    },
+    {
+      "name": "System.Diagnostics.DiagnosticSource.a00fedao68.wasm",
+      "transferSize": 42561,
+      "encodedBodySize": 42261,
+      "decodedBodySize": 42261,
+      "duration": 34
+    },
+    {
+      "name": "System.IO.Pipelines.mpr9yuumcl.wasm",
+      "transferSize": 6209,
+      "encodedBodySize": 5909,
+      "decodedBodySize": 5909,
+      "duration": 36
+    },
+    {
+      "name": "System.Linq.nj8w1bty4d.wasm",
+      "transferSize": 34369,
+      "encodedBodySize": 34069,
+      "decodedBodySize": 34069,
+      "duration": 37
+    },
+    {
+      "name": "System.Memory.d3illmd7fv.wasm",
+      "transferSize": 16449,
+      "encodedBodySize": 16149,
+      "decodedBodySize": 16149,
+      "duration": 37
+    },
+    {
+      "name": "System.Net.Http.8j1mlx5ez6.wasm",
+      "transferSize": 138305,
+      "encodedBodySize": 138005,
+      "decodedBodySize": 138005,
+      "duration": 39
+    },
+    {
+      "name": "System.Net.Primitives.iq0vh16ox0.wasm",
+      "transferSize": 7745,
+      "encodedBodySize": 7445,
+      "decodedBodySize": 7445,
+      "duration": 39
+    },
+    {
+      "name": "System.Runtime.InteropServices.9w8h34rjyc.wasm",
+      "transferSize": 9281,
+      "encodedBodySize": 8981,
+      "decodedBodySize": 8981,
+      "duration": 41
+    },
+    {
+      "name": "System.Private.Uri.498myqoi6c.wasm",
+      "transferSize": 66625,
+      "encodedBodySize": 66325,
+      "decodedBodySize": 66325,
+      "duration": 42
+    },
+    {
+      "name": "System.Runtime.Loader.ock30he81m.wasm",
+      "transferSize": 5185,
+      "encodedBodySize": 4885,
+      "decodedBodySize": 4885,
+      "duration": 42
+    },
+    {
+      "name": "System.Runtime.01esos5cje.wasm",
+      "transferSize": 8769,
+      "encodedBodySize": 8469,
+      "decodedBodySize": 8469,
+      "duration": 43
+    },
+    {
+      "name": "System.Security.Cryptography.cxemq1dbq8.wasm",
+      "transferSize": 23105,
+      "encodedBodySize": 22805,
+      "decodedBodySize": 22805,
+      "duration": 44
+    },
+    {
+      "name": "System.Text.Encoding.Extensions.mo66izveyc.wasm",
+      "transferSize": 5185,
+      "encodedBodySize": 4885,
+      "decodedBodySize": 4885,
+      "duration": 44
+    },
+    {
+      "name": "System.Text.Encodings.Web.d1y0rmyv06.wasm",
+      "transferSize": 30785,
+      "encodedBodySize": 30485,
+      "decodedBodySize": 30485,
+      "duration": 45
+    },
+    {
+      "name": "System.Text.Json.72mjn3rakt.wasm",
+      "transferSize": 380481,
+      "encodedBodySize": 380181,
+      "decodedBodySize": 380181,
+      "duration": 50
+    },
+    {
+      "name": "System.Text.RegularExpressions.2ke9fx9io7.wasm",
+      "transferSize": 141377,
+      "encodedBodySize": 141077,
+      "decodedBodySize": 141077,
+      "duration": 49
+    },
+    {
+      "name": "System.Threading.Tasks.Parallel.55pwlsk5l2.wasm",
+      "transferSize": 13889,
+      "encodedBodySize": 13589,
+      "decodedBodySize": 13589,
+      "duration": 48
+    },
+    {
+      "name": "System.Threading.q5vyyfe0x8.wasm",
+      "transferSize": 12353,
+      "encodedBodySize": 12053,
+      "decodedBodySize": 12053,
+      "duration": 49
+    },
+    {
+      "name": "icudt_EFIGS.tptq2av103.dat",
+      "transferSize": 551132,
+      "encodedBodySize": 550832,
+      "decodedBodySize": 550832,
+      "duration": 51
+    },
+    {
+      "name": "favicon.png",
+      "transferSize": 1448,
+      "encodedBodySize": 1148,
+      "decodedBodySize": 1148,
+      "duration": 27
+    },
+    {
+      "name": "feas02-native-integrity.json",
+      "transferSize": 3928,
+      "encodedBodySize": 3628,
+      "decodedBodySize": 3628,
+      "duration": 3
+    }
+  ],
+  "nav": [
+    {
+      "responseStart": 3,
+      "domContentLoaded": 39,
+      "load": 39,
+      "transferSize": 2474
+    }
+  ],
+  "memory": {
+    "usedJSHeapSize": 8350808,
+    "totalJSHeapSize": 10635232
+  }
+}
