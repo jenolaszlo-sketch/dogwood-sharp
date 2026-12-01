@@ -1,0 +1,9 @@
+Closing public verification after release finalization - 2026-12-01T12:59:15+01:00
+package DogwoodSharp.0.1.0-preview.1 bytes=18785293 sha256=8a67834cdd6e1637e373cbe21a42feee68c85c9504b104335a8a170655939ca0 matches=True
+package DogwoodSharp.CedarSharp.0.1.0-experimental.1 bytes=66289 sha256=c702c0d8e4e5ef66cb7188a14f2ae813a0cf8cb24ffe5cee9be51e49d05341fe matches=True
+symbol dogwood-net10.0 -> 200 length=22912 sha256=1dec1d638dd1640d37afdddd8b7177d13b396ff8121f972ea9d9dc921a574f7b matches=True
+symbol dogwood-net8.0 -> 200 length=22636 sha256=848274b7bc2850ebd5a85b0c9146b6985652b8723df9b01022c920754783192f matches=True
+symbol cedar-net8.0 -> 200 length=18476 sha256=4ab913b2f208f72578be593210a5a370f67dad6de12c8c19d4242e2d66de1981 matches=True
+symbol cedar-net10.0 -> 200 length=18752 sha256=f01b81d69360125f88a0b160a551ca46797bf7689f87813d7fd2519c776995b9 matches=True
+tag v0.1.0-preview.1 target=58b0a3332391d85cdf19fd7b794d79516d2ecdfe
+github release 464696215 prerelease=true published=2026-12-01T11:48:55Z
