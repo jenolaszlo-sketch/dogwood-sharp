@@ -175,7 +175,7 @@ function New-TestPlan([string] $Path) {
     Write-JsonFile $Path $plan
 }
 
-function Invoke-Operation([string] $Name, [int] $Order, [string] $JournalPath, $Mock, [hashtable] $Environment, [int] $PollAttempts = 2, [int] $PollDelaySeconds = 0) {
+function Invoke-Operation([string] $Name, [int] $Order, [string] $JournalPath, $Mock, [hashtable] $Environment, [int] $PollAttempts = 2, [int] $PollDelaySeconds = 0, [int] $InitialPollIntervalSeconds = 1, [int] $MaxPollIntervalSeconds = 1, [int] $MaxVisibilityWaitMinutes = 1) {
     $dir = Join-Path $workRoot $Name
     New-Item -ItemType Directory -Force -Path $dir | Out-Null
     $stdout = Join-Path $dir 'stdout.txt'
@@ -199,6 +199,9 @@ function Invoke-Operation([string] $Name, [int] $Order, [string] $JournalPath, $
         '-SignatureVerification', 'None',
         '-PollAttempts', ([string] $PollAttempts),
         '-PollDelaySeconds', ([string] $PollDelaySeconds),
+        '-InitialPollIntervalSeconds', ([string] $InitialPollIntervalSeconds),
+        '-MaxPollIntervalSeconds', ([string] $MaxPollIntervalSeconds),
+        '-MaxVisibilityWaitMinutes', ([string] $MaxVisibilityWaitMinutes),
         '-DotnetPath', (Join-Path $workRoot 'dotnet-stub.cmd'),
         '-ReportDirectory', (Join-Path $dir 'reconcile'),
         '-SkipPlanChecks'

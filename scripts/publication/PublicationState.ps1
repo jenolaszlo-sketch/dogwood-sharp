@@ -386,6 +386,7 @@ function Get-PublicationOperationJournalState($Journal, [string] $OperationFile)
             state = $null
             event = $null
             hasAttempt = $false
+            unknown = $false
             attemptPending = $false
             verified = $false
             accepted = $false
@@ -411,6 +412,7 @@ function Get-PublicationOperationJournalState($Journal, [string] $OperationFile)
         state = [string] $last.state
         event = [string] $last.event
         hasAttempt = $hasAttempt
+        unknown = [bool] $unknown
         attemptPending = $attemptPending
         verified = $verified
         accepted = $accepted

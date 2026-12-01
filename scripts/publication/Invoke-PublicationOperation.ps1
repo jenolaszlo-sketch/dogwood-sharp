@@ -25,7 +25,12 @@ param(
     [string] $DotnetPath = 'dotnet',
     [string] $ReconcileScript,
     [switch] $SkipPlanChecks,
-    [string] $ReportDirectory
+    [string] $ReportDirectory,
+    [string] $OfflineFeedDirectory,
+    [int] $InitialPollIntervalSeconds = 30,
+    [int] $MaxPollIntervalSeconds = 120,
+    [int] $MaxVisibilityWaitMinutes = 20,
+    [int] $AcceptanceEscalationMinutes = 60
 )
 
 $ErrorActionPreference = 'Stop'
@@ -67,6 +72,9 @@ function Invoke-Reconciliation {
     # than interpreted as a pwsh command-line argument.
     if (![string]::IsNullOrWhiteSpace($JournalPath)) {
         $arguments += @('-JournalPath', $JournalPath)
+    }
+    if (![string]::IsNullOrWhiteSpace($OfflineFeedDirectory)) {
+        $arguments += @('-OfflineFeedDirectory', $OfflineFeedDirectory)
     }
     $arguments += @(
         '-InventoryPath', $InventoryPath,
@@ -124,6 +132,130 @@ function Get-RowProperty($Row, [string] $Name) {
     if ($null -eq $Row) { return $null }
     if ($null -eq $Row.PSObject.Properties[$Name]) { return $null }
     return $Row.$Name
+}
+
+function Get-AcceptedRecordTime($State) {
+    $acceptedRecord = @($State.records | Where-Object { [string] $_.record.event -ceq 'upload-accepted' })[-1]
+    if ($null -eq $acceptedRecord) { return $null }
+    try { return [DateTime]::Parse([string] $acceptedRecord.record.recordedAtUtc, [Globalization.CultureInfo]::InvariantCulture, [Globalization.DateTimeStyles]::RoundtripKind) } catch { return $null }
+}
+
+function Get-PendingStatusForKind([string] $Kind) {
+    if ($Kind -ceq 'symbols') { return 'symbol-indexing-pending' }
+    return 'accepted-by-publication-endpoint-but-not-yet-visible'
+}
+
+function Wait-PublicationRecognition {
+    param(
+        [string] $Kind,
+        [string] $File,
+        [pscustomobject] $PriorState,
+        [string] $EnterStatus
+    )
+    $now = [DateTime]::UtcNow
+    $acceptedAt = Get-AcceptedRecordTime $PriorState
+    $startedAt = $now
+    $escalateAt = if ($null -ne $acceptedAt) { $acceptedAt.AddMinutes([Math]::Max(0, $AcceptanceEscalationMinutes)) } else { $now.AddMinutes([Math]::Max(0, $AcceptanceEscalationMinutes)) }
+    $windowEnd = $startedAt.AddMinutes([Math]::Max(0, $MaxVisibilityWaitMinutes))
+    $interval = [Math]::Max(1, $InitialPollIntervalSeconds)
+    $maxInterval = [Math]::Max($interval, $MaxPollIntervalSeconds)
+    $attempt = 0
+
+    Add-Record -Event 'reconciliation-observed' -State $EnterStatus -Detail ([ordered]@{
+        status = $EnterStatus
+        action = 'poll'
+        mode = 'resume-accepted-publication'
+        initialPollIntervalSeconds = $interval
+        maxPollIntervalSeconds = $maxInterval
+        maxVisibilityWaitMinutes = [int] $MaxVisibilityWaitMinutes
+        acceptanceEscalationMinutes = [int] $AcceptanceEscalationMinutes
+    }) | Out-Null
+
+    while ($true) {
+        $attempt++
+        $now = [DateTime]::UtcNow
+        if ($now -ge $escalateAt) {
+            Add-Record -Event 'manual-reconciliation-required' -State 'manual-reconciliation-required' -Detail ([ordered]@{
+                reason = 'accepted publication exceeded the reconciliation escalation threshold'
+                file = $File
+                acceptanceEscalationMinutes = [int] $AcceptanceEscalationMinutes
+                acceptedAtUtc = if ($null -ne $acceptedAt) { $acceptedAt.ToString('o') } else { $null }
+            }) | Out-Null
+            Write-Host "PUBLICATION_OPERATION_MANUAL=$File"
+            exit 2
+        }
+        if ($now -ge $windowEnd) {
+            $pendingStatus = if ($EnterStatus) { $EnterStatus } else { Get-PendingStatusForKind $Kind }
+            Add-Record -Event 'reconciliation-observed' -State $pendingStatus -Detail ([ordered]@{
+                status = $pendingStatus
+                action = 'resume'
+                reason = 'publication recognition window expired'
+                elapsedMinutes = [Math]::Round((( [DateTime]::UtcNow) - $startedAt).TotalMinutes, 2)
+                maxVisibilityWaitMinutes = [int] $MaxVisibilityWaitMinutes
+            }) | Out-Null
+            Write-Host "PUBLICATION_OPERATION_PENDING=$pendingStatus"
+            exit 2
+        }
+
+        $live = Invoke-Reconciliation -OperationFile $File -PackagesOnly:($Kind -eq 'package')
+        $row = Get-ReportRow $live.report $File
+        if ($null -eq $row) {
+            Start-Sleep -Seconds ([Math]::Min($maxInterval, [Math]::Max(1, $interval)))
+            $interval = [Math]::Min($maxInterval, $interval * 2)
+            continue
+        }
+
+        $status = [string] $row.status
+        if ($status -in @('published-matching', 'symbols-available-and-verified')) {
+            Add-Record -Event $(if ($Kind -eq 'package') { 'published-verified' } else { 'symbols-verified' }) `
+                -State $(if ($Kind -eq 'package') { 'published-and-verified-matching' } else { 'symbols-available-and-verified' }) `
+                -Detail ([ordered]@{ publicSha256 = [string] (Get-RowProperty $row 'publicDownloadedSha256'); payloadMatches = $true; source = 'resume' }) | Out-Null
+            Write-Host "PUBLICATION_OPERATION=$File VERIFIED"
+            exit 0
+        }
+        if ($status -in @('published-conflicting', 'symbols-inconsistent-or-conflicting')) {
+            Add-Record -Event 'conflict-detected' -State 'published-and-conflicting' -Detail ([ordered]@{
+                status = $status
+                mismatches = @(Get-RowProperty $row 'payloadMismatches')
+            }) | Out-Null
+            Write-Host "PUBLICATION_OPERATION_CONFLICT=$File"
+            exit 1
+        }
+        if ($status -in @('registry-unavailable', 'unavailable', 'publication-outcome-unknown', 'symbol-upload-outcome-unknown')) {
+            Start-Sleep -Seconds ([Math]::Min($maxInterval, [Math]::Max(1, $interval)))
+            $interval = [Math]::Min($maxInterval, $interval * 2)
+            continue
+        }
+        if ($status -in @('accepted-by-publication-endpoint-but-not-yet-visible', 'symbol-indexing-pending')) {
+            Start-Sleep -Seconds ([Math]::Min($maxInterval, [Math]::Max(1, $interval)))
+            $interval = [Math]::Min($maxInterval, $interval * 2)
+            continue
+        }
+        if ($status -ceq 'symbol-state-requires-manual-reconciliation' -or [bool] (Get-RowProperty $row 'partialAvailability')) {
+            Add-Record -Event 'manual-reconciliation-required' -State 'manual-reconciliation-required' -Detail ([ordered]@{
+                reason = 'partial symbol availability requires owner reconciliation'
+                status = $status
+                expectedPdbCount = Get-RowProperty $row 'expectedPdbCount'
+                availablePdbCount = Get-RowProperty $row 'availablePdbCount'
+            }) | Out-Null
+            Add-Record -Event 'reconciliation-observed' -State $status -Detail ([ordered]@{
+                status = $status
+                action = 'hold'
+                mode = 'resume-accepted-publication'
+            }) | Out-Null
+            Write-Host "PUBLICATION_OPERATION_MANUAL=$File"
+            exit 2
+        }
+
+        Add-Record -Event 'reconciliation-observed' -State $status -Detail ([ordered]@{
+            status = $status
+            action = [string] (Get-RowProperty $row 'action')
+            httpStatus = Get-RowProperty $row 'httpStatus'
+            mode = 'resume-accepted-publication'
+        }) | Out-Null
+        Write-Host "PUBLICATION_OPERATION_HOLD=$status"
+        exit 2
+    }
 }
 
 function Add-Record {
@@ -202,7 +334,9 @@ if ($priorState.manual) {
     Refuse("Operation $Order is recorded as requiring owner reconciliation.")
 }
 
-# Dependent operations require the public core package to be verified matching.
+# A previously accepted operation is a pending publication, not a failure and not
+# an invitation to re-upload. The dependency check still runs before polling so a
+# symbol operation cannot resume against an unverified public package.
 $dependencyOrder = if ($Order -eq 2 -or $Order -eq 3) { 1 } elseif ($Order -eq 4) { 3 } else { 0 }
 if ($dependencyOrder -gt 0) {
     $dependency = @($inventory.packages | Where-Object { [int] $_.order -eq $dependencyOrder })[0]
@@ -221,6 +355,11 @@ if ($dependencyOrder -gt 0) {
         publicSha256 = [string] (Get-RowProperty $row 'publicDownloadedSha256')
         payloadMatches = [bool] (Get-RowProperty $row 'payloadMatches')
     }) | Out-Null
+}
+
+# An accepted upload that is not yet visible is resumed without transport.
+if ($priorState.accepted) {
+    Wait-PublicationRecognition -Kind $operation.kind -File $operation.file -PriorState $priorState -EnterStatus (Get-PendingStatusForKind $operation.kind)
 }
 
 $current = Invoke-Reconciliation -OperationFile $operation.file -PackagesOnly:($operation.kind -eq 'package')
@@ -242,6 +381,28 @@ if ($status -in @('published-conflicting', 'symbols-inconsistent-or-conflicting'
     }) | Out-Null
     Refuse("Operation $Order has a conflicting public state: $($operation.file)")
 }
+if ($status -in @('accepted-by-publication-endpoint-but-not-yet-visible', 'symbol-indexing-pending')) {
+    Wait-PublicationRecognition -Kind $operation.kind -File $operation.file -PriorState $priorState -EnterStatus $status
+}
+
+# An attempt without an accepted or conclusively aborted outcome is unknown. It
+# is never automatically retried. Reconcile first: if the earlier upload is now
+# publicly visible and matching, it is verified without a second upload; if it
+# is conflicting, it is refused; otherwise the outcome remains unknown.
+if (($priorState.attemptPending -or $priorState.unknown) -and
+    $status -in @('not-previously-attempted-and-absent', 'symbol-upload-not-attempted', 'registry-unavailable', 'unavailable', 'publication-outcome-unknown', 'symbol-upload-outcome-unknown')) {
+    $unknownState = if ($operation.kind -ceq 'symbols') { 'symbol-upload-outcome-unknown' } else { 'publication-outcome-unknown' }
+    Add-Record -Event 'upload-outcome-unknown' -State $unknownState -Detail ([ordered]@{
+        reason = 'a prior publication attempt outcome is not conclusively closed; automatic retry is not permitted'
+        file = $operation.file
+        priorEvent = [string] $priorState.event
+        priorState = [string] $priorState.state
+        observedStatus = $status
+    }) | Out-Null
+    Write-Host "PUBLICATION_OPERATION=$Order OUTCOME_UNKNOWN=$($operation.file)"
+    exit 2
+}
+
 if ($status -notin @('not-previously-attempted-and-absent', 'symbol-upload-not-attempted')) {
     if ([bool] (Get-RowProperty $row 'partialAvailability')) {
         # Partial symbol availability is conclusive positive evidence of existing symbol
@@ -326,6 +487,9 @@ if ($null -ne $verifyRow -and [string] $verifyRow.status -in @('published-confli
         transportExitCode = $transportExit
     }) | Out-Null
     Refuse("Operation $Order produced a conflicting public state: $($operation.file)")
+}
+if ($null -ne $verifyRow -and [string] $verifyRow.status -in @('accepted-by-publication-endpoint-but-not-yet-visible', 'symbol-indexing-pending')) {
+    Wait-PublicationRecognition -Kind $operation.kind -File $operation.file -PriorState (Get-PublicationOperationJournalState (Read-PublicationJournal $store) $operation.file) -EnterStatus ([string] $verifyRow.status)
 }
 
 $observedStatus = if ($verifyRow) { [string] $verifyRow.status } else { 'registry-unavailable' }

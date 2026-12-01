@@ -25,6 +25,11 @@ on:
         required: true
         default: true
         type: boolean
+      resume:
+        description: Resume the existing durable publication plan from its journal
+        required: true
+        default: true
+        type: boolean
       publication_environment:
         description: Protected publication environment
         required: true
@@ -50,6 +55,7 @@ env:
   SOURCE_RUN_ATTEMPT: ${{ inputs.source_run_attempt }}
   OWNER_AUTHORIZATION_ID: ${{ inputs.owner_authorization_id }}
   DRY_RUN: ${{ inputs.dry_run }}
+  RESUME: ${{ inputs.resume }}
   PUBLICATION_ENVIRONMENT: ${{ inputs.publication_environment }}
   DESTINATION: ${{ inputs.destination }}
 
@@ -169,7 +175,7 @@ jobs:
     needs: verify
     if: ${{ inputs.dry_run == false }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 95
     environment:
       name: nuget-publication
       url: https://www.nuget.org/packages/DogwoodSharp/0.1.0-preview.1
@@ -297,14 +303,14 @@ jobs:
         with:
           user: ${{ secrets.NUGET_USER }}
 
-      - name: Publish operation 1 - DogwoodSharp package
+      - name: Resume authorized publication operations
         env:
           NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
         shell: pwsh
         run: |
-          ./scripts/publication/Invoke-PublicationOperation.ps1 `
-            -Order 1 `
+          ./scripts/publication/Resume-PublicationPlan.ps1 `
+            -Orders 1,2,3,4 `
             -InventoryPath docs/reviews/dogwood-sharp-pub-prep-01/publication-inventory.json `
             -ArtifactDirectory artifacts/publication/source `
             -AuthorizationPath docs/reviews/dogwood-sharp-pub-prep-01/OWNER-AUTHORIZATION-PUBLICATION.json `
@@ -319,80 +325,12 @@ jobs:
             -JournalBranch publication-state `
             -JournalGitHubPath publication-state/journal.jsonl `
             -JournalRefBaseSha "$env:GITHUB_SHA" `
-            -RequireRepositorySignature
-
-      - name: Publish operation 2 - DogwoodSharp symbol package
-        env:
-          NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
-          GITHUB_TOKEN: ${{ github.token }}
-        shell: pwsh
-        run: |
-          ./scripts/publication/Invoke-PublicationOperation.ps1 `
-            -Order 2 `
-            -InventoryPath docs/reviews/dogwood-sharp-pub-prep-01/publication-inventory.json `
-            -ArtifactDirectory artifacts/publication/source `
-            -AuthorizationPath docs/reviews/dogwood-sharp-pub-prep-01/OWNER-AUTHORIZATION-PUBLICATION.json `
-            -PlanPath artifacts/publication/publication-plan.live.json `
-            -ReleaseCandidate "$env:RELEASE_CANDIDATE" `
-            -SourceRunId "$env:SOURCE_RUN_ID" `
-            -SourceRunAttempt "$env:SOURCE_RUN_ATTEMPT" `
-            -Environment "$env:PUBLICATION_ENVIRONMENT" `
-            -Destination "$env:DESTINATION" `
-            -OwnerAuthorizationId "$env:OWNER_AUTHORIZATION_ID" `
-            -JournalRepository "$env:GITHUB_REPOSITORY" `
-            -JournalBranch publication-state `
-            -JournalGitHubPath publication-state/journal.jsonl `
-            -JournalRefBaseSha "$env:GITHUB_SHA" `
-            -RequireRepositorySignature
-
-      - name: Publish operation 3 - DogwoodSharp.CedarSharp package
-        env:
-          NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
-          GITHUB_TOKEN: ${{ github.token }}
-        shell: pwsh
-        run: |
-          ./scripts/publication/Invoke-PublicationOperation.ps1 `
-            -Order 3 `
-            -InventoryPath docs/reviews/dogwood-sharp-pub-prep-01/publication-inventory.json `
-            -ArtifactDirectory artifacts/publication/source `
-            -AuthorizationPath docs/reviews/dogwood-sharp-pub-prep-01/OWNER-AUTHORIZATION-PUBLICATION.json `
-            -PlanPath artifacts/publication/publication-plan.live.json `
-            -ReleaseCandidate "$env:RELEASE_CANDIDATE" `
-            -SourceRunId "$env:SOURCE_RUN_ID" `
-            -SourceRunAttempt "$env:SOURCE_RUN_ATTEMPT" `
-            -Environment "$env:PUBLICATION_ENVIRONMENT" `
-            -Destination "$env:DESTINATION" `
-            -OwnerAuthorizationId "$env:OWNER_AUTHORIZATION_ID" `
-            -JournalRepository "$env:GITHUB_REPOSITORY" `
-            -JournalBranch publication-state `
-            -JournalGitHubPath publication-state/journal.jsonl `
-            -JournalRefBaseSha "$env:GITHUB_SHA" `
-            -RequireRepositorySignature
-
-      - name: Publish operation 4 - DogwoodSharp.CedarSharp symbol package
-        env:
-          NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
-          GITHUB_TOKEN: ${{ github.token }}
-        shell: pwsh
-        run: |
-          ./scripts/publication/Invoke-PublicationOperation.ps1 `
-            -Order 4 `
-            -InventoryPath docs/reviews/dogwood-sharp-pub-prep-01/publication-inventory.json `
-            -ArtifactDirectory artifacts/publication/source `
-            -AuthorizationPath docs/reviews/dogwood-sharp-pub-prep-01/OWNER-AUTHORIZATION-PUBLICATION.json `
-            -PlanPath artifacts/publication/publication-plan.live.json `
-            -ReleaseCandidate "$env:RELEASE_CANDIDATE" `
-            -SourceRunId "$env:SOURCE_RUN_ID" `
-            -SourceRunAttempt "$env:SOURCE_RUN_ATTEMPT" `
-            -Environment "$env:PUBLICATION_ENVIRONMENT" `
-            -Destination "$env:DESTINATION" `
-            -OwnerAuthorizationId "$env:OWNER_AUTHORIZATION_ID" `
-            -JournalRepository "$env:GITHUB_REPOSITORY" `
-            -JournalBranch publication-state `
-            -JournalGitHubPath publication-state/journal.jsonl `
-            -JournalRefBaseSha "$env:GITHUB_SHA" `
-            -RequireRepositorySignature
-
+            -RequireRepositorySignature `
+            -InitialPollIntervalSeconds 30 `
+            -MaxPollIntervalSeconds 120 `
+            -MaxVisibilityWaitMinutes 20 `
+            -AcceptanceEscalationMinutes 60 `
+            -ReportRoot artifacts/publication/resume
       - name: Require the complete four-operation publication state
         env:
           GITHUB_TOKEN: ${{ github.token }}
