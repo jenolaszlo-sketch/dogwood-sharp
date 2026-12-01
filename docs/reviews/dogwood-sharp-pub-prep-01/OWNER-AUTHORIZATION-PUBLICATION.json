@@ -47,12 +47,19 @@
     "operations": [
       {
         "order": 1,
-        "file": "DogwoodSharp.0.1.0-preview.1.nupkg"
+        "file": "DogwoodSharp.0.1.0-preview.1.nupkg",
+        "requiredObservedStatus": "published-matching"
+      },
+      {
+        "order": 4,
+        "file": "DogwoodSharp.CedarSharp.0.1.0-experimental.1.snupkg",
+        "requiredObservedStatus": "symbols-available-and-verified",
+        "authorizedAt": "2026-12-01T11:30:00Z",
+        "reason": "Owner-authorized continuation R5: both CedarSharp PDBs became publicly available and byte-identical to the accepted symbol artifact. Append-only gate resolution only; no reupload."
       }
-    ],
-    "requiredObservedStatus": "published-matching"
+    ]
   },
   "authorizedBy": "jenolaszlo-sketch",
   "authorizedAt": "2026-11-30T17:07:15Z",
-  "note": "Authorizes exactly the four listed artifacts for one publication attempt. Manual-gate resolution is limited to operation 1 and is valid only after its public state is independently observed as published-matching."
+  "note": "Authorizes exactly the four listed artifacts for one publication attempt. Manual-gate resolution is limited to the listed operations and is valid only after each operation's public state is independently observed in its required verified status."
 }

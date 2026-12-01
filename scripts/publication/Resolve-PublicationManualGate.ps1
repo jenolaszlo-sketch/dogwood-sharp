@@ -80,6 +80,20 @@ try { $resolution = $authorization.manualGateResolution } catch { $resolution = 
 if ($null -eq $resolution -or $resolution.authorized -ne $true) { Refuse('Authorization does not permit manual-gate resolution.') }
 $authorizedOperations = @($resolution.operations | ForEach-Object { [int] $_.order })
 if ($authorizedOperations -notcontains $Order) { Refuse("Order $Order is not authorized for manual-gate resolution.") }
+$operationResolution = @($resolution.operations | Where-Object { [int] $_.order -eq $Order })
+if ($operationResolution.Count -ne 1) { Refuse("Order $Order is not uniquely authorized for manual-gate resolution.") }
+$operationResolution = $operationResolution[0]
+function Get-OptionalPropertyValue([object] $Object, [string] $Name) {
+    if ($null -eq $Object) { return $null }
+    $value = $Object | Select-Object -ExpandProperty $Name -ErrorAction SilentlyContinue
+    return $value
+}
+$operationReason = [string] (Get-OptionalPropertyValue $resolution 'reason')
+$resolutionReason = Get-OptionalPropertyValue $operationResolution 'reason'
+if (![string]::IsNullOrWhiteSpace([string] $resolutionReason)) { $operationReason = [string] $resolutionReason }
+$operationAuthorizedAt = [string] (Get-OptionalPropertyValue $resolution 'authorizedAt')
+$resolutionAuthorizedAt = Get-OptionalPropertyValue $operationResolution 'authorizedAt'
+if (![string]::IsNullOrWhiteSpace([string] $resolutionAuthorizedAt)) { $operationAuthorizedAt = [string] $resolutionAuthorizedAt }
 
 if (!$SkipPlanChecks) {
     if ($plan.status -cne 'verified' -or [bool] $plan.dryRun -ne $false) { Refuse('Publication plan is not a verified live plan.') }
@@ -173,7 +187,8 @@ if ($priorState.manual) {
         -OperationFile ([string] $operation.file) -OperationSha256 ([string] $operation.sha256) `
         -OperationSize ([string] $operation.size) -AttemptId $attemptId `
         -Detail ([ordered]@{
-            reason = [string] $resolution.reason
+            reason = $operationReason
+            resolutionAuthorizedAt = $operationAuthorizedAt
             ownerAuthorizationId = [string] $OwnerAuthorizationId
             observedStatus = [string] $row.status
             publicSha256 = [string] (Get-RowProperty $row 'publicDownloadedSha256')

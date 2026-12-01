@@ -303,29 +303,36 @@ jobs:
             -JournalGitHubPath publication-state/journal.jsonl `
             -JournalRefBaseSha "$env:GITHUB_SHA"
 
-      - name: Resolve owner-authorized manual-reconciliation gate
+      - name: Resolve owner-authorized manual-reconciliation gates
         if: ${{ inputs.resolve_manual_gate == true }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
         shell: pwsh
         run: |
-          ./scripts/publication/Resolve-PublicationManualGate.ps1 `
-            -Order 1 `
-            -InventoryPath docs/reviews/dogwood-sharp-pub-prep-01/publication-inventory.json `
-            -ArtifactDirectory artifacts/publication/source `
-            -AuthorizationPath docs/reviews/dogwood-sharp-pub-prep-01/OWNER-AUTHORIZATION-PUBLICATION.json `
-            -PlanPath artifacts/publication/publication-plan.live.json `
-            -ReleaseCandidate "$env:RELEASE_CANDIDATE" `
-            -SourceRunId "$env:SOURCE_RUN_ID" `
-            -SourceRunAttempt "$env:SOURCE_RUN_ATTEMPT" `
-            -Environment "$env:PUBLICATION_ENVIRONMENT" `
-            -Destination "$env:DESTINATION" `
-            -OwnerAuthorizationId "$env:OWNER_AUTHORIZATION_ID" `
-            -JournalRepository "$env:GITHUB_REPOSITORY" `
-            -JournalBranch publication-state `
-            -JournalGitHubPath publication-state/journal.jsonl `
-            -JournalRefBaseSha "$env:GITHUB_SHA" `
-            -RequireRepositorySignature
+          $resolution = (Get-Content -Raw -LiteralPath docs/reviews/dogwood-sharp-pub-prep-01/OWNER-AUTHORIZATION-PUBLICATION.json | ConvertFrom-Json).manualGateResolution
+          if ($null -eq $resolution -or $resolution.authorized -ne $true) {
+            throw "No owner-authorized manual-gate resolution is present."
+          }
+          foreach ($operation in @($resolution.operations)) {
+            Write-Host "RESOLVE_MANUAL_GATE_ORDER=$($operation.order) FILE=$($operation.file)"
+            ./scripts/publication/Resolve-PublicationManualGate.ps1 `
+              -Order $operation.order `
+              -InventoryPath docs/reviews/dogwood-sharp-pub-prep-01/publication-inventory.json `
+              -ArtifactDirectory artifacts/publication/source `
+              -AuthorizationPath docs/reviews/dogwood-sharp-pub-prep-01/OWNER-AUTHORIZATION-PUBLICATION.json `
+              -PlanPath artifacts/publication/publication-plan.live.json `
+              -ReleaseCandidate "$env:RELEASE_CANDIDATE" `
+              -SourceRunId "$env:SOURCE_RUN_ID" `
+              -SourceRunAttempt "$env:SOURCE_RUN_ATTEMPT" `
+              -Environment "$env:PUBLICATION_ENVIRONMENT" `
+              -Destination "$env:DESTINATION" `
+              -OwnerAuthorizationId "$env:OWNER_AUTHORIZATION_ID" `
+              -JournalRepository "$env:GITHUB_REPOSITORY" `
+              -JournalBranch publication-state `
+              -JournalGitHubPath publication-state/journal.jsonl `
+              -JournalRefBaseSha "$env:GITHUB_SHA" `
+              -RequireRepositorySignature
+          }
 
       - name: Authenticate to NuGet with GitHub OIDC
         id: nuget
