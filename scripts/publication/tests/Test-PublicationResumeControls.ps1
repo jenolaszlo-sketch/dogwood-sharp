@@ -283,6 +283,15 @@ Write-JsonFile $state ([ordered]@{ calls = 0; states = @(@{ status = 'published-
 $r2 = Invoke-TestOperation -Order 1 -JournalPath $journal -StubPath $stubPath -StatePath $state -Name 'accepted-later' -MaxVisibilityWaitMinutes 1
 Add-Control 'accepted-not-visible-timeout-then-later-verification' ($timeoutOkay -and $r2.exitCode -eq 0 -and $r2.transportCount -eq 0 -and $r2.stdout -match 'VERIFIED') "timeoutExit=$($r.exitCode) laterExit=$($r2.exitCode) transport=$($r2.transportCount)"
 
+# 2b. An old accepted operation that is publicly visible is verified before any
+# escalation threshold can create a manual gate.
+$journal = Join-Path $WorkRoot 'accepted-escalation-zero.jsonl'
+New-Journal $journal 1 @('attempt-initiated', 'upload-accepted')
+$state = Join-Path $WorkRoot 'state-accepted-escalation-zero.json'
+Write-JsonFile $state ([ordered]@{ calls = 0; states = @(@{ status = 'published-matching'; action = 'skip'; httpStatus = 200 }) })
+$r = Invoke-TestOperation -Order 1 -JournalPath $journal -StubPath $stubPath -StatePath $state -Name 'accepted-escalation-zero' -MaxVisibilityWaitMinutes 0 -AcceptanceEscalationMinutes 0
+Add-Control 'accepted-visible-verifies-before-escalation' ($r.exitCode -eq 0 -and $r.transportCount -eq 0 -and $r.stdout -match 'VERIFIED' -and $r.stdout -notmatch 'MANUAL') "exit=$($r.exitCode) transport=$($r.transportCount)"
+
 # 3. Legitimate first upload with delayed visibility uploads exactly once.
 $journal = Join-Path $WorkRoot 'initial.jsonl'
 New-Journal $journal 1 @()

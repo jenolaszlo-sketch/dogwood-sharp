@@ -173,33 +173,23 @@ function Wait-PublicationRecognition {
 
     while ($true) {
         $attempt++
-        $now = [DateTime]::UtcNow
-        if ($now -ge $escalateAt) {
-            Add-Record -Event 'manual-reconciliation-required' -State 'manual-reconciliation-required' -Detail ([ordered]@{
-                reason = 'accepted publication exceeded the reconciliation escalation threshold'
-                file = $File
-                acceptanceEscalationMinutes = [int] $AcceptanceEscalationMinutes
-                acceptedAtUtc = if ($null -ne $acceptedAt) { $acceptedAt.ToString('o') } else { $null }
-            }) | Out-Null
-            Write-Host "PUBLICATION_OPERATION_MANUAL=$File"
-            exit 2
-        }
-        if ($now -ge $windowEnd) {
-            $pendingStatus = if ($EnterStatus) { $EnterStatus } else { Get-PendingStatusForKind $Kind }
-            Add-Record -Event 'reconciliation-observed' -State $pendingStatus -Detail ([ordered]@{
-                status = $pendingStatus
-                action = 'resume'
-                reason = 'publication recognition window expired'
-                elapsedMinutes = [Math]::Round((( [DateTime]::UtcNow) - $startedAt).TotalMinutes, 2)
-                maxVisibilityWaitMinutes = [int] $MaxVisibilityWaitMinutes
-            }) | Out-Null
-            Write-Host "PUBLICATION_OPERATION_PENDING=$pendingStatus"
-            exit 2
-        }
 
         $live = Invoke-Reconciliation -OperationFile $File -PackagesOnly:($Kind -eq 'package')
         $row = Get-ReportRow $live.report $File
         if ($null -eq $row) {
+            $now = [DateTime]::UtcNow
+            if ($now -ge $windowEnd) {
+                $pendingStatus = if ($EnterStatus) { $EnterStatus } else { Get-PendingStatusForKind $Kind }
+                Add-Record -Event 'reconciliation-observed' -State $pendingStatus -Detail ([ordered]@{
+                    status = $pendingStatus
+                    action = 'resume'
+                    reason = 'reconciliation produced no row within the recognition window'
+                    elapsedMinutes = [Math]::Round(($now - $startedAt).TotalMinutes, 2)
+                    maxVisibilityWaitMinutes = [int] $MaxVisibilityWaitMinutes
+                }) | Out-Null
+                Write-Host "PUBLICATION_OPERATION_PENDING=$pendingStatus"
+                exit 2
+            }
             Start-Sleep -Seconds ([Math]::Min($maxInterval, [Math]::Max(1, $interval)))
             $interval = [Math]::Min($maxInterval, $interval * 2)
             continue
@@ -221,12 +211,35 @@ function Wait-PublicationRecognition {
             Write-Host "PUBLICATION_OPERATION_CONFLICT=$File"
             exit 1
         }
-        if ($status -in @('registry-unavailable', 'unavailable', 'publication-outcome-unknown', 'symbol-upload-outcome-unknown')) {
-            Start-Sleep -Seconds ([Math]::Min($maxInterval, [Math]::Max(1, $interval)))
-            $interval = [Math]::Min($maxInterval, $interval * 2)
-            continue
-        }
-        if ($status -in @('accepted-by-publication-endpoint-but-not-yet-visible', 'symbol-indexing-pending')) {
+
+        # An expired polling window is never treated as proof of failed upload.
+        # Escalation and window expiry are evaluated only after a still-pending or
+        # inconclusive observation, never before checking current public state.
+        if ($status -in @('accepted-by-publication-endpoint-but-not-yet-visible', 'symbol-indexing-pending', 'registry-unavailable', 'unavailable', 'publication-outcome-unknown', 'symbol-upload-outcome-unknown')) {
+            $now = [DateTime]::UtcNow
+            if ($now -ge $escalateAt) {
+                Add-Record -Event 'manual-reconciliation-required' -State 'manual-reconciliation-required' -Detail ([ordered]@{
+                    reason = 'accepted publication exceeded the reconciliation escalation threshold after a pending observation'
+                    file = $File
+                    status = $status
+                    acceptanceEscalationMinutes = [int] $AcceptanceEscalationMinutes
+                    acceptedAtUtc = if ($null -ne $acceptedAt) { $acceptedAt.ToString('o') } else { $null }
+                }) | Out-Null
+                Write-Host "PUBLICATION_OPERATION_MANUAL=$File"
+                exit 2
+            }
+            if ($now -ge $windowEnd) {
+                $pendingStatus = if ($EnterStatus) { $EnterStatus } else { Get-PendingStatusForKind $Kind }
+                Add-Record -Event 'reconciliation-observed' -State $pendingStatus -Detail ([ordered]@{
+                    status = $pendingStatus
+                    action = 'resume'
+                    reason = 'publication recognition window expired'
+                    elapsedMinutes = [Math]::Round(($now - $startedAt).TotalMinutes, 2)
+                    maxVisibilityWaitMinutes = [int] $MaxVisibilityWaitMinutes
+                }) | Out-Null
+                Write-Host "PUBLICATION_OPERATION_PENDING=$pendingStatus"
+                exit 2
+            }
             Start-Sleep -Seconds ([Math]::Min($maxInterval, [Math]::Max(1, $interval)))
             $interval = [Math]::Min($maxInterval, $interval * 2)
             continue
