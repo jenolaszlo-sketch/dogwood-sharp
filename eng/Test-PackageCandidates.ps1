@@ -22,10 +22,13 @@ if (!$RepositoryRoot) {
 }
 
 $stableId = 'DogwoodSharp'
-$stableVersion = '0.1.0-preview.1'
+$stableVersion = '0.1.0-g3align.1'
 $experimentalId = 'DogwoodSharp.CedarSharp'
-$experimentalVersion = '0.1.0-experimental.1'
+$experimentalVersion = '0.1.0-experimental.1-g3align.1'
 $tfms = @('net8.0', 'net10.0')
+# G3-ALIGN-01: the aligned candidate packages carry win-x64 and linux-x64 only;
+# no osx-arm64 asset was built for them, so the osx RID is excluded here.
+$expectedRids = @('win-x64', 'linux-x64')
 
 $nativeImages = [ordered]@{
     'win-x64' = 'dogwoodsharp_bridge.dll'
@@ -272,7 +275,7 @@ function Assert-CedarNativeManifest(
         "The CedarSharp native manifest for $Rid has unexpected properties"
 
     if ([int64] $manifest.abiVersion -ne 1) { throw "The CedarSharp manifest has the wrong ABI version for $Rid." }
-    if ([string] $manifest.sdkVersion -cne '4.13.0') { throw "The CedarSharp manifest has the wrong SDK version for $Rid." }
+    if ([string] $manifest.sdkVersion -cne '4.14.0') { throw "The CedarSharp manifest has the wrong SDK version for $Rid." }
     if ([string] $manifest.bridgeVersion -cne '0.1.0') { throw "The CedarSharp manifest has the wrong bridge version for $Rid." }
     if ([string] $manifest.rustVersion -cne '1.94.0') { throw "The CedarSharp manifest has the wrong Rust version for $Rid." }
     if ([string] $manifest.rid -cne $Rid) { throw "The CedarSharp manifest has the wrong RID for $Rid." }
@@ -398,7 +401,7 @@ foreach ($candidate in @(
     }
 
     if ($candidate.kind -eq 'stable') {
-        foreach ($rid in $nativeImages.Keys) {
+        foreach ($rid in $expectedRids) {
             $allowed += "runtimes/$rid/native/$($nativeImages[$rid])"
             $allowed += "runtimes/$rid/native/dogwoodsharp-native.json"
         }
@@ -422,8 +425,8 @@ foreach ($candidate in @(
     $packageRuntimes = @($entryNames | Where-Object { $_ -like 'runtimes/*' } | ForEach-Object { ($_ -split '/')[1] } | Sort-Object -Unique)
     $nativeReport = [ordered]@{}
     if ($candidate.kind -eq 'stable') {
-        Assert-ExactEntrySet $packageRuntimes @($nativeImages.Keys) 'The stable package has an unexpected runtime set'
-        foreach ($rid in $nativeImages.Keys) {
+        Assert-ExactEntrySet $packageRuntimes $expectedRids 'The stable package has an unexpected runtime set'
+        foreach ($rid in $expectedRids) {
             $imagePath = "runtimes/$rid/native/$($nativeImages[$rid])"
             $manifestPath = "runtimes/$rid/native/dogwoodsharp-native.json"
             $imageEntry = @($entries | Where-Object FullName -CEQ $imagePath)
@@ -473,7 +476,7 @@ foreach ($candidate in @(
             if ($stableDependency.Count -ne 1 -or [string] $stableDependency[0].version -cne "[$stableVersion]") {
                 throw "The experimental package dependency on $stableId is not exact for $tfm."
             }
-            if ($cedarDependency.Count -ne 1 -or [string] $cedarDependency[0].version -cne '[1.0.0]') {
+            if ($cedarDependency.Count -ne 1 -or [string] $cedarDependency[0].version -cne '[1.0.1-g3align.1]') {
                 throw "The experimental package dependency on CedarSharp is not exact for $tfm."
             }
         }
@@ -487,18 +490,18 @@ if (!$CedarSharpPackagePath) {
     if (!$nugetRoot) {
         $nugetRoot = Join-Path $HOME '.nuget/packages'
     }
-    $CedarSharpPackagePath = Join-Path (Join-Path (Join-Path $nugetRoot 'cedarsharp') '1.0.0') 'cedarsharp.1.0.0.nupkg'
+    $CedarSharpPackagePath = Join-Path (Join-Path (Join-Path $nugetRoot 'cedarsharp') '1.0.1-g3align.1') 'cedarsharp.1.0.1-g3align.1.nupkg'
 }
 
 if (Test-Path -LiteralPath $CedarSharpPackagePath -PathType Leaf) {
     $cedarPath = [System.IO.Path]::GetFullPath($CedarSharpPackagePath)
-    $hashManifestPath = Join-Path $PSScriptRoot 'CedarSharp-1.0.0.package-hashes.json'
+    $hashManifestPath = Join-Path $PSScriptRoot 'CedarSharp-1.0.1-g3align.1.package-hashes.json'
     $expected = ConvertFrom-StrictJson (Get-Content -Raw -LiteralPath $hashManifestPath) 'The CedarSharp hash manifest'
     Assert-ExactEntrySet @($expected.PSObject.Properties | ForEach-Object Name) `
         @('packageId', 'packageVersion', 'packageSha256', 'entryCount', 'entriesSha256') `
         'The CedarSharp hash manifest has unexpected properties'
-    if ([string] $expected.packageId -cne 'CedarSharp' -or [string] $expected.packageVersion -cne '1.0.0') {
-        throw 'The CedarSharp hash manifest does not pin CedarSharp 1.0.0.'
+    if ([string] $expected.packageId -cne 'CedarSharp' -or [string] $expected.packageVersion -cne '1.0.1-g3align.1') {
+        throw 'The CedarSharp hash manifest does not pin CedarSharp 1.0.1-g3align.1.'
     }
     if ([string] $expected.packageSha256 -cnotmatch '^[0-9a-f]{64}$' -or
         [string] $expected.entriesSha256 -cnotmatch '^[0-9a-f]{64}$' -or
@@ -507,13 +510,13 @@ if (Test-Path -LiteralPath $CedarSharpPackagePath -PathType Leaf) {
     }
     $actualCedarHash = Get-LowerSha256 $cedarPath
     if ($actualCedarHash -cne [string] $expected.packageSha256) {
-        throw "The CedarSharp 1.0.0 package hash is not the pinned value: $cedarPath"
+        throw "The CedarSharp 1.0.1-g3align.1 package hash is not the pinned value: $cedarPath"
     }
 
     $cedarEntries = @(Get-ArchiveEntries $cedarPath)
     [string[]] $cedarEntryNames = @($cedarEntries | ForEach-Object FullName)
     if ($cedarEntryNames.Count -ne [int] $expected.entryCount) {
-        throw "The CedarSharp 1.0.0 package entry count differs from the pinned value."
+        throw "The CedarSharp 1.0.1-g3align.1 package entry count differs from the pinned value."
     }
     [Array]::Sort($cedarEntryNames, [StringComparer]::Ordinal)
     $entryManifest = New-Object System.Text.StringBuilder
@@ -531,18 +534,18 @@ if (Test-Path -LiteralPath $CedarSharpPackagePath -PathType Leaf) {
         $aggregateHasher.Dispose()
     }
     if ($aggregateHash -cne [string] $expected.entriesSha256) {
-        throw 'The CedarSharp 1.0.0 package contents differ from the pinned entry hashes.'
+        throw 'The CedarSharp 1.0.1-g3align.1 package contents differ from the pinned entry hashes.'
     }
 
     $cedarNuspec = @($cedarEntries | Where-Object { $_.FullName -ieq 'CedarSharp.nuspec' })
     if ($cedarNuspec.Count -ne 1) { throw 'The CedarSharp package has no unique nuspec.' }
     $cedarMetadata = Get-NuspecMetadata (Get-EntryText $cedarNuspec[0])
-    if ([string] $cedarMetadata.id -cne 'CedarSharp' -or [string] $cedarMetadata.version -cne '1.0.0') {
+    if ([string] $cedarMetadata.id -cne 'CedarSharp' -or [string] $cedarMetadata.version -cne '1.0.1-g3align.1') {
         throw 'The locally available CedarSharp package does not have the exact pinned ID and version.'
     }
 
     $cedarNativeReport = [ordered]@{}
-    foreach ($rid in $cedarNativeImages.Keys) {
+    foreach ($rid in $expectedRids) {
         $imagePath = "runtimes/$rid/native/$($cedarNativeImages[$rid])"
         $manifestPath = "runtimes/$rid/native/cedarsharp-native.json"
         $imageEntry = @($cedarEntries | Where-Object FullName -CEQ $imagePath)

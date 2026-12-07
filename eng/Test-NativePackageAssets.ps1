@@ -19,6 +19,9 @@ $expectedDogwoodVersion = '1.2.1'
 $expectedCedarVersion = '4.14.0'
 $expectedRustVersion = '1.99.1'
 
+# G3-ALIGN-01: the aligned candidate carries win-x64 and linux-x64 only; no
+# osx-arm64 asset is built for it, so the osx RID is excluded here (matching
+# the disabled osx pack entries in src/DogwoodSharp/DogwoodSharp.csproj).
 $expected = [ordered]@{
     'win-x64' = [ordered]@{
         file = 'dogwoodsharp_bridge.dll'
@@ -27,10 +30,6 @@ $expected = [ordered]@{
     'linux-x64' = [ordered]@{
         file = 'libdogwoodsharp_bridge.so'
         target = 'x86_64-unknown-linux-gnu'
-    }
-    'osx-arm64' = [ordered]@{
-        file = 'libdogwoodsharp_bridge.dylib'
-        target = 'aarch64-apple-darwin'
     }
 }
 
@@ -114,13 +113,13 @@ if (!(Test-Path -LiteralPath $cargoLock -PathType Leaf)) {
 $expectedCargoLockHash = Get-CanonicalCargoLockSha256 $cargoLock
 $cargoLockText = [System.IO.File]::ReadAllText($cargoLock)
 Assert-LockedPackage $cargoLockText 'dogwood-language' $expectedDogwoodVersion `
-    "git+https://github.com/dogwood-policy/dogwood?rev=$expectedDogwoodRevision#$expectedDogwoodRevision"
+    "git+https://github.com/dogwood-policy/dogwood?branch=main#$expectedDogwoodRevision"
 foreach ($cedarPackage in @('cedar-policy', 'cedar-policy-core', 'cedar-policy-formatter')) {
     Assert-LockedPackage $cargoLockText $cedarPackage $expectedCedarVersion
 }
 
 $dogwoodSourcePins = @(
-    [regex]::Matches($cargoLockText, '(?m)^source = "git\+https://github\.com/dogwood-policy/dogwood\?rev=(?<revision>[0-9a-f]{40})#[0-9a-f]{40}"$') |
+    [regex]::Matches($cargoLockText, '(?m)^source = "git\+https://github\.com/dogwood-policy/dogwood\?branch=main#(?<revision>[0-9a-f]{40})"$') |
         ForEach-Object { $_.Groups['revision'].Value } |
         Sort-Object -CaseSensitive -Unique)
 if ($dogwoodSourcePins.Count -ne 1 -or $dogwoodSourcePins[0] -cne $expectedDogwoodRevision) {
