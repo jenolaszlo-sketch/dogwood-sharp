@@ -139,10 +139,16 @@ public sealed class D2ContractTests
         // and in research/POLICY-STORE-G3-ALIGN-02/D-A203.
         const string source = "permit(principal, action, resource) when { false };";
         var result = Dogwood.Lower(source, new DogwoodSchema(ValidSchema));
-        Assert.True(result.ArtifactsExported, Describe(result));
+        // Lowering itself succeeds; the promoted error is a validation finding,
+        // which blocks the artifact export (bridge d2.rs: validation runs before
+        // export and returns early on failure).
+        Assert.True(result.IsLowered, Describe(result));
+        Assert.False(result.ArtifactsExported);
+        Assert.Null(result.StageError);
         var error = Assert.Single(result.Validation.ValidationErrors);
         Assert.Contains("policy is impossible", error.Message, StringComparison.Ordinal);
         Assert.Empty(result.Validation.ValidationWarnings);
+        Assert.Empty(result.Rules);
     }
 
     [Fact]
@@ -311,9 +317,12 @@ public sealed class D2ContractTests
 
     /// <summary>
     /// Asserts the G3-ALIGN-02 aligned behaviour: declaring a context attribute
-    /// whose name lowering reserves for a temporal leaf is rejected at schema
-    /// augmentation (dogwood 1.2.1 @ 0fd0c6c7, Augment.lean:182), before any
-    /// export. Fails closed: no artefact, no rules, no collision result.
+    /// whose name lowering reserves for a temporal leaf is rejected while the
+    /// policy set is lowered against the augmented action schema (dogwood 1.2.1
+    /// @ 0fd0c6c7, Augment.lean:182; the bridge surfaces this as stage "lower",
+    /// category "schema" — see native/dogwoodsharp-bridge/src/d2.rs and
+    /// src/tests.rs:553-554). Fails closed: the action schema is built (parsing
+    /// succeeded) but nothing is lowered, validated or exported.
     /// </summary>
     private static void AssertReservedNameRejected(string source, DogwoodSchema schema, string field)
     {
@@ -321,14 +330,16 @@ public sealed class D2ContractTests
         AssertEmptyExport(lowered);
         foreach (var result in new[] { lowered.Validation, Dogwood.Validate(source, schema) })
         {
-            Assert.False(result.ActionSchemaBuilt);
+            Assert.True(result.ActionSchemaBuilt);
             Assert.False(result.Lowered);
-            Assert.Equal(DogwoodStage.ActionSchema, result.StageError?.Stage);
+            Assert.Equal(DogwoodStage.Lower, result.StageError?.Stage);
             Assert.Equal(DogwoodFailureCategory.Schema, result.StageError?.Category);
             Assert.Contains(field, result.StageError?.Message ?? "", StringComparison.Ordinal);
             Assert.Contains("reserves for the value of a temporal leaf", result.StageError?.Message ?? "", StringComparison.Ordinal);
+            Assert.False(result.ValidationPassed);
             Assert.Null(result.Collision);
             Assert.Empty(result.Rules);
+            Assert.Empty(result.ValidationErrors);
         }
     }
 

@@ -766,26 +766,14 @@
       "id": "temporal-policy-conflicting-declaration",
       "source": "permit (principal, action == App::Action::\"read\", resource)\nwhen temporal { formerly within 1h App::Action::\"read\"::request { context.count: 3 } };",
       "policySchema": "namespace App {\n  entity User;\n  entity Doc;\n  entity Team;\n  action \"read\" appliesTo { principal: [User, Team], resource: [Doc], context: { count: Long, policy_0__temporal_0: String } };\n}\n",
-      "wrapperCollision": {
-        "field": "policy_0__temporal_0",
-        "actionNamespace": "App",
-        "actionId": "read"
-      },
       "expect": {
         "parsed": true,
         "policyCount": 1,
         "parseDiagnostics": [],
-        "lowered": true,
-        "ruleCount": 1,
+        "lowered": false,
+        "ruleCount": 0,
         "selfContainedCedar": false,
-        "rules": [
-          {
-            "ruleIndex": 0,
-            "cedarPolicyId": "policy_0",
-            "sourceText": "permit (principal, action == App::Action::\"read\", resource)\nwhen { temporal { formerly within 1h (App::Action::\"read\"::request{ context.count: 3 }) } };",
-            "cedarBody": "permit(principal, action == App::Action::\"read\", resource) when { context.policy_0__temporal_0 };"
-          }
-        ],
+        "rules": [],
         "cedarPolicyText": "permit(principal, action == App::Action::\"read\", resource) when { context.policy_0__temporal_0 };",
         "cedarSchemaJson": {
           "App": {
@@ -826,17 +814,12 @@
           "policy_0__temporal_0"
         ],
         "validationPassed": false,
-        "validationErrors": [
-          {
-            "category": "temporal",
-            "location": {
-              "offset": 76,
-              "length": 69
-            }
-          }
-        ],
+        "validationErrors": [],
         "validationWarnings": [],
-        "stageError": null
+        "stageError": {
+          "category": "schema",
+          "stage": "lower"
+        }
       }
     },
     {
@@ -1180,10 +1163,10 @@
             "ruleIndex": 2,
             "cedarPolicyId": "policy_2",
             "sourceText": "permit (principal, action == App::Action::\"read\", resource)\nwhen { (context.count < 0) };",
-            "cedarBody": "permit(principal, action == App::Action::\"read\", resource) when { (context.count) < 0 };"
+            "cedarBody": "permit(principal, action == App::Action::\"read\", resource) when { context.count < 0 };"
           }
         ],
-        "cedarPolicyText": "permit(principal, action == App::Action::\"read\", resource) when { !(context.count <= 3) };\nforbid(principal, action == App::Action::\"write\", resource) when { true };\npermit(principal, action == App::Action::\"read\", resource) when { (context.count) < 0 };",
+        "cedarPolicyText": "permit(principal, action == App::Action::\"read\", resource) when { !(context.count <= 3) };\nforbid(principal, action == App::Action::\"write\", resource) when { true };\npermit(principal, action == App::Action::\"read\", resource) when { context.count < 0 };",
         "cedarSchemaJson": {
           "App": {
             "entityTypes": {
@@ -1922,10 +1905,10 @@
             "ruleIndex": 0,
             "cedarPolicyId": "policy_0",
             "sourceText": "permit (principal, action == App::Action::\"read\", resource)\nwhen { (context.count == \"text\") };",
-            "cedarBody": "permit(principal, action == App::Action::\"read\", resource) when { (context.count) == \"text\" };"
+            "cedarBody": "permit(principal, action == App::Action::\"read\", resource) when { context.count == \"text\" };"
           }
         ],
-        "cedarPolicyText": "permit(principal, action == App::Action::\"read\", resource) when { (context.count) == \"text\" };",
+        "cedarPolicyText": "permit(principal, action == App::Action::\"read\", resource) when { context.count == \"text\" };",
         "cedarSchemaJson": {
           "App": {
             "entityTypes": {
