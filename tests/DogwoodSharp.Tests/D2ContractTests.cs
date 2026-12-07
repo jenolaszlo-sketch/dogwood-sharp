@@ -99,7 +99,7 @@ public sealed class D2ContractTests
         string source = Temporal(Read);
         // A similar but non-reserved name (custom_0__temporal_99) is still accepted.
         var allowed = new DogwoodSchema(
-            Actions().Replace("count: Long } }", "count: Long }, custom_0__temporal_99: Bool }", StringComparison.Ordinal),
+            Actions("").Replace("count: Long } }", "count: Long }, custom_0__temporal_99: Bool }", StringComparison.Ordinal),
             Distincter: "custom");
         var result = Dogwood.Lower(source, allowed);
         Assert.True(result.ArtifactsExported, Describe(result));
