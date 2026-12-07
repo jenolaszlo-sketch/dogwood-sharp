@@ -18,10 +18,10 @@
             "ruleIndex": 0,
             "cedarPolicyId": "policy_0",
             "sourceText": "permit (principal, action == App::Action::\"read\", resource)\nwhen { (context.count > 3) };",
-            "cedarBody": "permit(principal, action == App::Action::\"read\", resource) when { !((context.count) <= 3) };"
+            "cedarBody": "permit(principal, action == App::Action::\"read\", resource) when { !(context.count <= 3) };"
           }
         ],
-        "cedarPolicyText": "permit(principal, action == App::Action::\"read\", resource) when { !((context.count) <= 3) };",
+        "cedarPolicyText": "permit(principal, action == App::Action::\"read\", resource) when { !(context.count <= 3) };",
         "cedarSchemaJson": {
           "App": {
             "entityTypes": {
@@ -502,10 +502,10 @@
             "ruleIndex": 0,
             "cedarPolicyId": "policy_0",
             "sourceText": "permit (principal, action == App::Action::\"read\", resource)\nwhen { (context.count > 1000) };",
-            "cedarBody": "permit(principal, action == App::Action::\"read\", resource) when { !((context.count) <= 1000) };"
+            "cedarBody": "permit(principal, action == App::Action::\"read\", resource) when { !(context.count <= 1000) };"
           }
         ],
-        "cedarPolicyText": "permit(principal, action == App::Action::\"read\", resource) when { !((context.count) <= 1000) };",
+        "cedarPolicyText": "permit(principal, action == App::Action::\"read\", resource) when { !(context.count <= 1000) };",
         "cedarSchemaJson": {
           "App": {
             "entityTypes": {
@@ -1168,7 +1168,7 @@
             "ruleIndex": 0,
             "cedarPolicyId": "policy_0",
             "sourceText": "permit (principal, action == App::Action::\"read\", resource)\nwhen { (context.count > 3) };",
-            "cedarBody": "permit(principal, action == App::Action::\"read\", resource) when { !((context.count) <= 3) };"
+            "cedarBody": "permit(principal, action == App::Action::\"read\", resource) when { !(context.count <= 3) };"
           },
           {
             "ruleIndex": 1,
@@ -1183,7 +1183,7 @@
             "cedarBody": "permit(principal, action == App::Action::\"read\", resource) when { (context.count) < 0 };"
           }
         ],
-        "cedarPolicyText": "permit(principal, action == App::Action::\"read\", resource) when { !((context.count) <= 3) };\nforbid(principal, action == App::Action::\"write\", resource) when { true };\npermit(principal, action == App::Action::\"read\", resource) when { (context.count) < 0 };",
+        "cedarPolicyText": "permit(principal, action == App::Action::\"read\", resource) when { !(context.count <= 3) };\nforbid(principal, action == App::Action::\"write\", resource) when { true };\npermit(principal, action == App::Action::\"read\", resource) when { (context.count) < 0 };",
         "cedarSchemaJson": {
           "App": {
             "entityTypes": {
@@ -1263,7 +1263,7 @@
             "ruleIndex": 0,
             "cedarPolicyId": "policy_0",
             "sourceText": "@id(\"same\")\npermit (principal, action == App::Action::\"read\", resource)\nwhen { (context.count > 3) };",
-            "cedarBody": "@id(\"same\")\npermit(principal, action == App::Action::\"read\", resource) when { !((context.count) <= 3) };"
+            "cedarBody": "@id(\"same\")\npermit(principal, action == App::Action::\"read\", resource) when { !(context.count <= 3) };"
           },
           {
             "ruleIndex": 1,
@@ -1272,7 +1272,7 @@
             "cedarBody": "@id(\"same\")\npermit(principal, action == App::Action::\"write\", resource) when { true };"
           }
         ],
-        "cedarPolicyText": "@id(\"same\")\npermit(principal, action == App::Action::\"read\", resource) when { !((context.count) <= 3) };\n@id(\"same\")\npermit(principal, action == App::Action::\"write\", resource) when { true };",
+        "cedarPolicyText": "@id(\"same\")\npermit(principal, action == App::Action::\"read\", resource) when { !(context.count <= 3) };\n@id(\"same\")\npermit(principal, action == App::Action::\"write\", resource) when { true };",
         "cedarSchemaJson": {
           "App": {
             "entityTypes": {
@@ -1354,10 +1354,10 @@
             "ruleIndex": 0,
             "cedarPolicyId": "policy_0",
             "sourceText": "permit (principal, action == App::Action::\"read\", resource)\nwhen { (context.count > 1000) };",
-            "cedarBody": "permit(principal, action == App::Action::\"read\", resource) when { !((context.count) <= 1000) };"
+            "cedarBody": "permit(principal, action == App::Action::\"read\", resource) when { !(context.count <= 1000) };"
           }
         ],
-        "cedarPolicyText": "permit(principal, action == App::Action::\"read\", resource) when { !((context.count) <= 1000) };",
+        "cedarPolicyText": "permit(principal, action == App::Action::\"read\", resource) when { !(context.count <= 1000) };",
         "cedarSchemaJson": {
           "App": {
             "entityTypes": {
@@ -1413,10 +1413,10 @@
             "ruleIndex": 0,
             "cedarPolicyId": "policy_0",
             "sourceText": "permit (principal, action == App::Action::\"read\", resource)\nwhen { (context.count > 1000) };",
-            "cedarBody": "permit(principal, action == App::Action::\"read\", resource) when { !((context.count) <= 1000) };"
+            "cedarBody": "permit(principal, action == App::Action::\"read\", resource) when { !(context.count <= 1000) };"
           }
         ],
-        "cedarPolicyText": "permit(principal, action == App::Action::\"read\", resource) when { !((context.count) <= 1000) };",
+        "cedarPolicyText": "permit(principal, action == App::Action::\"read\", resource) when { !(context.count <= 1000) };",
         "cedarSchemaJson": {
           "App": {
             "entityTypes": {
@@ -1497,10 +1497,10 @@
             "ruleIndex": 0,
             "cedarPolicyId": "policy_0",
             "sourceText": "permit (principal, action == App::Action::\"read\", resource)\nwhen { (context.count > 3) };",
-            "cedarBody": "permit(principal, action == App::Action::\"read\", resource) when { !((context.count) <= 3) };"
+            "cedarBody": "permit(principal, action == App::Action::\"read\", resource) when { !(context.count <= 3) };"
           }
         ],
-        "cedarPolicyText": "permit(principal, action == App::Action::\"read\", resource) when { !((context.count) <= 3) };",
+        "cedarPolicyText": "permit(principal, action == App::Action::\"read\", resource) when { !(context.count <= 3) };",
         "cedarSchemaJson": {
           "App": {
             "entityTypes": {
@@ -1831,10 +1831,10 @@
             "ruleIndex": 0,
             "cedarPolicyId": "policy_0",
             "sourceText": "permit (principal, action == App::Action::\"read\", resource)\nwhen { (context.nope > 3) };",
-            "cedarBody": "permit(principal, action == App::Action::\"read\", resource) when { !((context.nope) <= 3) };"
+            "cedarBody": "permit(principal, action == App::Action::\"read\", resource) when { !(context.nope <= 3) };"
           }
         ],
-        "cedarPolicyText": "permit(principal, action == App::Action::\"read\", resource) when { !((context.nope) <= 3) };",
+        "cedarPolicyText": "permit(principal, action == App::Action::\"read\", resource) when { !(context.nope <= 3) };",
         "cedarSchemaJson": {
           "App": {
             "entityTypes": {
@@ -2379,10 +2379,10 @@
             "ruleIndex": 0,
             "cedarPolicyId": "policy_0",
             "sourceText": "permit (principal, action == App::Action::\"read\", resource)\nwhen { (context.nope > 3) };",
-            "cedarBody": "permit(principal, action == App::Action::\"read\", resource) when { !((context.nope) <= 3) };"
+            "cedarBody": "permit(principal, action == App::Action::\"read\", resource) when { !(context.nope <= 3) };"
           }
         ],
-        "cedarPolicyText": "permit(principal, action == App::Action::\"read\", resource) when { !((context.nope) <= 3) };",
+        "cedarPolicyText": "permit(principal, action == App::Action::\"read\", resource) when { !(context.nope <= 3) };",
         "cedarSchemaJson": {
           "App": {
             "entityTypes": {
@@ -2470,10 +2470,10 @@
             "ruleIndex": 0,
             "cedarPolicyId": "policy_0",
             "sourceText": "permit (principal, action == App::Action::\"read\", resource)\nwhen { (context.nope > 3) };",
-            "cedarBody": "permit(principal, action == App::Action::\"read\", resource) when { !((context.nope) <= 3) };"
+            "cedarBody": "permit(principal, action == App::Action::\"read\", resource) when { !(context.nope <= 3) };"
           }
         ],
-        "cedarPolicyText": "permit(principal, action == App::Action::\"read\", resource) when { !((context.nope) <= 3) };",
+        "cedarPolicyText": "permit(principal, action == App::Action::\"read\", resource) when { !(context.nope <= 3) };",
         "cedarSchemaJson": {
           "App": {
             "entityTypes": {

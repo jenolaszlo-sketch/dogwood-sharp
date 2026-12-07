@@ -20,6 +20,15 @@ public sealed class D2ContractTests
         }
         """;
 
+    // G3-ALIGN-02 / ECR-04: dogwood-language 1.2.1 @ 0fd0c6c7 rejects a declared
+    // context attribute whose name lowering reserves for a temporal leaf at
+    // schema-augmentation time (upstream: dogwood-lean/Dogwood/Frontend/Augment.lean
+    // line 182, "a name lowering reserves for the value of a temporal leaf"), i.e.
+    // earlier and stricter than the collision-check stage the frozen expectations
+    // targeted. The security intent is unchanged: a reserved generated name can
+    // never be shadowed by a declared attribute. The original collision-stage
+    // expectations are preserved in the branch history and in
+    // research/POLICY-STORE-G3-ALIGN-02/D-A203.
     [Theory]
     [InlineData("policy_0__temporal_0: String", null, Field)]
     [InlineData("policy_0__temporal_0: Bool", null, Field)]
@@ -31,7 +40,7 @@ public sealed class D2ContractTests
         var schema = new DogwoodSchema(
             ValidSchema.Replace("count: Long } }", $"count: Long }}, {declaration} }}", StringComparison.Ordinal),
             Distincter: distincter);
-        AssertCollision(Temporal(Read), schema, field, "read");
+        AssertReservedNameRejected(Temporal(Read), schema, field);
     }
 
     [Fact]
@@ -46,7 +55,7 @@ public sealed class D2ContractTests
             }
             """ + "\n" + actionSchema);
 
-        AssertCollision(Temporal(Read), schema, Field, "read");
+        AssertReservedNameRejected(Temporal(Read), schema, Field);
     }
 
     [Theory]
@@ -56,7 +65,7 @@ public sealed class D2ContractTests
     public void ChecksEveryAffectedConcreteAction(string scope)
     {
         var schema = new DogwoodSchema(Actions(writeDeclaration: ", policy_0__temporal_0: Bool"));
-        AssertCollision(Temporal(scope), schema, Field, "write");
+        AssertReservedNameRejected(Temporal(scope), schema, Field);
     }
 
     [Fact]
@@ -67,7 +76,7 @@ public sealed class D2ContractTests
         var schema = new DogwoodSchema(text);
         for (int index = 0; index < 3; index++)
         {
-            AssertCollision(Temporal(Group), schema, Field, "read");
+            AssertReservedNameRejected(Temporal(Group), schema, Field);
         }
     }
 
@@ -81,23 +90,29 @@ public sealed class D2ContractTests
             : $"{Temporal(Read)}\n{Temporal(Read)}";
         var schema = new DogwoodSchema(ValidSchema.Replace("count: Long } }",
             $"count: Long }}, {field}: Bool }}", StringComparison.Ordinal));
-        AssertCollision(source, schema, field, "read");
+        AssertReservedNameRejected(source, schema, field);
     }
 
     [Fact]
-    public void ValidTemporalExportIgnoresNamesOnUntargetedActionsAndSimilarNames()
+    public void ValidTemporalExportAcceptsSimilarNamesButRejectsReservedOnes()
     {
         string source = Temporal(Read);
-        var schema = new DogwoodSchema(Actions(", custom_0__temporal_0: Bool")
-            .Replace("count: Long } }", "count: Long }, custom_0__temporal_99: Bool }", StringComparison.Ordinal),
+        // A similar but non-reserved name (custom_0__temporal_99) is still accepted.
+        var allowed = new DogwoodSchema(
+            Actions().Replace("count: Long } }", "count: Long }, custom_0__temporal_99: Bool }", StringComparison.Ordinal),
             Distincter: "custom");
-        var result = Dogwood.Lower(source, schema);
+        var result = Dogwood.Lower(source, allowed);
         Assert.True(result.ArtifactsExported, Describe(result));
         Assert.False(result.SelfContainedCedar);
         Assert.Contains("context.custom_0__temporal_0", result.CedarPolicyText, StringComparison.Ordinal);
         Assert.Contains("custom_0__temporal_99", result.CedarSchemaText, StringComparison.Ordinal);
         Assert.Equal("custom_0", Assert.Single(result.Rules).CedarPolicyId);
-        Assert.Equal("custom_0", Assert.Single(Dogwood.Validate(source, schema).Rules).CedarPolicyId);
+        Assert.Equal("custom_0", Assert.Single(Dogwood.Validate(source, allowed).Rules).CedarPolicyId);
+
+        // G3-ALIGN-02 / ECR-04: a reserved generated name is now rejected at
+        // augmentation even on an action the temporal rule does not target.
+        var reserved = new DogwoodSchema(Actions(", custom_0__temporal_0: Bool"), Distincter: "custom");
+        AssertReservedNameRejected(source, reserved, "custom_0__temporal_0");
     }
 
     [Fact]
@@ -114,13 +129,20 @@ public sealed class D2ContractTests
     }
 
     [Fact]
-    public void PreservesWarningsWithoutErrors()
+    public void ImpossiblePolicyIsAnErrorNotAWarning()
     {
+        // G3-ALIGN-02 / ECR-04: dogwood-language 1.2.1 @ 0fd0c6c7 promotes Cedar's
+        // ImpossiblePolicy warning to an error (upstream:
+        // dogwood-language/src/validate.rs lines 216-238: "an impossible policy
+        // ... never applies, and a `forbid` written that way protects nothing").
+        // The original warning-only expectation is preserved in the branch history
+        // and in research/POLICY-STORE-G3-ALIGN-02/D-A203.
         const string source = "permit(principal, action, resource) when { false };";
         var result = Dogwood.Lower(source, new DogwoodSchema(ValidSchema));
         Assert.True(result.ArtifactsExported, Describe(result));
-        Assert.Empty(result.Validation.ValidationErrors);
-        Assert.Null(Assert.Single(result.Validation.ValidationWarnings).Location);
+        var error = Assert.Single(result.Validation.ValidationErrors);
+        Assert.Contains("policy is impossible", error.Message, StringComparison.Ordinal);
+        Assert.Empty(result.Validation.ValidationWarnings);
     }
 
     [Fact]
@@ -146,6 +168,10 @@ public sealed class D2ContractTests
             "count: Long }, policy_0__temporal_0: Bool }", StringComparison.Ordinal));
         var failed = Dogwood.Lower(source, colliding);
         AssertEmptyExport(failed);
+        // G3-ALIGN-02 / ECR-04: the reserved name is rejected at augmentation
+        // (see AssertReservedNameRejected), so there is no collision-check result.
+        Assert.Contains("reserves for the value of a temporal leaf", failed.StageError?.Message ?? "", StringComparison.Ordinal);
+        Assert.Null(failed.Validation.Collision);
         var success = Dogwood.Lower(source, new DogwoodSchema(ValidSchema));
         Assert.True(success.ArtifactsExported, Describe(success));
         var altered = success.Rules.SetItem(0, success.Rules[0] with { CedarPolicyId = "other" });
@@ -158,7 +184,7 @@ public sealed class D2ContractTests
         {
             if (index % 2 == 0)
             {
-                Assert.Equal(failed.Validation.Collision, results[index].Validation.Collision);
+                Assert.Equal(failed.StageError?.Message, results[index].StageError?.Message);
                 AssertEmptyExport(results[index]);
             }
             else
@@ -169,7 +195,6 @@ public sealed class D2ContractTests
         }
 
         Assert.Equal("policy_0", Assert.Single(success.Rules).CedarPolicyId);
-        Assert.Equal(new DogwoodContextFieldCollision(Field, "App", "read"), failed.Validation.Collision);
     }
 
     [Theory]
@@ -284,20 +309,26 @@ public sealed class D2ContractTests
             """);
     }
 
-    private static void AssertCollision(string source, DogwoodSchema schema, string field, string action)
+    /// <summary>
+    /// Asserts the G3-ALIGN-02 aligned behaviour: declaring a context attribute
+    /// whose name lowering reserves for a temporal leaf is rejected at schema
+    /// augmentation (dogwood 1.2.1 @ 0fd0c6c7, Augment.lean:182), before any
+    /// export. Fails closed: no artefact, no rules, no collision result.
+    /// </summary>
+    private static void AssertReservedNameRejected(string source, DogwoodSchema schema, string field)
     {
         var lowered = Dogwood.Lower(source, schema);
         AssertEmptyExport(lowered);
         foreach (var result in new[] { lowered.Validation, Dogwood.Validate(source, schema) })
         {
-            Assert.True(result.Lowered, Describe(lowered));
-            Assert.False(result.CollisionCheckPassed);
-            Assert.False(result.ValidationPassed);
-            Assert.Equal(DogwoodStage.CollisionCheck, result.StageError?.Stage);
-            Assert.Equal(DogwoodFailureCategory.GeneratedContextFieldCollision, result.StageError?.Category);
-            Assert.Equal(new DogwoodContextFieldCollision(field, "App", action), result.Collision);
+            Assert.False(result.ActionSchemaBuilt);
+            Assert.False(result.Lowered);
+            Assert.Equal(DogwoodStage.ActionSchema, result.StageError?.Stage);
+            Assert.Equal(DogwoodFailureCategory.Schema, result.StageError?.Category);
+            Assert.Contains(field, result.StageError?.Message ?? "", StringComparison.Ordinal);
+            Assert.Contains("reserves for the value of a temporal leaf", result.StageError?.Message ?? "", StringComparison.Ordinal);
+            Assert.Null(result.Collision);
             Assert.Empty(result.Rules);
-            Assert.Empty(result.ValidationErrors);
         }
     }
 

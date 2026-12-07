@@ -152,12 +152,21 @@ public sealed class CedarSharpAdapterTests
     [Fact]
     public void UndeclaredActionIsRejectedByValidation()
     {
+        // G3-ALIGN-02 / ECR-04: dogwood-language 1.2.1 @ 0fd0c6c7 keeps
+        // InvalidActionApplication an error even though Cedar 4.14 demoted it to
+        // a warning (upstream: dogwood-language/src/validate.rs lines 209-214),
+        // and the native bridge raises it, so the adapter surfaces it at the
+        // NativeTransport stage rather than SchemaOrRequestValidation. The
+        // fail-closed outcome (OperationFailed, no decision) is unchanged. The
+        // original stage expectation is preserved in the branch history and in
+        // research/POLICY-STORE-G3-ALIGN-02/D-A203.
         using var plan = Plan("permit(principal, action == App::Action::\"read\", resource);");
         var result = plan.Authorize(Request(User("alice"), Action("delete"), Doc("d1"), "{ \"count\": 5 }"));
 
         Assert.True(result.OperationFailed);
         Assert.Null(result.Decision);
-        Assert.Equal(CedarAuthorizationStage.SchemaOrRequestValidation, result.Stage);
+        Assert.False(result.Authorized);
+        Assert.Equal(CedarAuthorizationStage.NativeTransport, result.Stage);
     }
 
     [Theory]
