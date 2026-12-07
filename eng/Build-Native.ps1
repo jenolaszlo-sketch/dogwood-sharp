@@ -11,7 +11,8 @@ $platforms = @{
 }
 if (!$platforms.ContainsKey($RuntimeIdentifier)) { throw "Unsupported RID $RuntimeIdentifier" }
 $target, $file = $platforms[$RuntimeIdentifier]
-$revision = '929f49e7305534ac61ef06cf8e47269c596dc851'
+# G3-ALIGN-01: dogwood-language 1.2.1 @ 0fd0c6c7 (pins Cedar exactly 4.14.0).
+$revision = '0fd0c6c7c7d630b879dd90debfd8ac571c56ae47'
 $cedarFeatures = @('datetime', 'decimal', 'ipaddr')
 $bridge = 'native/dogwoodsharp-bridge'
 
@@ -26,15 +27,15 @@ try {
     $graph = cargo metadata --locked --manifest-path "$bridge/Cargo.toml" --format-version 1 --filter-platform $target |
         ConvertFrom-Json -AsHashtable
     $dogwood = @($graph.packages | Where-Object name -CEQ 'dogwood-language')
-    if ($dogwood.Count -ne 1 -or $dogwood[0].version -cne '1.1.2' -or
-        $dogwood[0].source -cne "git+https://github.com/dogwood-policy/dogwood?rev=$revision#$revision") {
-        throw 'The locked Dogwood dependency differs from the D1 pin.'
+    if ($dogwood.Count -ne 1 -or $dogwood[0].version -cne '1.2.1' -or
+        $dogwood[0].source -cne "git+https://github.com/dogwood-policy/dogwood?branch=main#$revision") {
+        throw 'The locked Dogwood dependency differs from the G3-ALIGN-01 pin.'
     }
     $dogwoodNode = $graph.resolve.nodes | Where-Object id -CEQ $dogwood[0].id
-    if (@($dogwoodNode.features).Count -ne 0) { throw 'D1 requires an empty Dogwood feature set.' }
+    if (@($dogwoodNode.features).Count -ne 0) { throw 'The bridge requires an empty Dogwood feature set.' }
     foreach ($name in @('cedar-policy', 'cedar-policy-core', 'cedar-policy-formatter')) {
         $package = @($graph.packages | Where-Object name -CEQ $name)
-        if ($package.Count -ne 1 -or $package[0].version -cne '4.11.0') {
+        if ($package.Count -ne 1 -or $package[0].version -cne '4.14.0') {
             throw "Unexpected version for $name."
         }
         $node = $graph.resolve.nodes | Where-Object id -CEQ $package[0].id
@@ -42,7 +43,7 @@ try {
         if ($name -in @('cedar-policy', 'cedar-policy-core')) {
             $extensions = @($node.features | Where-Object { $_ -cne 'default' } | Sort-Object -CaseSensitive)
             if (($extensions -join ',') -cne ($cedarFeatures -join ',')) {
-                throw 'The resolved Cedar feature set differs from the D1 profile.'
+                throw 'The resolved Cedar feature set differs from the bridge profile.'
             }
         } elseif (@($node.features).Count -ne 0) {
             throw 'The Cedar formatter feature set differs from the D1 profile.'
@@ -74,8 +75,8 @@ try {
         abiVersion = 1
         bridgeVersion = '0.1.0'
         dogwoodRevision = $revision
-        dogwoodVersion = '1.1.2'
-        cedarVersion = '4.11.0'
+        dogwoodVersion = '1.2.1'
+        cedarVersion = '4.14.0'
         rustVersion = '1.99.1'
         target = $target
         dogwoodFeatures = @()

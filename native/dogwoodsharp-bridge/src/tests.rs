@@ -837,9 +837,11 @@ fn differential_against_pinned_parser() {
     ))
     .unwrap();
     assert_eq!(manifest["fixtureVersion"], 1);
+    // G3-ALIGN-01: the aligned candidate pins dogwood-language 1.2.1 @ 0fd0c6c7
+    // (see tests/DogwoodSharp.Conformance.Tests/parsing-v1.json).
     assert_eq!(
         manifest["dogwoodRevision"],
-        "929f49e7305534ac61ef06cf8e47269c596dc851"
+        "0fd0c6c7c7d630b879dd90debfd8ac571c56ae47"
     );
     let schema = ServiceSchema::defaults();
 

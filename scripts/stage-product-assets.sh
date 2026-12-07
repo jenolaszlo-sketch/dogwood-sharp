@@ -45,11 +45,11 @@ if (m.target !== target) fail(`target ${m.target} != ${target}`);
 if (String(m.sha256).toLowerCase() !== actualSha) fail(`sha256 ${m.sha256} != ${actualSha}`);
 if (m.abiVersion !== 1) fail('abiVersion');
 if (m.bridgeVersion !== '0.1.0') fail('bridgeVersion');
-if (m.dogwoodRevision !== '929f49e7305534ac61ef06cf8e47269c596dc851') fail('dogwoodRevision');
-if (m.dogwoodVersion !== '1.1.2') fail('dogwoodVersion');
-if (m.cedarVersion !== '4.11.0') fail('cedarVersion');
+if (m.dogwoodRevision !== '0fd0c6c7c7d630b879dd90debfd8ac571c56ae47') fail('dogwoodRevision');
+if (m.dogwoodVersion !== '1.2.1') fail('dogwoodVersion');
+if (m.cedarVersion !== '4.14.0') fail('cedarVersion');
 if (m.rustVersion !== '1.99.1') fail('rustVersion');
-if (m.cargoLockSha256 !== 'ec9015575a33925d15033a5fff763b660427ad6ef52e762b2ff65d4dded1e2aa') fail('cargoLockSha256 is not the committed shipped lock');
+if (m.cargoLockSha256 !== '9e4f2d0b097a22ce55c94a82a7fa36e70e59b7194d0aef9c781dc1338c731e9f') fail('cargoLockSha256 is not the committed G3-ALIGN-01 lock');
 NODE
 
 cp "$bridgePath" "$probeRuntime/$libName"

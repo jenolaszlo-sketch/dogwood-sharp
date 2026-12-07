@@ -5,6 +5,8 @@
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.8.1" />
     <PackageVersion Include="xunit" Version="2.9.3" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.5" />
-    <PackageVersion Include="CedarSharp" Version="1.0.0" />
+    <!-- G3-ALIGN-01: aligned CedarSharp candidate (Cedar 4.14.0), resolved from
+         the isolated local feed at build time; unpublished. -->
+    <PackageVersion Include="CedarSharp" Version="1.0.1-g3align.1" />
   </ItemGroup>
 </Project>

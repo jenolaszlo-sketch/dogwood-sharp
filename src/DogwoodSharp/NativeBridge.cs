@@ -12,9 +12,9 @@ internal sealed unsafe class NativeBridge
 {
     private const uint Abi = 1;
     private const string BridgeVersion = "0.1.0";
-    private const string DogwoodRevision = "929f49e7305534ac61ef06cf8e47269c596dc851";
-    private const string DogwoodVersion = "1.1.2";
-    private const string CedarVersion = "4.11.0";
+    private const string DogwoodRevision = "0fd0c6c7c7d630b879dd90debfd8ac571c56ae47";
+    private const string DogwoodVersion = "1.2.1";
+    private const string CedarVersion = "4.14.0";
     private const string RustVersion = "1.99.1";
     private const int MaximumResponseBytes = 2 * Dogwood.MaximumSourceBytes;
     private const int MaximumLoweringResponseBytes = 8 * Dogwood.MaximumSourceBytes;

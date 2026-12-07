@@ -2,11 +2,10 @@
   <PropertyGroup>
     <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
     <PackageId>DogwoodSharp</PackageId>
-    <!-- This is the qualification-candidate project graph identity. Historical
-         probe lockfiles reference it, so it is not rewritten for a release.
-         The release package version is supplied by eng/Pack-PackageCandidates.ps1
-         as -p:PackageVersion=0.1.0-preview.1. -->
-    <Version>0.0.0-discovery.1</Version>
+    <!-- G3-ALIGN-01: unpublished aligned candidate (dogwood 1.2.1 @ 0fd0c6c7 on
+         Cedar 4.14.0). The -g3align.1 suffix marks it as a local candidate, not
+         an approved public release version. -->
+    <Version>0.1.0-g3align.1</Version>
     <Authors>DogwoodSharp contributors</Authors>
     <Description>Dogwood policy parsing, schema validation and policy lowering for .NET using the pinned native Dogwood parser.</Description>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
@@ -52,10 +51,15 @@
           Pack="true" PackagePath="runtimes/linux-x64/native/libdogwoodsharp_bridge.so" />
     <None Include="$(DogwoodSharpNativeAssetsRoot)/runtimes/linux-x64/native/dogwoodsharp-native.json"
           Pack="true" PackagePath="runtimes/linux-x64/native/dogwoodsharp-native.json" />
+    <!-- G3-ALIGN-01: the aligned candidate package carries win-x64 and linux-x64
+         only; no osx-arm64 asset was built for it, so those pack entries are
+         disabled on this branch. -->
+    <!--
     <None Include="$(DogwoodSharpNativeAssetsRoot)/runtimes/osx-arm64/native/libdogwoodsharp_bridge.dylib"
           Pack="true" PackagePath="runtimes/osx-arm64/native/libdogwoodsharp_bridge.dylib" />
     <None Include="$(DogwoodSharpNativeAssetsRoot)/runtimes/osx-arm64/native/dogwoodsharp-native.json"
           Pack="true" PackagePath="runtimes/osx-arm64/native/dogwoodsharp-native.json" />
+    -->
   </ItemGroup>
   <Target Name="ValidateDogwoodNativeAssetsForPack" BeforeTargets="GenerateNuspec">
     <Exec Command='"$(DogwoodSharpPackageShell)" $(DogwoodSharpPackageShellArguments) -NoLogo -NoProfile -NonInteractive -File "$(MSBuildProjectDirectory)/../../eng/Test-NativePackageAssets.ps1" -AssetsRoot "$(DogwoodSharpNativeAssetsRoot)"' />

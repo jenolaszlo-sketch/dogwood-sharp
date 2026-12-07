@@ -13,9 +13,10 @@ if (!$RepositoryRoot) {
     $RepositoryRoot = Join-Path (Split-Path $PSScriptRoot -Parent) '.'
 }
 
-$expectedDogwoodRevision = '929f49e7305534ac61ef06cf8e47269c596dc851'
-$expectedDogwoodVersion = '1.1.2'
-$expectedCedarVersion = '4.11.0'
+# G3-ALIGN-01 aligned pin: dogwood-language 1.2.1 @ 0fd0c6c7 on Cedar 4.14.0.
+$expectedDogwoodRevision = '0fd0c6c7c7d630b879dd90debfd8ac571c56ae47'
+$expectedDogwoodVersion = '1.2.1'
+$expectedCedarVersion = '4.14.0'
 $expectedRustVersion = '1.99.1'
 
 $expected = [ordered]@{

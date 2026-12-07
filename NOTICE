@@ -13,14 +13,16 @@ osx-arm64. The experimental DogwoodSharp.CedarSharp 0.1.0-experimental.1
 package depends on that package and CedarSharp 1.0.0; it does not repackage
 CedarSharp.
 
-The native bridge is built from dogwood-policy/dogwood 1.1.2 at revision
-929f49e7305534ac61ef06cf8e47269c596dc851 with Cedar 4.11.0. The applicable
-Apache-2.0 license and upstream attribution remain in force. The external
-CedarSharp 1.0.0 package and its three native images are consumed by exact
-package and native hashes. Its native manifests declare a sourceCommit that is
-not recoverable from the published repository; the package nuspec commit is
-recoverable. No source reproducibility of the external CedarSharp native is
-claimed.
+The native bridge is built from dogwood-policy/dogwood 1.2.1 at revision
+0fd0c6c7c7d630b879dd90debfd8ac571c56ae47 with Cedar 4.14.0 (G3-ALIGN-01
+aligned pin; upstream v4.14.0 is 5e54be8a16f3f346eb542e4feca587bfb962ebd1).
+The applicable Apache-2.0 license and upstream attribution remain in force.
+The G3-ALIGN-01 adapter candidate depends on the unpublished
+DogwoodSharp 0.1.0-g3align.1 and CedarSharp 1.0.1-g3align.1 packages; the
+CedarSharp candidate's native manifests declare sourceCommit
+5e54be8a16f3f346eb542e4feca587bfb962ebd1, which is recoverable from the
+published cedar repository, and its images are consumed by exact package and
+native hashes.
 
 This NOTICE is not represented as the complete resolved native dependency
 license/notice inventory; a complete inventory must be collected and reviewed

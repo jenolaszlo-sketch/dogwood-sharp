@@ -180,9 +180,9 @@ fn dispatch(operation: u32, json: &str) -> Result<Box<[u8]>, Status> {
             encode(&serde_json::json!({
                 "abiVersion": ABI,
                 "bridgeVersion": env!("CARGO_PKG_VERSION"),
-                "dogwoodRevision": "929f49e7305534ac61ef06cf8e47269c596dc851",
-                "dogwoodVersion": "1.1.2",
-                "cedarVersion": "4.11.0",
+                "dogwoodRevision": "0fd0c6c7c7d630b879dd90debfd8ac571c56ae47",
+                "dogwoodVersion": "1.2.1",
+                "cedarVersion": "4.14.0",
                 "rustVersion": "1.99.1",
                 "target": env!("DOGWOODSHARP_TARGET"),
                 "dogwoodFeatures": [],

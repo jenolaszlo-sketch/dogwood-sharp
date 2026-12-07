@@ -13,10 +13,10 @@
          unchanged for every other project. -->
     <IsPackable>true</IsPackable>
     <PackageId>DogwoodSharp.CedarSharp</PackageId>
-    <!-- The release package version is supplied by the pack gate and by the
-         checked-in nuspec. The project Version stays at the qualification
-         identity so the historical probe restore graph is reproducible. -->
-    <Version>0.0.0-experimental.1</Version>
+    <!-- G3-ALIGN-01: unpublished aligned candidate; the checked-in nuspec carries
+         the same 0.1.0-experimental.1-g3align.1 version. The -g3align.1 suffix
+         marks it as a local candidate, not an approved public release. -->
+    <Version>0.1.0-experimental.1-g3align.1</Version>
     <Authors>DogwoodSharp contributors</Authors>
     <Description>Experimental CedarSharp authorization adapter for DogwoodSharp. Preview release candidate; publication requires separate owner authorization.</Description>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>

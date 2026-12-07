@@ -1,6 +1,6 @@
 {
   "fixtureVersion": 1,
-  "dogwoodRevision": "929f49e7305534ac61ef06cf8e47269c596dc851",
+  "dogwoodRevision": "0fd0c6c7c7d630b879dd90debfd8ac571c56ae47",
   "defaultPolicySchema": "namespace App {\n  entity User;\n  entity Doc;\n  entity Team;\n  action \"read\" appliesTo { principal: [User, Team], resource: [Doc], context: { count: Long } };\n  action \"write\" appliesTo { principal: [User], resource: [Doc] };\n  action \"share\" in [\"read\"] appliesTo { principal: [User], resource: [Doc] };\n}\n",
   "cases": [
     {

@@ -52,7 +52,7 @@ csSha="${CEDARSHARP_SHA256}"
 cargoLockSha="$(sha256sum native/dogwoodsharp-bridge/Cargo.lock | cut -d' ' -f1)"
 
 # Create dogwoodsharp-native.json with exact field order expected by NativeBridge
-# The Dogwood D2 bridge was built with cedarVersion 4.11.0 and rustVersion 1.99.1
+# G3-ALIGN-01: the aligned bridge is built with dogwood 1.2.1 @ 0fd0c6c7, cedarVersion 4.14.0, rustVersion 1.99.1
 cat > "$probeRuntime/dogwoodsharp-native.json" <<EOF
 {
   "manifestVersion": 1,
@@ -63,9 +63,9 @@ cat > "$probeRuntime/dogwoodsharp-native.json" <<EOF
   "target": "$target",
   "abiVersion": 1,
   "bridgeVersion": "0.1.0",
-  "dogwoodVersion": "1.1.2",
-  "dogwoodRevision": "929f49e7305534ac61ef06cf8e47269c596dc851",
-  "cedarVersion": "4.11.0",
+  "dogwoodVersion": "1.2.1",
+  "dogwoodRevision": "0fd0c6c7c7d630b879dd90debfd8ac571c56ae47",
+  "cedarVersion": "4.14.0",
   "rustVersion": "1.99.1",
   "dogwoodFeatures": [],
   "cedarFeatures": ["datetime", "decimal", "ipaddr"]

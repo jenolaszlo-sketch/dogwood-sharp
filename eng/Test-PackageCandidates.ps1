@@ -249,9 +249,9 @@ function Assert-NativeManifest(
     if ([string] $manifest.file -cne $ExpectedFile) { throw "The packaged manifest has the wrong image name for $Rid." }
     if ([string] $manifest.target -cne $nativeTargets[$Rid]) { throw "The packaged manifest has the wrong target for $Rid." }
     if ([string] $manifest.bridgeVersion -cne '0.1.0') { throw "The packaged manifest has the wrong bridgeVersion for $Rid." }
-    if ([string] $manifest.dogwoodRevision -cne '929f49e7305534ac61ef06cf8e47269c596dc851') { throw "The packaged manifest has the wrong Dogwood revision for $Rid." }
-    if ([string] $manifest.dogwoodVersion -cne '1.1.2') { throw "The packaged manifest has the wrong Dogwood version for $Rid." }
-    if ([string] $manifest.cedarVersion -cne '4.11.0') { throw "The packaged manifest has the wrong Cedar version for $Rid." }
+    if ([string] $manifest.dogwoodRevision -cne '0fd0c6c7c7d630b879dd90debfd8ac571c56ae47') { throw "The packaged manifest has the wrong Dogwood revision for $Rid." }
+    if ([string] $manifest.dogwoodVersion -cne '1.2.1') { throw "The packaged manifest has the wrong Dogwood version for $Rid." }
+    if ([string] $manifest.cedarVersion -cne '4.14.0') { throw "The packaged manifest has the wrong Cedar version for $Rid." }
     if ([string] $manifest.rustVersion -cne '1.99.1') { throw "The packaged manifest has the wrong Rust version for $Rid." }
     if (@($manifest.dogwoodFeatures).Count -ne 0) { throw "The packaged manifest has an unexpected Dogwood feature set for $Rid." }
     if ((@($manifest.cedarFeatures) -join ',') -cne 'datetime,decimal,ipaddr') { throw "The packaged manifest has an unexpected Cedar feature set for $Rid." }

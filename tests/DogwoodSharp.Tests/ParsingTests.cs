@@ -18,8 +18,9 @@ public sealed class ParsingTests
         Assert.Equal(1, manifest.GetProperty("fixtureVersion").GetInt32());
         Assert.Equal(1u, version.AbiVersion);
         Assert.Equal("0.1.0", version.BridgeVersion);
-        Assert.Equal("1.1.2", version.DogwoodVersion);
-        Assert.Equal("4.11.0", version.CedarVersion);
+        // G3-ALIGN-01: aligned pin dogwood-language 1.2.1 @ 0fd0c6c7 on Cedar 4.14.0.
+        Assert.Equal("1.2.1", version.DogwoodVersion);
+        Assert.Equal("4.14.0", version.CedarVersion);
         Assert.Equal("1.99.1", version.RustVersion);
         Assert.Equal(NativeBridge.Platform().Target, version.Target);
         Assert.Equal(manifest.GetProperty("dogwoodRevision").GetString(), version.DogwoodRevision);

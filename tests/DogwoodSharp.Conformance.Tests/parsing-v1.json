@@ -1,6 +1,6 @@
 {
   "fixtureVersion": 1,
-  "dogwoodRevision": "929f49e7305534ac61ef06cf8e47269c596dc851",
+  "dogwoodRevision": "0fd0c6c7c7d630b879dd90debfd8ac571c56ae47",
   "cases": [
     { "id": "cedar", "source": "permit(principal, action, resource);", "policyCount": 1 },
     { "id": "temporal", "source": "permit(principal, action, resource) when temporal { formerly within 1h App::Action::\"Login\"::request{} };", "policyCount": 1 },
