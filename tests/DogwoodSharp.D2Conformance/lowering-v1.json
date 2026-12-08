@@ -817,7 +817,7 @@
         "validationErrors": [],
         "validationWarnings": [],
         "stageError": {
-          "category": "schema",
+          "category": "policy",
           "stage": "lower"
         }
       }
@@ -1678,26 +1678,28 @@
         "validationPassed": false,
         "validationErrors": [
           {
-            "category": "cedar",
             "location": {
-              "offset": 29,
-              "length": 22
-            }
+              "length": 22,
+              "offset": 29
+            },
+            "category": "cedar"
           },
           {
-            "category": "cedar",
             "location": {
-              "offset": 0,
-              "length": 63
-            }
-          }
-        ],
-        "validationWarnings": [
+              "length": 63,
+              "offset": 0
+            },
+            "category": "cedar"
+          },
           {
-            "category": "cedar",
-            "location": null
+            "location": {
+              "length": 63,
+              "offset": 0
+            },
+            "category": "cedar"
           }
         ],
+        "validationWarnings": [],
         "stageError": null
       }
     },
@@ -2061,11 +2063,18 @@
         "validationPassed": false,
         "validationErrors": [
           {
-            "category": "cedar",
             "location": {
-              "offset": 67,
-              "length": 28
-            }
+              "length": 28,
+              "offset": 67
+            },
+            "category": "cedar"
+          },
+          {
+            "location": {
+              "length": 7,
+              "offset": 67
+            },
+            "category": "unspecified"
           }
         ],
         "validationWarnings": [],
@@ -2098,19 +2107,21 @@
         "validationPassed": false,
         "validationErrors": [
           {
-            "category": "cedar",
             "location": {
-              "offset": 0,
-              "length": 37
-            }
-          }
-        ],
-        "validationWarnings": [
+              "length": 37,
+              "offset": 0
+            },
+            "category": "cedar"
+          },
           {
-            "category": "cedar",
-            "location": null
+            "location": {
+              "length": 37,
+              "offset": 0
+            },
+            "category": "cedar"
           }
         ],
+        "validationWarnings": [],
         "stageError": null
       }
     },

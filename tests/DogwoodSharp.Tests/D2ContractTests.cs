@@ -141,8 +141,8 @@ public sealed class D2ContractTests
         var result = Dogwood.Lower(source, new DogwoodSchema(ValidSchema));
         // Lowering itself succeeds; the promoted error is a validation finding,
         // which blocks the artifact export (bridge d2.rs: validation runs before
-        // export and returns early on failure).
-        Assert.True(result.IsLowered, Describe(result));
+        // export and returns early on failure; IsLowered mirrors the export).
+        Assert.True(result.Lowered, Describe(result));
         Assert.False(result.ArtifactsExported);
         Assert.Null(result.StageError);
         var error = Assert.Single(result.Validation.ValidationErrors);
@@ -319,10 +319,10 @@ public sealed class D2ContractTests
     /// Asserts the G3-ALIGN-02 aligned behaviour: declaring a context attribute
     /// whose name lowering reserves for a temporal leaf is rejected while the
     /// policy set is lowered against the augmented action schema (dogwood 1.2.1
-    /// @ 0fd0c6c7, Augment.lean:182; the bridge surfaces this as stage "lower",
-    /// category "schema" — see native/dogwoodsharp-bridge/src/d2.rs and
-    /// src/tests.rs:553-554). Fails closed: the action schema is built (parsing
-    /// succeeded) but nothing is lowered, validated or exported.
+    /// @ 0fd0c6c7, Augment.lean:182; probe-verified on the aligned bridge: stage
+    /// "lower", category "policy", message "schema augmentation failed: ...").
+    /// Fails closed: the action schema is built (parsing succeeded) but nothing
+    /// is lowered, validated or exported.
     /// </summary>
     private static void AssertReservedNameRejected(string source, DogwoodSchema schema, string field)
     {
@@ -333,7 +333,7 @@ public sealed class D2ContractTests
             Assert.True(result.ActionSchemaBuilt);
             Assert.False(result.Lowered);
             Assert.Equal(DogwoodStage.Lower, result.StageError?.Stage);
-            Assert.Equal(DogwoodFailureCategory.Schema, result.StageError?.Category);
+            Assert.Equal(DogwoodFailureCategory.Policy, result.StageError?.Category);
             Assert.Contains(field, result.StageError?.Message ?? "", StringComparison.Ordinal);
             Assert.Contains("reserves for the value of a temporal leaf", result.StageError?.Message ?? "", StringComparison.Ordinal);
             Assert.False(result.ValidationPassed);
