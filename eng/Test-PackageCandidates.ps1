@@ -22,9 +22,9 @@ if (!$RepositoryRoot) {
 }
 
 $stableId = 'DogwoodSharp'
-$stableVersion = '0.1.0-g3align.1'
+$stableVersion = '0.2.0-rc.1'
 $experimentalId = 'DogwoodSharp.CedarSharp'
-$experimentalVersion = '0.1.0-experimental.1-g3align.1'
+$experimentalVersion = '0.1.0-experimental.2-rc.1'
 $tfms = @('net8.0', 'net10.0')
 # G3-ALIGN-01: the aligned candidate packages carry win-x64 and linux-x64 only;
 # no osx-arm64 asset was built for them, so the osx RID is excluded here.

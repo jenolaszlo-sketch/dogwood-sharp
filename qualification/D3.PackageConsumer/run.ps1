@@ -27,10 +27,10 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $expectedSdk = '10.0.404'
 $candidateId = 'DogwoodSharp.CedarSharp'
-$candidateVersion = '0.1.0-experimental.1'
+$candidateVersion = '0.1.0-experimental.2-rc.1'
 $stableId = 'DogwoodSharp'
-$stableVersion = '0.1.0-preview.1'
-$cedarVersion = '1.0.0'
+$stableVersion = '0.2.0-rc.1'
+$cedarVersion = '1.1.0-rc.1'
 
 $dogwoodImages = @{
     'win-x64' = 'dogwoodsharp_bridge.dll'

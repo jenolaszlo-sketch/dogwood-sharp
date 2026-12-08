@@ -202,7 +202,9 @@ function Assert-ZipPackage(
             if (@($metadata.dependencies).Count -ne 0) {
                 Refuse('Stable package has unexpected dependencies.')
             }
-            foreach ($rid in @('win-x64', 'linux-x64', 'osx-arm64')) {
+            # POLICY-STORE-PUB-01: the release packages ship win-x64 + linux-x64
+            # natives only (macOS ARM64 qualification is owner-deferred).
+            foreach ($rid in @('win-x64', 'linux-x64')) {
                 $imagePath = "runtimes/$rid/native/$($Accepted.nativeAssets.$rid.file)"
                 $manifestPath = "runtimes/$rid/native/dogwoodsharp-native.json"
                 $imageEntry = @($entries | Where-Object FullName -CEQ $imagePath)
@@ -222,10 +224,13 @@ function Assert-ZipPackage(
                 }
                 if ([string] $manifest.rid -cne $rid -or
                     [string] $manifest.file -cne $Accepted.nativeAssets.$rid.file -or
-                    [string] $manifest.cargoLockSha256 -cne 'ec9015575a33925d15033a5fff763b660427ad6ef52e762b2ff65d4dded1e2aa' -or
-                    [string] $manifest.dogwoodRevision -cne '929f49e7305534ac61ef06cf8e47269c596dc851' -or
-                    [string] $manifest.dogwoodVersion -cne '1.1.2' -or
-                    [string] $manifest.cedarVersion -cne '4.11.0' -or
+                    # POLICY-STORE-PUB-01: identities pinned to the G3-ALIGN-02
+                    # qualified aligned bridge (dogwood 1.2.1 @ 0fd0c6c7 on
+                    # cedar-policy-core =4.14.0, rust 1.99.1).
+                    [string] $manifest.cargoLockSha256 -cne '9e4f2d0b097a22ce55c94a82a7fa36e70e59b7194d0aef9c781dc1338c731e9f' -or
+                    [string] $manifest.dogwoodRevision -cne '0fd0c6c7c7d630b879dd90debfd8ac571c56ae47' -or
+                    [string] $manifest.dogwoodVersion -cne '1.2.1' -or
+                    [string] $manifest.cedarVersion -cne '4.14.0' -or
                     [string] $manifest.rustVersion -cne '1.99.1') {
                     Refuse("Packaged native manifest identity differs for $rid.")
                 }
@@ -417,7 +422,7 @@ if ([string] $report.stable.sha256 -cne [string] $stablePackage[0].sha256 -or
     [string] $report.experimental.symbolsSha256 -cne [string] $experimentalSymbols[0].sha256) {
     Refuse('Package hashes do not match the accepted verification report.')
 }
-if ([string] $report.cargoLockSha256 -cne 'ec9015575a33925d15033a5fff763b660427ad6ef52e762b2ff65d4dded1e2aa') {
+if ([string] $report.cargoLockSha256 -cne '9e4f2d0b097a22ce55c94a82a7fa36e70e59b7194d0aef9c781dc1338c731e9f') {
     Refuse('Accepted verification report lock hash is not the committed shipped lock.')
 }
 if ([string] $report.cedarSharp.sha256 -cne [string] $inventory.dependency.sha256 -or
@@ -426,7 +431,7 @@ if ([string] $report.cedarSharp.sha256 -cne [string] $inventory.dependency.sha25
     Refuse('CedarSharp dependency identity differs from the accepted verification report.')
 }
 if ([string] $cedarHashes.packageId -cne 'CedarSharp' -or
-    [string] $cedarHashes.packageVersion -cne '1.0.0' -or
+    [string] $cedarHashes.packageVersion -cne '1.1.0-rc.1' -or
     [string] $cedarHashes.packageSha256 -cne [string] $inventory.dependency.sha256 -or
     [string] $cedarHashes.entriesSha256 -cne [string] $inventory.dependency.entriesSha256 -or
     [int64] $cedarHashes.entryCount -ne [int64] $inventory.dependency.entryCount) {

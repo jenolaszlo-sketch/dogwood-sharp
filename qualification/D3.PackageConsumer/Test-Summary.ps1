@@ -10,16 +10,14 @@ $expectedCells = @(
     'Package consumer / win-x64 / net8.0',
     'Package consumer / win-x64 / net10.0',
     'Package consumer / linux-x64 / net8.0',
-    'Package consumer / linux-x64 / net10.0',
-    'Package consumer / osx-arm64 / net8.0',
-    'Package consumer / osx-arm64 / net10.0'
+    'Package consumer / linux-x64 / net10.0'
 )
 
 if ($MatrixResult -cne 'success') {
-    throw "The package-consumer matrix result is '$MatrixResult'; all six cells must succeed."
+    throw "The package-consumer matrix result is '$MatrixResult'; all four cells must succeed."
 }
 if (!$env:GITHUB_TOKEN -or !$env:GITHUB_API_URL -or !$env:GITHUB_REPOSITORY -or !$env:GITHUB_RUN_ID) {
-    throw 'GitHub Actions context is required to verify the six-cell matrix.'
+    throw 'GitHub Actions context is required to verify the four-cell matrix.'
 }
 
 $uri = "$env:GITHUB_API_URL/repos/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID/jobs?per_page=100"
@@ -50,4 +48,4 @@ foreach ($expected in $expectedCells) {
     }
 }
 
-Write-Host 'D3_PACKAGE_CONSUMER_SUMMARY=PASS CELLS=6'
+Write-Host 'D3_PACKAGE_CONSUMER_SUMMARY=PASS CELLS=4'

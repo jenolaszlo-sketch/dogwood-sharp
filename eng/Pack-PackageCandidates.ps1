@@ -23,9 +23,12 @@ if (!$RepositoryRoot) {
 
 $expectedSdk = '10.0.404'
 $stableId = 'DogwoodSharp'
-$stableVersion = '0.1.0-preview.1'
+# POLICY-STORE-PUB-01: the release versions are also the checked-in project
+# Version values since the qualified-candidate integration; the pack-time
+# identity is pinned here so the producer run is independent of project edits.
+$stableVersion = '0.2.0-rc.1'
 $experimentalId = 'DogwoodSharp.CedarSharp'
-$experimentalVersion = '0.1.0-experimental.1'
+$experimentalVersion = '0.1.0-experimental.2-rc.1'
 
 function Invoke-Dotnet([string[]] $Arguments) {
     & $DotNetPath @Arguments
@@ -163,20 +166,20 @@ try {
     if (!$nugetRoot) {
         $nugetRoot = Join-Path $HOME '.nuget/packages'
     }
-    $cedarPackage = Join-Path (Join-Path (Join-Path $nugetRoot 'cedarsharp') '1.0.0') 'cedarsharp.1.0.0.nupkg'
+    $cedarPackage = Join-Path (Join-Path (Join-Path $nugetRoot 'cedarsharp') '1.1.0-rc.1') 'cedarsharp.1.1.0-rc.1.nupkg'
     if (!(Test-Path -LiteralPath $cedarPackage -PathType Leaf)) {
-        throw "The restored CedarSharp 1.0.0 package is required but was not found: $cedarPackage"
+        throw "The restored CedarSharp 1.1.0-rc.1 package is required but was not found: $cedarPackage"
     }
-    $cedarHashManifest = Join-Path $PSScriptRoot 'CedarSharp-1.0.0.package-hashes.json'
+    $cedarHashManifest = Join-Path $PSScriptRoot 'CedarSharp-1.1.0-rc.1.package-hashes.json'
     if (!(Test-Path -LiteralPath $cedarHashManifest -PathType Leaf)) {
-        throw "The pinned CedarSharp 1.0.0 hash manifest is missing: $cedarHashManifest"
+        throw "The pinned CedarSharp 1.1.0-rc.1 hash manifest is missing: $cedarHashManifest"
     }
     $cedarForInspection = $cedarPackage
     if ($DependencyOutputPath) {
         $dependencyOutputPathFull = [System.IO.Path]::GetFullPath($DependencyOutputPath)
         New-Item -ItemType Directory -Force -Path $dependencyOutputPathFull | Out-Null
-        $copiedCedarPackage = Join-Path $dependencyOutputPathFull 'cedarsharp.1.0.0.nupkg'
-        $copiedCedarHashManifest = Join-Path $dependencyOutputPathFull 'CedarSharp-1.0.0.package-hashes.json'
+        $copiedCedarPackage = Join-Path $dependencyOutputPathFull 'cedarsharp.1.1.0-rc.1.nupkg'
+        $copiedCedarHashManifest = Join-Path $dependencyOutputPathFull 'CedarSharp-1.1.0-rc.1.package-hashes.json'
         foreach ($copied in @($copiedCedarPackage, $copiedCedarHashManifest)) {
             if (Test-Path -LiteralPath $copied) {
                 Remove-Item -LiteralPath $copied -Force
