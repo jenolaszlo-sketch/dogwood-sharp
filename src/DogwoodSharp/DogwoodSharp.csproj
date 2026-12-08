@@ -2,10 +2,10 @@
   <PropertyGroup>
     <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
     <PackageId>DogwoodSharp</PackageId>
-    <!-- G3-ALIGN-01: unpublished aligned candidate (dogwood 1.2.1 @ 0fd0c6c7 on
-         Cedar 4.14.0). The -g3align.1 suffix marks it as a local candidate, not
-         an approved public release version. -->
-    <Version>0.1.0-g3align.1</Version>
+    <!-- RELEASE-QUAL-01: proposed release candidate (D-A307): aligned engine
+         (dogwood 1.2.1 @ 0fd0c6c7 on Cedar 4.14.0). Never publish a -g3align.*
+         research suffix; RC label per owner-confirmed scheme. -->
+    <Version>0.2.0-rc.1</Version>
     <Authors>DogwoodSharp contributors</Authors>
     <Description>Dogwood policy parsing, schema validation and policy lowering for .NET using the pinned native Dogwood parser.</Description>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
