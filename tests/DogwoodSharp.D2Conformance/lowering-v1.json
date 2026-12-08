@@ -2156,14 +2156,16 @@
               "offset": 0,
               "length": 37
             }
-          }
-        ],
-        "validationWarnings": [
+          },
           {
             "category": "cedar",
-            "location": null
+            "location": {
+              "offset": 0,
+              "length": 37
+            }
           }
         ],
+        "validationWarnings": [],
         "stageError": null
       }
     },
@@ -2685,14 +2687,17 @@
         },
         "cedarSchemaText": "namespace App {\n  entity Doc;\n\n  entity Team;\n\n  entity User;\n\n  action \"read\" appliesTo {\n    principal: [User, Team],\n    resource: [Doc],\n    context: {\n      count: Long\n    }\n  };\n\n  action \"share\" in [Action::\"read\"] appliesTo {\n    principal: [User],\n    resource: [Doc],\n    context: {}\n  };\n\n  action \"write\" appliesTo {\n    principal: [User],\n    resource: [Doc],\n    context: {}\n  };\n}\n",
         "generatedContextFields": [],
-        "validationPassed": true,
-        "validationErrors": [],
-        "validationWarnings": [
+        "validationPassed": false,
+        "validationErrors": [
           {
             "category": "cedar",
-            "location": null
+            "location": {
+              "offset": 0,
+              "length": 51
+            }
           }
         ],
+        "validationWarnings": [],
         "stageError": null
       }
     }
