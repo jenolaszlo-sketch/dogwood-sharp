@@ -217,3 +217,26 @@ byte-identical to the binding CI artifacts. The live path remains fail-closed
 until the owner completes the NuGet Trusted Publishing configuration,
 `NUGET_USER`, authorization and any desired independent-review/branch-protection
 controls.
+
+---
+
+## 11. Addendum 2026-12-10 — POLICY-STORE-PUB-01 re-baseline verification
+
+Re-verified against the realigned release candidate `af7c180`:
+
+| Check | Result |
+|---|---|
+| Source CI run `48425614784` (attempt 1, push, ci.yml id 420173740, head `af7c180`) | conclusion **success**, 10/10 jobs green (win-x64, linux-x64, osx-arm64 verify; pack; candidate verification; 4 package-consumer cells; summary) |
+| Source artifact `dogwoodsharp-d3-candidates` | id `16345188330`, digest `sha256:2eb1fc20...`, 13,356,046 bytes, not expired (2027-03-09) |
+| Extracted files vs inventory | 4/4 sha256 + size match; committed byte copies under `artifacts/` |
+| Packaged native manifests | win-x64 `12274e99...`/`bedb4138...`, linux-x64 `59c65b7d...`/`cea19a4a...`; identity `0fd0c6c7`/1.2.1/4.14.0/rust 1.99.1, cargo lock `9e4f2d0b...`; **no osx-arm64 asset** (owner-deferred platform scope) |
+| CedarSharp dependency | `1.1.0-rc.1` publicly downloadable from nuget.org flat container on 2026-12-10, byte-identical to `ec69502c...` (498 entries, `ec50ad27...`); registry shows no `DogwoodSharp 0.2.0-rc.1` or `DogwoodSharp.CedarSharp 0.1.0-experimental.2-rc.1` collision |
+| Inventory | `DOGWOOD-SHARP-PUB-PREP-01-INVENTORY-2` sha256 `e1fc4e4f...`; both authorizations (-2) bound to it |
+| Workflow lock | regenerated at the re-baselined commit; blob SHAs cover publish.yml, the publication scripts, inventory, dry-run authorization and accepted evidence blobs |
+| Platform scope | 2-RID asset gates (`eng/Test-NativePackageAssets.ps1`, `eng/Test-PackageCandidates.ps1`) enforce win-x64+linux-x64 only |
+
+The live publication path is executed only under
+`OWNER-AUTHORIZATION-PUBLICATION-2` (authority `AUTH-POLICY-STORE-PUB-01-PUBLICATION`)
+in the protected `nuget-publication` environment, dependency-ordered
+(DogwoodSharp → adapter), with no version overwrite and no rebuild/repack of the
+accepted artifacts.

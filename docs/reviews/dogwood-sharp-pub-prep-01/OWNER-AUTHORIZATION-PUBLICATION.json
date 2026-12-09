@@ -1,65 +1,34 @@
 {
-  "authorizationId": "DOGWOOD-SHARP-PUB-PREP-01-PUBLICATION-1",
-  "scope": "publication",
-  "dryRunAuthorized": false,
-  "publicationAuthorized": true,
-  "inventoryId": "DOGWOOD-SHARP-PUB-PREP-01-INVENTORY-1",
-  "inventorySha256": "524819fcea620889e45e62c5645a11fec0c8a01a7062973dd8c80bd3901bf252",
-  "releaseCandidate": "58b0a3332391d85cdf19fd7b794d79516d2ecdfe",
-  "sourceRunId": 46053558029,
-  "environment": "nuget-publication",
-  "destination": "https://api.nuget.org/v3/index.json",
-  "packages": [
-    {
-      "file": "DogwoodSharp.0.1.0-preview.1.nupkg",
-      "sha256": "384e013a236bfcb9b761a92ff861f0df54b2e8a736a5f2c1fb778268307b1911"
-    },
-    {
-      "file": "DogwoodSharp.0.1.0-preview.1.snupkg",
-      "sha256": "e35ae30ef409b44402f32361dcec800a57b7499cd610e2345773d6adafbad563"
-    },
-    {
-      "file": "DogwoodSharp.CedarSharp.0.1.0-experimental.1.nupkg",
-      "sha256": "3d882e6be062ed998cf05e485b06dee4868819785e22fdf702d5050ba306daa4"
-    },
-    {
-      "file": "DogwoodSharp.CedarSharp.0.1.0-experimental.1.snupkg",
-      "sha256": "49cefe0d69af687659c60decb141c56a1773b0583784586cd3ee09e5ea1803fd"
-    }
-  ],
-  "approvedImplementation": {
-    "resumeQualificationCommit": "e1588f7fae21203d60d58799593b37350a280b3f",
-    "resumeImplementationCommit": "3ebbaf8ee2b75edab8a6fb1f144943918fb5b39c",
-    "resumeEvidenceManifestSha256": "525fc623adc87ecc6509e193431542489cabdb4cb8acff23fd66c8d88c92602f",
-    "publicationPlanSha256": "2d94a15a2c269d5847d5b9c030557f1788575c0989129ab0f257f04306e4f46b",
-    "blobs": {
-      "scripts/publication/Invoke-PublicationOperation.ps1": "caf2baa4774096447c20b0f8b4164863b0969330",
-      "scripts/publication/Resume-PublicationPlan.ps1": "7dd1d74f2e3beb527e3381604b44e5b697645ad4",
-      ".github/workflows/publish.yml": "4416d6829399388172472ec852835ecaca1b7135",
-      "scripts/publication/Reconcile-Publication.ps1": "d4650924294ac4cbb9a89607d14d6aedd30c6586"
-    }
-  },
-  "manualGateResolution": {
-    "authorized": true,
-    "authorizedBy": "jenolaszlo-sketch",
-    "authorizedAt": "2026-12-01T00:00:00Z",
-    "reason": "Resume RESUME-F02: operation 1 is publicly published, repository-signed and payload-matching; owner authorizes append-only manual-gate resolution without reupload.",
-    "operations": [
-      {
-        "order": 1,
-        "file": "DogwoodSharp.0.1.0-preview.1.nupkg",
-        "requiredObservedStatus": "published-matching"
-      },
-      {
-        "order": 4,
-        "file": "DogwoodSharp.CedarSharp.0.1.0-experimental.1.snupkg",
-        "requiredObservedStatus": "symbols-available-and-verified",
-        "authorizedAt": "2026-12-01T11:30:00Z",
-        "reason": "Owner-authorized continuation R5: both CedarSharp PDBs became publicly available and byte-identical to the accepted symbol artifact. Append-only gate resolution only; no reupload."
-      }
-    ]
-  },
-  "authorizedBy": "jenolaszlo-sketch",
-  "authorizedAt": "2026-11-30T17:07:15Z",
-  "note": "Authorizes exactly the four listed artifacts for one publication attempt. Manual-gate resolution is limited to the listed operations and is valid only after each operation's public state is independently observed in its required verified status."
+    "authorizationId":  "DOGWOOD-SHARP-PUB-PREP-01-PUBLICATION-2",
+    "scope":  "publication",
+    "dryRunAuthorized":  false,
+    "publicationAuthorized":  true,
+    "inventoryId":  "DOGWOOD-SHARP-PUB-PREP-01-INVENTORY-2",
+    "inventorySha256":  "e1fc4e4fea5f33b29783b7f7c6253aed9eae0ad683b3aee8eb5f64443df196e9",
+    "releaseCandidate":  "af7c1808bb66cf8b9db8e4c8b43e9eae0c12df7d",
+    "sourceRunId":  48425614784,
+    "environment":  "nuget-publication",
+    "destination":  "https://api.nuget.org/v3/index.json",
+    "packages":  [
+                     {
+                         "sha256":  "40e9a4a173bd7ff45638f81036f1b728a4c91124d157a5777c2f280025452e2b",
+                         "file":  "DogwoodSharp.0.2.0-rc.1.nupkg"
+                     },
+                     {
+                         "sha256":  "99037727944893d4a6faed4da072ee8aaba419226321b99b0334f9652b90b6d6",
+                         "file":  "DogwoodSharp.0.2.0-rc.1.snupkg"
+                     },
+                     {
+                         "sha256":  "07b4a1116c93d7477d5fd54b793be0beee89c8c0af612db2a4400f577c4c40e5",
+                         "file":  "DogwoodSharp.CedarSharp.0.1.0-experimental.2-rc.1.nupkg"
+                     },
+                     {
+                         "sha256":  "f75fc7009f4151b49ca3e58c4119be1298eb58b860504d727d3ce1cc8f9e424d",
+                         "file":  "DogwoodSharp.CedarSharp.0.1.0-experimental.2-rc.1.snupkg"
+                     }
+                 ],
+    "authorizedBy":  "jenolaszlo-sketch",
+    "authorizedAt":  "2026-12-10T00:00:00Z",
+    "authority":  "AUTH-POLICY-STORE-PUB-01-PUBLICATION",
+    "note":  "Authorizes exactly the four listed artifacts for one publication attempt in the protected nuget-publication environment, under owner authorization AUTH-POLICY-STORE-PUB-01-PUBLICATION (POLICY-STORE-PUB-01). Dependency-ordered: DogwoodSharp 0.2.0-rc.1 before DogwoodSharp.CedarSharp 0.1.0-experimental.2-rc.1; CedarSharp 1.1.0-rc.1 is already publicly available on nuget.org (sha256 ec69502c...). win-x64 + linux-x64 natives only. No version overwrite, no rebuild/repack/re-sign, no force-push."
 }

@@ -1,7 +1,7 @@
 {
   "packageId": "CedarSharp",
-  "packageVersion": "1.0.0",
-  "packageSha256": "99cc3659e750f3d5187d7b8c35e84359811a7af1247b3673d893eafc679bf835",
-  "entryCount": 741,
-  "entriesSha256": "2bfb631cf3acbea3fe807983518660d717e4fc43794cea2d5e0ceeea78cd1482"
+  "packageVersion": "1.1.0-rc.1",
+  "packageSha256": "ec69502cb6ecb815ce67f4928d27f920ac783d2c19870748ca0147fb021432db",
+  "entryCount": 498,
+  "entriesSha256": "ec50ad2725e76ddc0725a5325f40b3f60a43c9442e65125c14cb625b638c60a8"
 }

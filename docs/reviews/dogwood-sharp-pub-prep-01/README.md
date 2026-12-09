@@ -262,3 +262,29 @@ owner-side NuGet configuration is complete.
 `manifest.sha256` covers the files in this review directory except the manifest
 itself, using committed Git blob bytes. The manifest is generated after the
 record is committed and verified against `HEAD`.
+
+---
+
+## 9. Addendum 2026-12-10 — POLICY-STORE-PUB-01 re-baseline (INVENTORY-2)
+
+Under commission `POLICY-STORE-PUB-01` (owner authorizations
+`AUTH-POLICY-STORE-PUB-01-INTEGRATION`, `AUTH-POLICY-STORE-PUB-01-PUBLICATION`,
+`AUTH-POLICY-STORE-PUB-01-PUBLIC-VERIFICATION`) this record was re-baselined
+to the realigned release candidate. The historical INVENTORY-1 record above is
+preserved unchanged; the new binding is:
+
+| Object | Identity |
+|---|---|
+| Release candidate | `af7c1808bb66cf8b9db8e4c8b43e9eae0c12df7d` / tree `a56fafaa41d8040bda5d30dccaa286b39a2c53f8` |
+| Source CI run | `48425614784`, attempt 1, event `push`, conclusion `success`, workflow `.github/workflows/ci.yml` id `420173740`; **10/10 jobs green** (3 verify cells, pack, verify-candidates, 4 package-consumer cells, consumer summary) |
+| Source artifact | `dogwoodsharp-d3-candidates`, id `16345188330`, digest `sha256:2eb1fc20...`, 13,356,046 bytes, expires 2027-03-09 |
+| Inventory | `DOGWOOD-SHARP-PUB-PREP-01-INVENTORY-2`, sha256 `e1fc4e4fea5f33b29783b7f7c6253aed9eae0ad683b3aee8eb5f64443df196e9` |
+| Authorizations | `OWNER-AUTHORIZATION-DRY-RUN-2` / `OWNER-AUTHORIZATION-PUBLICATION-2`, both bound to the INVENTORY-2 sha256; publication authorization cites `AUTH-POLICY-STORE-PUB-01-PUBLICATION` |
+| Packages | `DogwoodSharp 0.2.0-rc.1` (+snupkg), `DogwoodSharp.CedarSharp 0.1.0-experimental.2-rc.1` (+snupkg); exact hashes in `publication-inventory.json` and `artifacts/` |
+| Dependency | `CedarSharp 1.1.0-rc.1`, nupkg sha256 `ec69502cb6ecb815ce67f4928d27f920ac783d2c19870748ca0147fb021432db` (498 entries), **already published and publicly downloadable on nuget.org** (verified 2026-12-10); not a publication artifact |
+| Platform scope | win-x64 + linux-x64 natives only; no osx-arm64 asset is built, packed or authorized (macOS ARM64 owner-deferred) |
+
+The source run produced the candidates at the G3-ALIGN-02 aligned identity
+(dogwood 1.2.1 @ `0fd0c6c7`, cedar-policy-core `=4.14.0`, rust 1.99.1, cargo
+lock sha256 `9e4f2d0b...`); the packaged native manifests match the accepted
+inventory per RID. No artifact was rebuilt, repacked, modified or re-signed.
