@@ -1,16 +1,16 @@
 {
     "schemaVersion":  1,
-    "approvedAtCommit":  "b9f005d08a0e2efbcb696fe9c11364994fa2e330",
+    "approvedAtCommit":  "d7222c38f6b2c4c297d48537de0f4fa5203eb6dd",
     "workflowPath":  ".github/workflows/publish.yml",
     "stateModel":  "DOGWOOD-SHARP-PUB-REMED-01-v1",
     "files":  [
                   {
                       "path":  ".github/workflows/publish.yml",
-                      "blobSha":  "5dde441fe0fc4e1de7be219ee4cace62a3230f80"
+                      "blobSha":  "d73dca9432d68a8564baa850965ae7f5141bccab"
                   },
                   {
                       "path":  "scripts/publication/Test-PublicationPlan.ps1",
-                      "blobSha":  "c16c828fa3c5e0c1819010260204ebb60cd42b4d"
+                      "blobSha":  "dc30644a75b7339e7dcb2c9447d8f088d0292765"
                   },
                   {
                       "path":  "scripts/publication/Test-PublicationControls.ps1",
@@ -58,23 +58,23 @@
                   },
                   {
                       "path":  "docs/reviews/dogwood-sharp-pub-prep-01/publication-inventory.json",
-                      "blobSha":  "eb2d1f0945bfe1b45ab0344a4d56fa4d08b750b8"
+                      "blobSha":  "3a165b0c35ac341dcf661b6c7c5ae02dd82cf277"
                   },
                   {
                       "path":  "docs/reviews/dogwood-sharp-pub-prep-01/OWNER-AUTHORIZATION-DRY-RUN.json",
-                      "blobSha":  "81e149a5d907122a75334af5960d063aeeb7f5d4"
+                      "blobSha":  "bf10bb47e6d925ce6220a6f33690dc44a08c0b7b"
                   },
                   {
                       "path":  "docs/reviews/dogwood-sharp-pub-prep-01/evidence/accepted-verification-report.json",
-                      "blobSha":  "6157d05acfec8a5b9f81a7475cb66accbf8c5b29"
+                      "blobSha":  "275b0d002e9080510a0cbde440c624069e804915"
                   },
                   {
                       "path":  "docs/reviews/dogwood-sharp-pub-prep-01/evidence/accepted-package-inventory.json",
-                      "blobSha":  "1bf067cdc77eb97f05e09c94d05cb66033b404b1"
+                      "blobSha":  "e1482ccaf7c5250088e3e37b8a6f81ec352634a7"
                   },
                   {
                       "path":  "docs/reviews/dogwood-sharp-pub-prep-01/evidence/cedarsharp-package-hashes.json",
-                      "blobSha":  "88215a0722ff87b9c480bc599ba0a576889f7dec"
+                      "blobSha":  "da197fb254a5fe810becfdd600b74091eb2b46a2"
                   },
                   {
                       "path":  "scripts/publication/Resume-PublicationPlan.ps1",
