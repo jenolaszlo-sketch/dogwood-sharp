@@ -309,28 +309,46 @@ fn locating(offset: usize, length: usize, parsed_source: &str, source: &str) -> 
 fn finding(error: &ValidationError, source: &str) -> Finding {
     let (category, location) = match error {
         ValidationError::Cedar { span, src, .. } => {
-            ("cedar", locating(span.offset(), span.len(), src, source))
+            ("cedar".to_string(), locating(span.offset(), span.len(), src, source))
         }
         ValidationError::Extension {
             code, span, src, ..
-        } => (*code, locating(span.offset(), span.len(), src, source)),
-        _ => ("other", None),
+        } => (
+            // The R1 boundary names a fixed set of validation categories
+            // (DogwoodSharp `PolicyValidationCategory`: cedar/temporal/provider);
+            // extension dialects it does not name map to `unspecified`, exactly
+            // as the wrapper's documented mapping does.
+            boundary_category(code).to_string(),
+            locating(span.offset(), span.len(), src, source),
+        ),
+        _ => ("unspecified".to_string(), None),
     };
     Finding {
-        category: category.to_string(),
+        category,
         location,
     }
 }
 
 fn finding_warning(warning: &ValidationWarning) -> Finding {
     let category = match warning {
-        ValidationWarning::Cedar(_) => "cedar",
-        ValidationWarning::Extension { code, .. } => *code,
-        _ => "other",
+        ValidationWarning::Cedar(_) => "cedar".to_string(),
+        ValidationWarning::Extension { code, .. } => boundary_category(code).to_string(),
+        _ => "unspecified".to_string(),
     };
     Finding {
-        category: category.to_string(),
+        category,
         location: None,
+    }
+}
+
+/// Mirror the wrapper's documented validation-category mapping: extension
+/// dialects the R1 boundary does not name are reported as `unspecified`.
+fn boundary_category(code: &str) -> &'static str {
+    match code {
+        "cedar" => "cedar",
+        "temporal" => "temporal",
+        "provider" => "provider",
+        _ => "unspecified",
     }
 }
 

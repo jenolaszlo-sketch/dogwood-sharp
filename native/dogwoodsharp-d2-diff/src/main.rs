@@ -362,9 +362,11 @@ fn compare(
         };
         let value = match key.as_str() {
             "stageError" if !value.is_null() => project_stage(value),
-            "parseDiagnostics" | "validationErrors" | "validationWarnings" => {
-                project_findings(value)
-            }
+            "parseDiagnostics" => project_findings(value),
+            // Validation findings carry the wrapper's documented boundary
+            // category mapping (PolicyValidationCategory); parse diagnostics
+            // relay their own syntax/macro categories unchanged.
+            "validationErrors" | "validationWarnings" => project_validated_findings(value),
             "cedarSchemaJson" if exported => project_schema(value),
             _ => value.clone(),
         };
@@ -399,6 +401,42 @@ fn project_findings(value: &Value) -> Value {
             })
             .collect(),
     )
+}
+
+/// Validation findings carry the wrapper's documented boundary category
+/// mapping (`PolicyValidationCategory`): extension dialects the R1 boundary
+/// does not name are reported as `unspecified`.
+fn project_validated_findings(value: &Value) -> Value {
+    let entries = match value.as_array() {
+        Some(entries) => entries,
+        None => return Value::Null,
+    };
+    Value::Array(
+        entries
+            .iter()
+            .map(|entry| {
+                let category = match entry.get("category").and_then(|c| c.as_str()) {
+                    Some(code) => serde_json::Value::String(boundary_category(code).to_string()),
+                    None => Value::Null,
+                };
+                serde_json::json!({
+                    "category": category,
+                    "location": entry.get("location").cloned().unwrap_or(Value::Null),
+                })
+            })
+            .collect(),
+    )
+}
+
+/// Boundary projection of validation-finding categories; see
+/// `oracle::boundary_category` and the wrapper's documented mapping.
+fn boundary_category(code: &str) -> &'static str {
+    match code {
+        "cedar" => "cedar",
+        "temporal" => "temporal",
+        "provider" => "provider",
+        _ => "unspecified",
+    }
 }
 
 /// Reduce a reply's rules array to the structural facts the pins record.
