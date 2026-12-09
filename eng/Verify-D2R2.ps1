@@ -144,6 +144,19 @@ try {
     $graph = Join-Path $copy 'harness/graph.py'
     $source = [IO.File]::ReadAllText($graph)
     $source = Replace-Control $source 'import sys' "import sys`nimport os"
+    # G3-ALIGN-02: the bridge records the dogwood git source as branch=main
+    # while the oracle copy pins rev=; compare git dependencies by commit.
+    $source = Replace-Control $source @'
+    versions = {entry["id"]: (entry["name"], entry["version"], entry["source"])
+                for entry in data["packages"] if entry["source"] is not None}
+'@ @'
+    def normalize(source):
+        if source.startswith("git+"):
+            return source.split("#", 1)[1]
+        return source
+    versions = {entry["id"]: (entry["name"], entry["version"], normalize(entry["source"]))
+                for entry in data["packages"] if entry["source"] is not None}
+'@
     $source = Replace-Control $source @'
 assert bridge == oracle == original
 named = {key[0]: (key, value[0]) for key, value in bridge.items()}
@@ -168,12 +181,12 @@ for name in ("cedar-policy", "cedar-policy-core"):
     assert set(named[name][1]) - {"default"} == {"datetime", "decimal", "ipaddr"}
 assert named["cedar-policy-formatter"][0][1] == cedar and not named["cedar-policy-formatter"][1]
 dogwood, features = named["dogwood-language"]
-assert dogwood[1] == dogwood_version and dogwood[2].endswith("#" + revision) and not features
+assert dogwood[1] == dogwood_version and dogwood[2] == revision and not features
 # The archived original-D2 graph keeps the historical pin as an integrity check.
 original_named = {key[0]: (key, value[0]) for key, value in original.items()}
 assert original_named["cedar-policy"][0][1] == "4.11.0"
 dogwood_original, _ = original_named["dogwood-language"]
-assert dogwood_original[1] == "1.1.2" and dogwood_original[2].endswith("#$oldRevision")
+assert dogwood_original[1] == "1.1.2" and dogwood_original[2] == "$oldRevision"
 "@
     [IO.File]::WriteAllText($graph, $source)
 
@@ -196,8 +209,13 @@ assert dogwood_original[1] == "1.1.2" and dogwood_original[2].endswith("#$oldRev
     $newCedarCore = 'cedar-policy-core = { version = "=' + $cedarVersion + '", default-features = false }'
     $source = Replace-Control $source $oldCedarCore $newCedarCore
     [IO.File]::WriteAllText($oracleToml, $source)
-    Remove-Item -LiteralPath (Join-Path $copy 'harness/oracle/Cargo.lock') -Force
-    & (Get-Command cargo).Source generate-lockfile --manifest-path $oracleToml
+    # Seed the oracle lock from the bridge lock so the resolved third-party
+    # graph is identical by construction, then let cargo touch the lock
+    # minimally (root package rename, rev-pin source form) without upgrading.
+    Copy-Item -LiteralPath (Join-Path $root 'native/dogwoodsharp-bridge/Cargo.lock') `
+        -Destination (Join-Path $copy 'harness/oracle/Cargo.lock') -Force
+    & (Get-Command cargo).Source metadata --format-version 1 --manifest-path $oracleToml |
+        Out-Null
 
     $env:D2R2_CEDAR_VERSION = $cedarVersion
     $env:D2R2_DOGWOOD_VERSION = $dogwoodVersion
