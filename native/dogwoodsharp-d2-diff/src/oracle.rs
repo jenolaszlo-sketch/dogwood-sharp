@@ -308,9 +308,10 @@ fn locating(offset: usize, length: usize, parsed_source: &str, source: &str) -> 
 
 fn finding(error: &ValidationError, source: &str) -> Finding {
     let (category, location) = match error {
-        ValidationError::Cedar { span, src, .. } => {
-            ("cedar".to_string(), locating(span.offset(), span.len(), src, source))
-        }
+        ValidationError::Cedar { span, src, .. } => (
+            "cedar".to_string(),
+            locating(span.offset(), span.len(), src, source),
+        ),
         ValidationError::Extension {
             code, span, src, ..
         } => (
@@ -323,10 +324,7 @@ fn finding(error: &ValidationError, source: &str) -> Finding {
         ),
         _ => ("unspecified".to_string(), None),
     };
-    Finding {
-        category,
-        location,
-    }
+    Finding { category, location }
 }
 
 fn finding_warning(warning: &ValidationWarning) -> Finding {
