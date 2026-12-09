@@ -86,6 +86,103 @@ try {
     $source = Replace-Control $source $d1Members $d2Members
     [IO.File]::WriteAllText($managed, $source)
 
+    # G3-ALIGN-02/ECR-04: the producer pin moved to dogwood-language 1.2.1 @
+    # 0fd0c6c7 (Cedar exactly 4.14.0). The preserved D1 harness hardcodes the
+    # original 929f49e7 / 1.1.2 / 4.11.0 identity in every copy site; repoint
+    # them at the aligned identity recorded in the built native manifest, and
+    # regenerate the oracle lockfile so the differential compares the same
+    # upstream revision as the production bridge.
+    $manifest = Get-Content -Raw -LiteralPath (
+        Join-Path $root "artifacts/native/runtimes/$RuntimeIdentifier/native/dogwoodsharp-native.json") |
+        ConvertFrom-Json
+    $oldRevision = '929f49e7305534ac61ef06cf8e47269c596dc851'
+    $revision = $manifest.dogwoodRevision
+    $dogwoodVersion = $manifest.dogwoodVersion
+    $cedarVersion = $manifest.cedarVersion
+    if ($revision -eq $oldRevision) { throw 'The aligned pin is not recorded in the built manifest.' }
+
+    function Replace-InCopy([string] $RelativePath, [string[]] $Originals, [string[]] $Adapteds) {
+        $file = Join-Path $copy $RelativePath
+        $text = [IO.File]::ReadAllText($file)
+        for ($i = 0; $i -lt $Originals.Count; $i++) {
+            $text = Replace-Control $text $Originals[$i] $Adapteds[$i]
+        }
+        [IO.File]::WriteAllText($file, $text)
+    }
+
+    Replace-InCopy 'run-all.ps1' @(
+        "dogwoodRevision = '$oldRevision'"
+        "dogwoodVersion = '1.1.2'"
+        "cedarVersion = '4.11.0'"
+    ) @(
+        "dogwoodRevision = '$revision'"
+        "dogwoodVersion = '$dogwoodVersion'"
+        "cedarVersion = '$cedarVersion'"
+    )
+    Replace-InCopy 'managed/Program.cs' @(
+        'private const string DogwoodRevision = "' + $oldRevision + '";'
+        '["dogwoodVersion"] = "1.1.2",'
+        '["cedarVersion"] = "4.11.0",'
+        '"1.1.2", "4.11.0", "1.99.1", target);'
+    ) @(
+        'private const string DogwoodRevision = "' + $revision + '";'
+        '["dogwoodVersion"] = "' + $dogwoodVersion + '",'
+        '["cedarVersion"] = "' + $cedarVersion + '",'
+        '"' + $dogwoodVersion + '", "' + $cedarVersion + '", "1.99.1", target);'
+    )
+    Replace-InCopy 'native/abi_probe.c' @(
+        '"\"dogwoodRevision\":\"' + $oldRevision + '\""'
+        '"\"dogwoodVersion\":\"1.1.2\""'
+        '"\"cedarVersion\":\"4.11.0\""'
+    ) @(
+        '"\"dogwoodRevision\":\"' + $revision + '\""'
+        '"\"dogwoodVersion\":\"' + $dogwoodVersion + '\""'
+        '"\"cedarVersion\":\"' + $cedarVersion + '\""'
+    )
+    Replace-InCopy 'native/fake_bridge.c' @(
+        'const char *revision = "' + $oldRevision + '";'
+        'const char *dogwood = "1.1.2";'
+        'const char *cedar = "4.11.0";'
+        '"\"dogwoodRevision\":\"' + $oldRevision + '\","'
+        '"\"dogwoodVersion\":\"1.1.2\","'
+        '"\"cedarVersion\":\"4.11.0\","'
+    ) @(
+        'const char *revision = "' + $revision + '";'
+        'const char *dogwood = "' + $dogwoodVersion + '";'
+        'const char *cedar = "' + $cedarVersion + '";'
+        '"\"dogwoodRevision\":\"' + $revision + '\","'
+        '"\"dogwoodVersion\":\"' + $dogwoodVersion + '\","'
+        '"\"cedarVersion\":\"' + $cedarVersion + '\","'
+    )
+    Replace-InCopy 'differential.py' @(
+        '"dogwoodRevision": "' + $oldRevision + '",'
+        '"dogwoodVersion": "1.1.2",'
+        '"cedarVersion": "4.11.0",'
+    ) @(
+        '"dogwoodRevision": "' + $revision + '",'
+        '"dogwoodVersion": "' + $dogwoodVersion + '",'
+        '"cedarVersion": "' + $cedarVersion + '",'
+    )
+    Replace-InCopy 'oracle/src/main.rs' @(
+        'dogwood_revision: "' + $oldRevision + '",'
+    ) @(
+        'dogwood_revision: "' + $revision + '",'
+    )
+    Replace-InCopy 'oracle/Cargo.toml' @(
+        'rev = "' + $oldRevision + '"'
+    ) @(
+        'rev = "' + $revision + '"'
+    )
+    Replace-InCopy 'aot/Program.cs' @(
+        'private const string Revision = "' + $oldRevision + '";'
+        '"1.1.2", "4.11.0", "1.99.1", target),'
+    ) @(
+        'private const string Revision = "' + $revision + '";'
+        '"' + $dogwoodVersion + '", "' + $cedarVersion + '", "1.99.1", target),'
+    )
+    Remove-Item -LiteralPath (Join-Path $copy 'oracle/Cargo.lock') -Force
+    & (Get-Command cargo).Source generate-lockfile --manifest-path (Join-Path $copy 'oracle/Cargo.toml')
+
     $options = @{
         RuntimeIdentifier = $RuntimeIdentifier
         AssetsRoot = Join-Path $root 'artifacts/native'
