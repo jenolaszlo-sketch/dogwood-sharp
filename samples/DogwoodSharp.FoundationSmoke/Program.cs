@@ -35,11 +35,17 @@ var collision = Dogwood.Lower(temporal, temporalSchema with
     PolicySchema = temporalSchema.PolicySchema.Replace("count: Long } }",
         "count: Long }, smoke_0__temporal_0: Bool }", StringComparison.Ordinal)
 });
+// G3-ALIGN-02 / ECR-04: dogwood-language 1.2.1 @ 0fd0c6c7 rejects a declared
+// context attribute whose name lowering reserves for a temporal leaf at
+// schema-augmentation time, so the collision surfaces as a lowering stage
+// error and no collision-check result is produced (Collision stays null).
 if (!validated.IsValid || !lowered.IsLowered || !rejected.Parsed || !rejected.Lowered ||
     rejected.Validation.IsValid || rejected.Validation.ValidationErrors.IsEmpty ||
     rejected.ArtifactsExported || rejected.CedarPolicyText.Length != 0 || rejected.CedarSchemaJson.Length != 0 ||
     !validTemporal.ArtifactsExported || validTemporal.SelfContainedCedar ||
-    collision.ArtifactsExported || collision.Validation.Collision?.Field != "smoke_0__temporal_0" ||
+    collision.ArtifactsExported || collision.StageError is null ||
+    !collision.StageError.Message.Contains("reserves for the value of a temporal leaf", StringComparison.Ordinal) ||
+    collision.Validation.Collision is not null ||
     collision.CedarSchemaJson.Length != 0 ||
     unusable.IsLowered || unusable.StageError is null || !string.IsNullOrEmpty(unusable.CedarPolicyText) ||
     lowered.Rules.IsEmpty || lowered.Rules[0].RuleIndex != 0 || string.IsNullOrEmpty(lowered.CedarPolicyText) ||
