@@ -2,8 +2,8 @@
 
 This disposable consumer is intentionally outside `DogwoodSharp.slnx`. Its only
 package reference is the exact range
-`DogwoodSharp.CedarSharp [0.1.0-experimental.1]`; the stable
-`DogwoodSharp 0.1.0-preview.1` and `CedarSharp 1.0.0` packages are resolved
+`DogwoodSharp.CedarSharp [0.1.0-experimental.2-rc.1]`; the stable
+`DogwoodSharp 0.2.0-rc.1` and `CedarSharp 1.1.0-rc.1` packages are resolved
 transitively.
 
 The consumer targets `net8.0` and `net10.0`, enables full trimming and
