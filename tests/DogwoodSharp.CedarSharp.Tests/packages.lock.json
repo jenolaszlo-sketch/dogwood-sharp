@@ -93,15 +93,15 @@
       "dogwoodsharp.cedarsharp": {
         "type": "Project",
         "dependencies": {
-          "CedarSharp": "[1.0.0, )",
-          "DogwoodSharp": "[0.0.0-discovery.1, )"
+          "CedarSharp": "[1.1.0-rc.1, )",
+          "DogwoodSharp": "[0.2.0-rc.1, )"
         }
       },
       "CedarSharp": {
         "type": "CentralTransitive",
-        "requested": "[1.0.0, )",
-        "resolved": "1.0.0",
-        "contentHash": "2rdCVwBGprjrjciTJIA4MYyAMeZJI3W/T/CdqdmlXlut+U1GU9SgJoB7YD6FVtIus3hmXes7jclWl7t9C1bTsg=="
+        "requested": "[1.1.0-rc.1, )",
+        "resolved": "1.1.0-rc.1",
+        "contentHash": "eS0r6l6jSiB88rw5Pl5Hzu1PY7Puu3GIxyb22jk3KF77y5L33e6IT2bORYTxj/WScRKXAbpIGAHXBp5ItqKJAA=="
       }
     },
     "net8.0": {
@@ -196,15 +196,15 @@
       "dogwoodsharp.cedarsharp": {
         "type": "Project",
         "dependencies": {
-          "CedarSharp": "[1.0.0, )",
-          "DogwoodSharp": "[0.0.0-discovery.1, )"
+          "CedarSharp": "[1.1.0-rc.1, )",
+          "DogwoodSharp": "[0.2.0-rc.1, )"
         }
       },
       "CedarSharp": {
         "type": "CentralTransitive",
-        "requested": "[1.0.0, )",
-        "resolved": "1.0.0",
-        "contentHash": "2rdCVwBGprjrjciTJIA4MYyAMeZJI3W/T/CdqdmlXlut+U1GU9SgJoB7YD6FVtIus3hmXes7jclWl7t9C1bTsg=="
+        "requested": "[1.1.0-rc.1, )",
+        "resolved": "1.1.0-rc.1",
+        "contentHash": "eS0r6l6jSiB88rw5Pl5Hzu1PY7Puu3GIxyb22jk3KF77y5L33e6IT2bORYTxj/WScRKXAbpIGAHXBp5ItqKJAA=="
       }
     }
   }
