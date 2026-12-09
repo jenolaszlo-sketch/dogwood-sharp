@@ -4,9 +4,9 @@
     "net10.0": {
       "CedarSharp": {
         "type": "Direct",
-        "requested": "[1.0.0, )",
-        "resolved": "1.0.0",
-        "contentHash": "2rdCVwBGprjrjciTJIA4MYyAMeZJI3W/T/CdqdmlXlut+U1GU9SgJoB7YD6FVtIus3hmXes7jclWl7t9C1bTsg=="
+        "requested": "[1.1.0-rc.1, )",
+        "resolved": "1.1.0-rc.1",
+        "contentHash": "eS0r6l6jSiB88rw5Pl5Hzu1PY7Puu3GIxyb22jk3KF77y5L33e6IT2bORYTxj/WScRKXAbpIGAHXBp5ItqKJAA=="
       },
       "Microsoft.NET.ILLink.Tasks": {
         "type": "Direct",
@@ -21,9 +21,9 @@
     "net8.0": {
       "CedarSharp": {
         "type": "Direct",
-        "requested": "[1.0.0, )",
-        "resolved": "1.0.0",
-        "contentHash": "2rdCVwBGprjrjciTJIA4MYyAMeZJI3W/T/CdqdmlXlut+U1GU9SgJoB7YD6FVtIus3hmXes7jclWl7t9C1bTsg=="
+        "requested": "[1.1.0-rc.1, )",
+        "resolved": "1.1.0-rc.1",
+        "contentHash": "eS0r6l6jSiB88rw5Pl5Hzu1PY7Puu3GIxyb22jk3KF77y5L33e6IT2bORYTxj/WScRKXAbpIGAHXBp5ItqKJAA=="
       },
       "Microsoft.NET.ILLink.Tasks": {
         "type": "Direct",
