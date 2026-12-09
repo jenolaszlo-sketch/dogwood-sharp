@@ -27,7 +27,7 @@ use serde_json::Value;
 use oracle::{Case, Expect, Manifest};
 
 const FIXTURE_VERSION: u32 = 1;
-const DOGWOOD_REVISION: &str = "929f49e7305534ac61ef06cf8e47269c596dc851";
+const DOGWOOD_REVISION: &str = "0fd0c6c7c7d630b879dd90debfd8ac571c56ae47";
 const OPERATION_VALIDATE: u32 = 2;
 const OPERATION_LOWER: u32 = 3;
 /// The D3 export operation. Same request, same pipeline, its own reply shape.

@@ -774,51 +774,16 @@
         "ruleCount": 0,
         "selfContainedCedar": false,
         "rules": [],
-        "cedarPolicyText": "permit(principal, action == App::Action::\"read\", resource) when { context.policy_0__temporal_0 };",
-        "cedarSchemaJson": {
-          "App": {
-            "entityTypes": {
-              "Doc": {},
-              "Team": {},
-              "User": {}
-            },
-            "actions": {
-              "read": {
-                "appliesTo": {
-                  "resourceTypes": [
-                    "Doc"
-                  ],
-                  "principalTypes": [
-                    "User",
-                    "Team"
-                  ],
-                  "context": {
-                    "type": "Record",
-                    "attributes": {
-                      "count": {
-                        "type": "EntityOrCommon",
-                        "name": "Long"
-                      },
-                      "policy_0__temporal_0": {
-                        "type": "Boolean"
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "cedarSchemaText": "namespace App {\n  entity Doc;\n\n  entity Team;\n\n  entity User;\n\n  action \"read\" appliesTo {\n    principal: [User, Team],\n    resource: [Doc],\n    context: {\n      count: Long,\n      policy_0__temporal_0: __cedar::Bool\n    }\n  };\n}\n",
-        "generatedContextFields": [
-          "policy_0__temporal_0"
-        ],
+        "cedarPolicyText": "",
+        "cedarSchemaJson": null,
+        "cedarSchemaText": "",
+        "generatedContextFields": [],
         "validationPassed": false,
         "validationErrors": [],
         "validationWarnings": [],
         "stageError": {
-          "category": "policy",
-          "stage": "lower"
+          "stage": "lower",
+          "category": "policy"
         }
       }
     },
@@ -1678,25 +1643,25 @@
         "validationPassed": false,
         "validationErrors": [
           {
+            "category": "cedar",
             "location": {
-              "length": 22,
-              "offset": 29
-            },
-            "category": "cedar"
+              "offset": 29,
+              "length": 22
+            }
           },
           {
+            "category": "cedar",
             "location": {
-              "length": 63,
-              "offset": 0
-            },
-            "category": "cedar"
+              "offset": 0,
+              "length": 63
+            }
           },
           {
+            "category": "cedar",
             "location": {
-              "length": 63,
-              "offset": 0
-            },
-            "category": "cedar"
+              "offset": 0,
+              "length": 63
+            }
           }
         ],
         "validationWarnings": [],
@@ -2063,18 +2028,18 @@
         "validationPassed": false,
         "validationErrors": [
           {
+            "category": "cedar",
             "location": {
-              "length": 28,
-              "offset": 67
-            },
-            "category": "cedar"
+              "offset": 67,
+              "length": 28
+            }
           },
           {
+            "category": "context",
             "location": {
-              "length": 7,
-              "offset": 67
-            },
-            "category": "unspecified"
+              "offset": 67,
+              "length": 7
+            }
           }
         ],
         "validationWarnings": [],
@@ -2107,18 +2072,18 @@
         "validationPassed": false,
         "validationErrors": [
           {
+            "category": "cedar",
             "location": {
-              "length": 37,
-              "offset": 0
-            },
-            "category": "cedar"
+              "offset": 0,
+              "length": 37
+            }
           },
           {
+            "category": "cedar",
             "location": {
-              "length": 37,
-              "offset": 0
-            },
-            "category": "cedar"
+              "offset": 0,
+              "length": 37
+            }
           }
         ],
         "validationWarnings": [],
@@ -2258,7 +2223,7 @@
           {
             "category": "macro",
             "location": {
-              "offset": 0,
+              "offset": 21,
               "length": 8
             }
           }
