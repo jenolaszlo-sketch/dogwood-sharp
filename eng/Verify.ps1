@@ -64,7 +64,13 @@ try {
         New-Item -ItemType Directory -Force -Path $destination | Out-Null
         Copy-Item -LiteralPath "artifacts/test-assets/$binary" -Destination $destination
         dotnet test $tests -c Release -f $framework --no-build --logger "trx;LogFileName=$framework.trx" --results-directory artifacts/test-results
-        dotnet test $d3tests -c Release -f $framework --no-build --logger "trx;LogFileName=d3-$framework.trx" --results-directory artifacts/test-results
+        if ($RuntimeIdentifier -ne 'osx-arm64') {
+            # POLICY-STORE-PUB-01 platform contract: CedarSharp 1.1.0-rc.1 ships
+            # win-x64 + linux-x64 natives only (macOS ARM64 owner-deferred), so
+            # the CedarSharp adapter suite cannot load a Cedar native on osx.
+            # win-x64 and linux-x64 cells run it in full.
+            dotnet test $d3tests -c Release -f $framework --no-build --logger "trx;LogFileName=d3-$framework.trx" --results-directory artifacts/test-results
+        }
         dotnet run --project $smoke -c Release -f $framework --no-build
 
         if (!$SkipAot) {
