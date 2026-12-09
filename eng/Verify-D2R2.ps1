@@ -126,7 +126,88 @@ try {
     if ($ownershipFailures.Count) {
 '@
     Set-Content -LiteralPath $runner -Value $source -Encoding utf8NoBOM -NoNewline
-    & "./$runner" -RuntimeIdentifier $RuntimeIdentifier -UseExistingProducerAssets
+
+    # G3-ALIGN-02/ECR-04: the producer pin moved to dogwood-language 1.2.1 @
+    # 0fd0c6c7 (Cedar exactly 4.14.0). Repoint the disposable copy's graph
+    # assertions, managed identity check, and oracle at the aligned identity
+    # recorded in the built native manifest; the archived original-D2 graph
+    # keeps the historical 929f49e7 / 1.1.2 / 4.11.0 pin as an integrity check.
+    $manifest = Get-Content -Raw -LiteralPath (
+        Join-Path $root "artifacts/native/runtimes/$RuntimeIdentifier/native/dogwoodsharp-native.json") |
+        ConvertFrom-Json
+    $oldRevision = '929f49e7305534ac61ef06cf8e47269c596dc851'
+    $revision = $manifest.dogwoodRevision
+    $dogwoodVersion = $manifest.dogwoodVersion
+    $cedarVersion = $manifest.cedarVersion
+    if ($revision -eq $oldRevision) { throw 'The aligned pin is not recorded in the built manifest.' }
+
+    $graph = Join-Path $copy 'harness/graph.py'
+    $source = [IO.File]::ReadAllText($graph)
+    $source = Replace-Control $source 'import sys' "import sys`nimport os"
+    $source = Replace-Control $source @'
+assert bridge == oracle == original
+named = {key[0]: (key, value[0]) for key, value in bridge.items()}
+for name in ("cedar-policy", "cedar-policy-core", "cedar-policy-formatter", "dogwood-language"):
+    assert sum(key[0] == name for key in bridge) == 1
+for name in ("cedar-policy", "cedar-policy-core"):
+    assert named[name][0][1] == "4.11.0"
+    assert set(named[name][1]) - {"default"} == {"datetime", "decimal", "ipaddr"}
+assert named["cedar-policy-formatter"][0][1] == "4.11.0" and not named["cedar-policy-formatter"][1]
+dogwood, features = named["dogwood-language"]
+assert dogwood[1] == "1.1.2" and dogwood[2].endswith("#929f49e7305534ac61ef06cf8e47269c596dc851") and not features
+'@ @"
+assert bridge == oracle
+named = {key[0]: (key, value[0]) for key, value in bridge.items()}
+for name in ("cedar-policy", "cedar-policy-core", "cedar-policy-formatter", "dogwood-language"):
+    assert sum(key[0] == name for key in bridge) == 1
+cedar = os.environ["D2R2_CEDAR_VERSION"]
+dogwood_version = os.environ["D2R2_DOGWOOD_VERSION"]
+revision = os.environ["D2R2_DOGWOOD_REVISION"]
+for name in ("cedar-policy", "cedar-policy-core"):
+    assert named[name][0][1] == cedar
+    assert set(named[name][1]) - {"default"} == {"datetime", "decimal", "ipaddr"}
+assert named["cedar-policy-formatter"][0][1] == cedar and not named["cedar-policy-formatter"][1]
+dogwood, features = named["dogwood-language"]
+assert dogwood[1] == dogwood_version and dogwood[2].endswith("#" + revision) and not features
+# The archived original-D2 graph keeps the historical pin as an integrity check.
+original_named = {key[0]: (key, value[0]) for key, value in original.items()}
+assert original_named["cedar-policy"][0][1] == "4.11.0"
+dogwood_original, _ = original_named["dogwood-language"]
+assert dogwood_original[1] == "1.1.2" and dogwood_original[2].endswith("#$oldRevision")
+"@
+    [IO.File]::WriteAllText($graph, $source)
+
+    $consumer = Join-Path $copy 'harness/managed/Program.cs'
+    $source = [IO.File]::ReadAllText($consumer)
+    $oldIdentity = 'version.DogwoodRevision == "' + $oldRevision + '"'
+    $newIdentity = 'version.DogwoodRevision == "' + $revision + '"'
+    $source = Replace-Control $source $oldIdentity $newIdentity
+    [IO.File]::WriteAllText($consumer, $source)
+
+    $oracleToml = Join-Path $copy 'harness/oracle/Cargo.toml'
+    $source = [IO.File]::ReadAllText($oracleToml)
+    $oldRevPin = 'rev = "' + $oldRevision + '"'
+    $newRevPin = 'rev = "' + $revision + '"'
+    $source = Replace-Control $source $oldRevPin $newRevPin
+    $oldCedarPolicy = 'cedar-policy = { version = "=4.11.0", default-features = false }'
+    $newCedarPolicy = 'cedar-policy = { version = "=' + $cedarVersion + '", default-features = false }'
+    $source = Replace-Control $source $oldCedarPolicy $newCedarPolicy
+    $oldCedarCore = 'cedar-policy-core = { version = "=4.11.0", default-features = false }'
+    $newCedarCore = 'cedar-policy-core = { version = "=' + $cedarVersion + '", default-features = false }'
+    $source = Replace-Control $source $oldCedarCore $newCedarCore
+    [IO.File]::WriteAllText($oracleToml, $source)
+    Remove-Item -LiteralPath (Join-Path $copy 'harness/oracle/Cargo.lock') -Force
+    & (Get-Command cargo).Source generate-lockfile --manifest-path $oracleToml
+
+    $env:D2R2_CEDAR_VERSION = $cedarVersion
+    $env:D2R2_DOGWOOD_VERSION = $dogwoodVersion
+    $env:D2R2_DOGWOOD_REVISION = $revision
+    try {
+        & "./$runner" -RuntimeIdentifier $RuntimeIdentifier -UseExistingProducerAssets
+    }
+    finally {
+        Remove-Item -Path Env:D2R2_CEDAR_VERSION, Env:D2R2_DOGWOOD_VERSION, Env:D2R2_DOGWOOD_REVISION -ErrorAction SilentlyContinue
+    }
 
     $out = "artifacts/d2-r2/corpus/$RuntimeIdentifier"
     foreach ($framework in @('net8.0', 'net10.0')) {
