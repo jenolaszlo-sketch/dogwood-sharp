@@ -476,7 +476,7 @@ foreach ($candidate in @(
             if ($stableDependency.Count -ne 1 -or [string] $stableDependency[0].version -cne "[$stableVersion]") {
                 throw "The experimental package dependency on $stableId is not exact for $tfm."
             }
-            if ($cedarDependency.Count -ne 1 -or [string] $cedarDependency[0].version -cne '[1.0.1-g3align.1]') {
+            if ($cedarDependency.Count -ne 1 -or [string] $cedarDependency[0].version -cne '[1.1.0-rc.1]') {
                 throw "The experimental package dependency on CedarSharp is not exact for $tfm."
             }
         }
@@ -490,18 +490,18 @@ if (!$CedarSharpPackagePath) {
     if (!$nugetRoot) {
         $nugetRoot = Join-Path $HOME '.nuget/packages'
     }
-    $CedarSharpPackagePath = Join-Path (Join-Path (Join-Path $nugetRoot 'cedarsharp') '1.0.1-g3align.1') 'cedarsharp.1.0.1-g3align.1.nupkg'
+    $CedarSharpPackagePath = Join-Path (Join-Path (Join-Path $nugetRoot 'cedarsharp') '1.1.0-rc.1') 'cedarsharp.1.1.0-rc.1.nupkg'
 }
 
 if (Test-Path -LiteralPath $CedarSharpPackagePath -PathType Leaf) {
     $cedarPath = [System.IO.Path]::GetFullPath($CedarSharpPackagePath)
-    $hashManifestPath = Join-Path $PSScriptRoot 'CedarSharp-1.0.1-g3align.1.package-hashes.json'
+    $hashManifestPath = Join-Path $PSScriptRoot 'CedarSharp-1.1.0-rc.1.package-hashes.json'
     $expected = ConvertFrom-StrictJson (Get-Content -Raw -LiteralPath $hashManifestPath) 'The CedarSharp hash manifest'
     Assert-ExactEntrySet @($expected.PSObject.Properties | ForEach-Object Name) `
         @('packageId', 'packageVersion', 'packageSha256', 'entryCount', 'entriesSha256') `
         'The CedarSharp hash manifest has unexpected properties'
-    if ([string] $expected.packageId -cne 'CedarSharp' -or [string] $expected.packageVersion -cne '1.0.1-g3align.1') {
-        throw 'The CedarSharp hash manifest does not pin CedarSharp 1.0.1-g3align.1.'
+    if ([string] $expected.packageId -cne 'CedarSharp' -or [string] $expected.packageVersion -cne '1.1.0-rc.1') {
+        throw 'The CedarSharp hash manifest does not pin CedarSharp 1.1.0-rc.1.'
     }
     if ([string] $expected.packageSha256 -cnotmatch '^[0-9a-f]{64}$' -or
         [string] $expected.entriesSha256 -cnotmatch '^[0-9a-f]{64}$' -or
@@ -510,13 +510,13 @@ if (Test-Path -LiteralPath $CedarSharpPackagePath -PathType Leaf) {
     }
     $actualCedarHash = Get-LowerSha256 $cedarPath
     if ($actualCedarHash -cne [string] $expected.packageSha256) {
-        throw "The CedarSharp 1.0.1-g3align.1 package hash is not the pinned value: $cedarPath"
+        throw "The CedarSharp 1.1.0-rc.1 package hash is not the pinned value: $cedarPath"
     }
 
     $cedarEntries = @(Get-ArchiveEntries $cedarPath)
     [string[]] $cedarEntryNames = @($cedarEntries | ForEach-Object FullName)
     if ($cedarEntryNames.Count -ne [int] $expected.entryCount) {
-        throw "The CedarSharp 1.0.1-g3align.1 package entry count differs from the pinned value."
+        throw "The CedarSharp 1.1.0-rc.1 package entry count differs from the pinned value."
     }
     [Array]::Sort($cedarEntryNames, [StringComparer]::Ordinal)
     $entryManifest = New-Object System.Text.StringBuilder
@@ -534,13 +534,13 @@ if (Test-Path -LiteralPath $CedarSharpPackagePath -PathType Leaf) {
         $aggregateHasher.Dispose()
     }
     if ($aggregateHash -cne [string] $expected.entriesSha256) {
-        throw 'The CedarSharp 1.0.1-g3align.1 package contents differ from the pinned entry hashes.'
+        throw 'The CedarSharp 1.1.0-rc.1 package contents differ from the pinned entry hashes.'
     }
 
     $cedarNuspec = @($cedarEntries | Where-Object { $_.FullName -ieq 'CedarSharp.nuspec' })
     if ($cedarNuspec.Count -ne 1) { throw 'The CedarSharp package has no unique nuspec.' }
     $cedarMetadata = Get-NuspecMetadata (Get-EntryText $cedarNuspec[0])
-    if ([string] $cedarMetadata.id -cne 'CedarSharp' -or [string] $cedarMetadata.version -cne '1.0.1-g3align.1') {
+    if ([string] $cedarMetadata.id -cne 'CedarSharp' -or [string] $cedarMetadata.version -cne '1.1.0-rc.1') {
         throw 'The locally available CedarSharp package does not have the exact pinned ID and version.'
     }
 
