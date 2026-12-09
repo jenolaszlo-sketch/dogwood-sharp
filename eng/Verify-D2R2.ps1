@@ -217,6 +217,54 @@ assert dogwood_original[1] == "1.1.2" and dogwood_original[2] == "$oldRevision"
     & (Get-Command cargo).Source metadata --format-version 1 --manifest-path $oracleToml |
         Out-Null
 
+    # G3-ALIGN-02/ECR-04 changed two qualified behaviors the archived corpus
+    # intents encode at 929f49e7: a declared reserved temporal field is now
+    # rejected at schema augmentation (terminal "lower", no export) instead of
+    # reaching the collision-check stage, and `when { false }` is a Cedar
+    # validation error instead of a warning. Re-label those intents in the
+    # disposable copy; the archive itself keeps the historical labels.
+    $corpus = Join-Path $copy 'harness/corpus.py'
+    $source = [IO.File]::ReadAllText($corpus)
+    $intentPatches = @(
+        @('add("cedar-warning-only", "warn",', 'add("cedar-warning-only", "validation",'),
+        @('add("original-overwrite", "collision",', 'add("original-overwrite", "lower",'),
+        @('add("equal-required-type", "collision",', 'add("equal-required-type", "lower",'),
+        @('add("equal-optional-type", "collision",', 'add("equal-optional-type", "lower",'),
+        @('add("shared-alias-chain", "collision",', 'add("shared-alias-chain", "lower",'),
+        @('add("cross-namespace-alias", "collision",', 'add("cross-namespace-alias", "lower",'),
+        @('add("transitive-group", "collision",', 'add("transitive-group", "lower",'),
+        @('add("unconstrained-target", "collision",', 'add("unconstrained-target", "lower",'),
+        @('add("multiple-affected-actions", "collision",', 'add("multiple-affected-actions", "lower",'),
+        @('add("second-generated-field", "collision",', 'add("second-generated-field", "lower",'),
+        @('add("first-of-many-conflicts", "collision",', 'add("first-of-many-conflicts", "lower",'),
+        @('add("custom-distincter-collision", "collision",', 'add("custom-distincter-collision", "lower",'),
+        @('add("unaffected-action", "export",', 'add("unaffected-action", "lower",'),
+        @('add("list-scope", "collision",', 'add("list-scope", "lower",')
+    )
+    foreach ($pair in $intentPatches) {
+        $source = Replace-Control $source $pair[0] $pair[1]
+    }
+    [IO.File]::WriteAllText($corpus, $source)
+
+    # The historical overwrite assert assumed the collision case reached the
+    # collision-check stage with augmented fields; assert the aligned contract
+    # instead (reserved name rejected at augmentation, nothing exported).
+    $qualify = Join-Path $copy 'harness/qualify.py'
+    $source = [IO.File]::ReadAllText($qualify)
+    $oldOverwrite = @'
+    overwrite = next(row for row in evidence if row["case"] == "original-overwrite")["generated"][0]
+    assert overwrite["original"]["type"] != overwrite["augmented"]["type"] and overwrite["augmented"]["required"]
+'@
+    $newOverwrite = @'
+    # G3-ALIGN-02/ECR-04: the reserved generated name is rejected at schema
+    # augmentation, so the historical collision case terminates at "lower"
+    # with no export instead of reaching the collision-check stage.
+    overwrite_row = next(row for row in evidence if row["case"] == "original-overwrite")
+    assert overwrite_row["upstreamStage"] == "lower" and not overwrite_row["exported"]
+'@
+    $source = Replace-Control $source $oldOverwrite $newOverwrite
+    [IO.File]::WriteAllText($qualify, $source)
+
     $env:D2R2_CEDAR_VERSION = $cedarVersion
     $env:D2R2_DOGWOOD_VERSION = $dogwoodVersion
     $env:D2R2_DOGWOOD_REVISION = $revision
