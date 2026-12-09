@@ -131,9 +131,9 @@ internal static class Program
         var identity = Dogwood.GetNativeVersion();
         Require(identity.AbiVersion == 1, "Unexpected native ABI version.");
         Require(identity.BridgeVersion == "0.1.0", "Unexpected native bridge version.");
-        Require(identity.DogwoodRevision == "929f49e7305534ac61ef06cf8e47269c596dc851", "Unexpected Dogwood revision.");
-        Require(identity.DogwoodVersion == "1.1.2", "Unexpected Dogwood version.");
-        Require(identity.CedarVersion == "4.11.0", "Unexpected native Cedar version.");
+        Require(identity.DogwoodRevision == "0fd0c6c7c7d630b879dd90debfd8ac571c56ae47", "Unexpected Dogwood revision.");
+        Require(identity.DogwoodVersion == "1.2.1", "Unexpected Dogwood version.");
+        Require(identity.CedarVersion == "4.14.0", "Unexpected native Cedar version.");
         Require(identity.RustVersion == "1.99.1", "Unexpected native Rust version.");
         Require(identity.Target == ExpectedNativeTarget(), "The loaded native image has the wrong target for this host.");
     }
