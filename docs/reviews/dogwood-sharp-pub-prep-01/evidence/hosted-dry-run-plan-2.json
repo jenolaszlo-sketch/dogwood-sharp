@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "status": "verified",
+  "dryRun": true,
+  "credentialsRequested": false,
+  "uploadPerformed": false,
+  "inventoryId": "DOGWOOD-SHARP-PUB-PREP-01-INVENTORY-2",
+  "inventorySha256": "b24217fba5298b5f0819cf1e3aa2f8e823c11f4e917ab2a803f1c016bcb84b5e",
+  "authorizationId": "DOGWOOD-SHARP-PUB-PREP-01-DRY-RUN-2",
+  "authorizationScope": "dry-run",
+  "releaseCandidate": "af7c1808bb66cf8b9db8e4c8b43e9eae0c12df7d",
+  "releaseCandidateTree": "a56fafaa41d8040bda5d30dccaa286b39a2c53f8",
+  "sourceRepository": "jenolaszlo-sketch/dogwood-sharp",
+  "sourceRunId": 48425614784,
+  "sourceRunAttempt": 1,
+  "sourceWorkflowPath": ".github/workflows/ci.yml",
+  "sourceArtifactName": "dogwoodsharp-d3-candidates",
+  "sourceArtifactId": 16345188330,
+  "sourceArtifactDigest": "sha256:2eb1fc20136ce9be500de4571acb1bdcedca9da8167a6afb2039138167b5be3f",
+  "destination": "https://api.nuget.org/v3/index.json",
+  "environment": "nuget-publication",
+  "verificationReportSha256": "7923fba383a8e19884f2a8b51943a0777d171547a563cb6d6527b54ea73c3937",
+  "acceptedPackageInventorySha256": "267d425e0f1a606f97d89ce17af773f508d4fab650f0bcd12a971fe5bcd3b397",
+  "packages": [
+    {
+      "order": 1,
+      "kind": "package",
+      "id": "DogwoodSharp",
+      "version": "0.2.0-rc.1",
+      "file": "DogwoodSharp.0.2.0-rc.1.nupkg",
+      "size": 13317921,
+      "sha256": "40e9a4a173bd7ff45638f81036f1b728a4c91124d157a5777c2f280025452e2b"
+    },
+    {
+      "order": 2,
+      "kind": "symbols",
+      "id": "DogwoodSharp",
+      "version": "0.2.0-rc.1",
+      "file": "DogwoodSharp.0.2.0-rc.1.snupkg",
+      "size": 26884,
+      "sha256": "99037727944893d4a6faed4da072ee8aaba419226321b99b0334f9652b90b6d6"
+    },
+    {
+      "order": 3,
+      "kind": "package",
+      "id": "DogwoodSharp.CedarSharp",
+      "version": "0.1.0-experimental.2-rc.1",
+      "file": "DogwoodSharp.CedarSharp.0.1.0-experimental.2-rc.1.nupkg",
+      "size": 53212,
+      "sha256": "07b4a1116c93d7477d5fd54b793be0beee89c8c0af612db2a4400f577c4c40e5"
+    },
+    {
+      "order": 4,
+      "kind": "symbols",
+      "id": "DogwoodSharp.CedarSharp",
+      "version": "0.1.0-experimental.2-rc.1",
+      "file": "DogwoodSharp.CedarSharp.0.1.0-experimental.2-rc.1.snupkg",
+      "size": 23533,
+      "sha256": "f75fc7009f4151b49ca3e58c4119be1298eb58b860504d727d3ce1cc8f9e424d"
+    }
+  ],
+  "publishOrder": [
+    "DogwoodSharp.0.2.0-rc.1.nupkg",
+    "DogwoodSharp.0.2.0-rc.1.snupkg",
+    "DogwoodSharp.CedarSharp.0.1.0-experimental.2-rc.1.nupkg",
+    "DogwoodSharp.CedarSharp.0.1.0-experimental.2-rc.1.snupkg"
+  ],
+  "dependency": {
+    "id": "CedarSharp",
+    "version": "1.1.0-rc.1",
+    "sha256": "ec69502cb6ecb815ce67f4928d27f920ac783d2c19870748ca0147fb021432db",
+    "publicationArtifact": false
+  },
+  "rebuilt": false,
+  "repacked": false
+}

@@ -84,7 +84,25 @@
                                                                  "empty":  "missing/push",
                                                                  "matching":  "published-matching/skip",
                                                                  "conflict":  "conflict/refuse"
-                                                             }
+                                                             },
+                                  "hostedDryRun":  {
+                                                       "runId":  48438925872,
+                                                       "runAttempt":  1,
+                                                       "headSha":  "6a67fb1daffbd051e57cfaf55b052f6155179e17",
+                                                       "event":  "workflow_dispatch",
+                                                       "conclusion":  "success",
+                                                       "verifyJob":  "success",
+                                                       "publishJob":  "skipped",
+                                                       "credentialsRequested":  false,
+                                                       "uploadPerformed":  false,
+                                                       "planMatchesLocal":  true,
+                                                       "inventoryId":  "DOGWOOD-SHARP-PUB-PREP-01-INVENTORY-2",
+                                                       "inventorySha256":  "b24217fba5298b5f0819cf1e3aa2f8e823c11f4e917ab2a803f1c016bcb84b5e",
+                                                       "authorizationId":  "DOGWOOD-SHARP-PUB-PREP-01-DRY-RUN-2",
+                                                       "planArtifactId":  16351355578,
+                                                       "planArtifactDigest":  "sha256:177719b7b6fab5d7b1d7b448a48ea7f2defdf03466dfc36f6d4f64ee667b9db1",
+                                                       "planSha256":  "5478793f563e04fc12f8f834ba65a223047a99fc1d9d8fa902796fb25867077c"
+                                                   }
                               },
     "environment":  {
                         "name":  "nuget-publication",
