@@ -30,5 +30,27 @@
     "authorizedBy":  "jenolaszlo-sketch",
     "authorizedAt":  "2026-12-10T00:00:00Z",
     "authority":  "AUTH-POLICY-STORE-PUB-01-PUBLICATION",
-    "note":  "Authorizes exactly the four listed artifacts for one publication attempt in the protected nuget-publication environment, under owner authorization AUTH-POLICY-STORE-PUB-01-PUBLICATION (POLICY-STORE-PUB-01). Dependency-ordered: DogwoodSharp 0.2.0-rc.1 before DogwoodSharp.CedarSharp 0.1.0-experimental.2-rc.1; CedarSharp 1.1.0-rc.1 is already publicly available on nuget.org (sha256 ec69502c...). win-x64 + linux-x64 natives only. No version overwrite, no rebuild/repack/re-sign, no force-push."
+    "note":  "Authorizes exactly the four listed artifacts for one publication attempt in the protected nuget-publication environment, under owner authorization AUTH-POLICY-STORE-PUB-01-PUBLICATION (POLICY-STORE-PUB-01). Dependency-ordered: DogwoodSharp 0.2.0-rc.1 before DogwoodSharp.CedarSharp 0.1.0-experimental.2-rc.1; CedarSharp 1.1.0-rc.1 is already publicly available on nuget.org (sha256 ec69502c...). win-x64 + linux-x64 natives only. No version overwrite, no rebuild/repack/re-sign, no force-push.",
+    "manualGateResolution":  {
+                                 "authorized":  true,
+                                 "authorizedBy":  "jenolaszlo-sketch",
+                                 "authorizedAt":  "2026-12-10T10:30:00Z",
+                                 "reason":  "POLICY-STORE-PUB-01 R5-equivalent: live run 48513994226 pushed all four INVENTORY-2 artifacts; both snupkg symbol operations reached the manual gate because symbol-server indexing lagged. Independent live reconciliation (Reconcile-Publication.ps1 against nuget.org + symbols.nuget.org, journal publication-state) now observes both packages published-matching and both symbol packages symbols-available-and-verified with NO_CONFLICT. Owner authorizes append-only manual-gate resolution without reupload.",
+                                 "operations":  [
+                                                    {
+                                                        "order":  2,
+                                                        "file":  "DogwoodSharp.0.2.0-rc.1.snupkg",
+                                                        "requiredObservedStatus":  "symbols-available-and-verified",
+                                                        "authorizedAt":  "2026-12-10T10:30:00Z",
+                                                        "reason":  "Symbol PDBs for DogwoodSharp 0.2.0-rc.1 are publicly available on symbols.nuget.org and byte-identical to the accepted symbol artifact; append-only gate resolution only, no reupload."
+                                                    },
+                                                    {
+                                                        "order":  4,
+                                                        "file":  "DogwoodSharp.CedarSharp.0.1.0-experimental.2-rc.1.snupkg",
+                                                        "requiredObservedStatus":  "symbols-available-and-verified",
+                                                        "authorizedAt":  "2026-12-10T10:30:00Z",
+                                                        "reason":  "Symbol PDBs for DogwoodSharp.CedarSharp 0.1.0-experimental.2-rc.1 are publicly available on symbols.nuget.org and byte-identical to the accepted symbol artifact; append-only gate resolution only, no reupload."
+                                                    }
+                                                ]
+                             }
 }
