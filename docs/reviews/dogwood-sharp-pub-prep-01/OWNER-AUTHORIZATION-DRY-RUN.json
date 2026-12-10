@@ -4,7 +4,7 @@
     "dryRunAuthorized":  true,
     "publicationAuthorized":  false,
     "inventoryId":  "DOGWOOD-SHARP-PUB-PREP-01-INVENTORY-2",
-    "inventorySha256":  "f5644fde0b2e2f29095bca236249c8e228754b5e",
+    "inventorySha256":  "b24217fba5298b5f0819cf1e3aa2f8e823c11f4e917ab2a803f1c016bcb84b5e",
     "releaseCandidate":  "af7c1808bb66cf8b9db8e4c8b43e9eae0c12df7d",
     "sourceRunId":  48425614784,
     "environment":  "nuget-publication",

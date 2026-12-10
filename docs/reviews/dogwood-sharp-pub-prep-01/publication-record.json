@@ -35,7 +35,7 @@
                },
     "inventory":  {
                       "id":  "DOGWOOD-SHARP-PUB-PREP-01-INVENTORY-2",
-                      "sha256":  "f5644fde0b2e2f29095bca236249c8e228754b5e",
+                      "sha256":  "b24217fba5298b5f0819cf1e3aa2f8e823c11f4e917ab2a803f1c016bcb84b5e",
                       "packages":  [
                                        {
                                            "sha256":  "40e9a4a173bd7ff45638f81036f1b728a4c91124d157a5777c2f280025452e2b",
