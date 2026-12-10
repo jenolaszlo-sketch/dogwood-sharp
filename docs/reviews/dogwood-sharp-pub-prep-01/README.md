@@ -288,3 +288,26 @@ The source run produced the candidates at the G3-ALIGN-02 aligned identity
 (dogwood 1.2.1 @ `0fd0c6c7`, cedar-policy-core `=4.14.0`, rust 1.99.1, cargo
 lock sha256 `9e4f2d0b...`); the packaged native manifests match the accepted
 inventory per RID. No artifact was rebuilt, repacked, modified or re-signed.
+
+### Live publication outcome (2026-12-10, under `AUTH-POLICY-STORE-PUB-01-PUBLICATION`)
+
+- Hosted dry-run `48438925872`: plan VERIFIED, no credentials, no upload.
+- Live run `48513994226` (approved deployment `8436408495`): all four artifacts
+  pushed in dependency order; both snupkg operations reached the manual gate on
+  symbol-server indexing lag. The INVENTORY-1 journal was archived to
+  `refs/heads/publication-state-inv-1` before the INVENTORY-2 journal was
+  initialized on `publication-state`.
+- Run `48537109844` resolved owner-authorized manual gates 2 and 4
+  (append-only, no reupload); the durable journal reached `sequence-completed`
+  (28 records).
+- Completion run `48541633789`: **success** (verify + publish).
+- Public verification: `DogwoodSharp 0.2.0-rc.1` and
+  `DogwoodSharp.CedarSharp 0.1.0-experimental.2-rc.1` listed on nuget.org
+  (published 2026-12-10T09:51:57Z); public nupkgs are repository-signed
+  (extra `.signature.p7s`) with every accepted entry byte-identical
+  (public sha256 `b2c4dec3...` / `bbe41c67...`); symbol PDBs verified
+  `symbols-available-and-verified`; adapter catalog shows exact ranges
+  `[0.2.0-rc.1, 0.2.0-rc.1]` and `[1.1.0-rc.1, 1.1.0-rc.1]` on net8.0/net10.0.
+- Tags `v0.2.0-rc.1` and `v0.1.0-experimental.2-rc.1` created at `af7c180`.
+- Journals archived under `evidence/publication-journal-inv2.jsonl` and
+  `evidence/publication-journal-inv1-archived.jsonl`.

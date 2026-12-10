@@ -139,16 +139,44 @@
     "livePublication":  {
                             "authorized":  true,
                             "authority":  "AUTH-POLICY-STORE-PUB-01-PUBLICATION",
-                            "executed":  false,
-                            "releaseTagCreated":  false,
+                            "executed":  true,
+                            "releaseTagCreated":  true,
                             "githubReleaseCreated":  false,
-                            "nugetPublished":  false,
-                            "symbolsPublished":  false
+                            "nugetPublished":  true,
+                            "symbolsPublished":  true,
+                            "tags":  [
+                                         "v0.2.0-rc.1",
+                                         "v0.1.0-experimental.2-rc.1"
+                                     ],
+                            "runs":  {
+                                         "dryRun":  48438925872,
+                                         "liveAttempt":  48513994226,
+                                         "gateResolutionAttempt":  48537109844,
+                                         "completionRun":  48541633789
+                                     },
+                            "journalBranch":  "publication-state",
+                            "journalRecords":  28,
+                            "archivedInv1JournalBranch":  "publication-state-inv-1",
+                            "publicVerification":  {
+                                                       "dogwoodsharpNupkgPublicSha256":  "b2c4dec329587be2b66f628f13b37d232de2456a13e5fcb128baa3b5fef755b1",
+                                                       "dogwoodsharpNupkgPublicSize":  13331003,
+                                                       "adapterNupkgPublicSha256":  "bbe41c678b1948099811648e06ea2890f03ab8ddb75a1227a6b12c2f3a4907e8",
+                                                       "adapterNupkgPublicSize":  66295,
+                                                       "payloadMatchesAcceptedArtifacts":  true,
+                                                       "repositorySigned":  true,
+                                                       "extraPublicEntries":  ".signature.p7s",
+                                                       "adapterDependencyRanges":  [
+                                                                                       "net8.0: DogwoodSharp [0.2.0-rc.1, 0.2.0-rc.1]",
+                                                                                       "net8.0: CedarSharp [1.1.0-rc.1, 1.1.0-rc.1]",
+                                                                                       "net10.0: DogwoodSharp [0.2.0-rc.1, 0.2.0-rc.1]",
+                                                                                       "net10.0: CedarSharp [1.1.0-rc.1, 1.1.0-rc.1]"
+                                                                                   ],
+                                                       "listed":  true,
+                                                       "publishedAtUtc":  "2026-12-10T09:51:57Z"
+                                                   }
                         },
     "remainingPrerequisites":  [
-                                   "Execute the hosted dry-run of publish.yml bound to INVENTORY-2 and archive the plan evidence.",
-                                   "Execute the live publication attempt in the nuget-publication environment under OWNER-AUTHORIZATION-PUBLICATION-2.",
-                                   "Verify public registry availability of DogwoodSharp 0.2.0-rc.1 and DogwoodSharp.CedarSharp 0.1.0-experimental.2-rc.1 (packages + snupkg).",
+                                   "Independent public-consumer qualification of the published RCs (POLICY-STORE-PUB-01 Phase G: D-A417 win, D-A418 WSL2, D-A419 upgrade/conflict, D-A420 security equivalence).",
                                    "Owner review of the sealed terminal report; production activation remains NOT authorized."
                                ],
     "authorityExclusions":  "No release tag beyond the approved version tags, no GitHub release, no package version overwrite, no rebuild/repack/re-sign of accepted artifacts, no new development stage, no dependency modernization, no destructive cleanup. Production activation is NOT authorized."

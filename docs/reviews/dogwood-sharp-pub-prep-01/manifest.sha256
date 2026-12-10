@@ -15,6 +15,8 @@ c5e8de7120dcff517140f15e2a9ba40371774a43  evidence/hosted-dry-run-plan-2.json
 6f6ea6abe5793e5e9c6c609b8de0b3045761d471  evidence/hosted-dry-run-source-metadata-2.json
 b1dd701aa1edffd84e5fae100574f2c06fe3dea2  evidence/publication-controls.json
 9964266e84373acc06d3e60a738d02703799efc6  evidence/publication-controls.log
+e5cb91d64fee9971d50001fe939c39ad95fe78b2  evidence/publication-journal-inv1-archived.jsonl
+e7d8f10b17b534ae97dcca49014238af5d5bf347  evidence/publication-journal-inv2.jsonl
 d3af64bb09e8a00b338251447459429e1a9e6691  evidence/publication-plan.dry-run.json
 7801cb6ab1e14fa8c19c34b1bd6010725a911057  evidence/reconciliation-conflict.json
 0e1f0698dee1233bdefc321c967ab9b61473d208  evidence/reconciliation-empty.json
@@ -24,8 +26,8 @@ f7917ca434cb84cebc1cc0b7e330e7afd848990a  OWNER-AUTHORIZATION-DRY-RUN.json
 86511b96a46c173476bcd637c208aa4a32966cec  OWNER-AUTHORIZATION-PUBLICATION.json
 21e669aa35cec99278feadbfd9fb4fb2b6105b10  OWNER-AUTHORIZATION-PUBLICATION-TEMPLATE.md
 58a4ad4ff98848640566d98f6bb900517b67d7a3  publication-inventory.json
-22756602ad6833f0cba1197dbc22502cc543b529  publication-record.json
+30ce0ade9485655c4d42b0a488c399fb94d6d5b8  publication-record.json
 7f3a759f11a189e0cb6bcf8de0107d54f0aace41  publication-workflow.lock.json
-a415b255dc3b73d1fbd10ca978ef9e56292dfec7  README.md
+4d625131a79e06c7f55cb68ab9fc81e6d49cbe65  README.md
 370119ad57f33046162365146b38f2261293ec18  source-provenance.json
-1fb55e49e8c6c70c99860c20cd816d6f6d072209  VERIFICATION.md
+3baf9aac991562a20883d55f43eac925d17d522a  VERIFICATION.md

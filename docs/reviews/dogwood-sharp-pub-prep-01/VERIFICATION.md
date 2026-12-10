@@ -240,3 +240,14 @@ The live publication path is executed only under
 in the protected `nuget-publication` environment, dependency-ordered
 (DogwoodSharp → adapter), with no version overwrite and no rebuild/repack of the
 accepted artifacts.
+
+**Executed 2026-12-10:** dry-run `48438925872` (plan VERIFIED, no credentials);
+live `48513994226` (4/4 pushed, gates 2+4 manual on symbol indexing); gate
+resolution `48537109844` (append-only); completion `48541633789` **success**.
+Public registry state verified: both RC versions listed, payloads
+byte-identical to the accepted artifacts plus `.signature.p7s`, symbols
+verified on symbols.nuget.org, exact dependency ranges in the public catalog.
+Durable journal `publication-state` (28 records) archived to
+`evidence/publication-journal-inv2.jsonl`; the INVENTORY-1 journal preserved at
+`refs/heads/publication-state-inv-1` and archived to
+`evidence/publication-journal-inv1-archived.jsonl`.
