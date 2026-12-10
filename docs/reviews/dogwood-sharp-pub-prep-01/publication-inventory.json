@@ -92,15 +92,15 @@
                    },
     "verificationReport":  {
                                "path":  "docs/reviews/dogwood-sharp-pub-prep-01/evidence/accepted-verification-report.json",
-                               "sha256":  "7923fba383a8e19884f2a8b51943a0777d171547a563cb6d6527b54ea73c3937"
+                               "sha256":  "275b0d002e9080510a0cbde440c624069e804915"
                            },
     "acceptedPackageInventory":  {
                                      "path":  "docs/reviews/dogwood-sharp-pub-prep-01/evidence/accepted-package-inventory.json",
-                                     "sha256":  "d241c4553fc3eef9be630df1fcedc4b09ae09e5ff3face25105c83c7a36ab522"
+                                     "sha256":  "e1482ccaf7c5250088e3e37b8a6f81ec352634a7"
                                  },
     "cedarSharpHashManifest":  {
                                    "path":  "docs/reviews/dogwood-sharp-pub-prep-01/evidence/cedarsharp-package-hashes.json",
-                                   "sha256":  "d3557283934b3687aa6933c99c9b3e58e76f720979e9da80f9be8e886920cc5a"
+                                   "sha256":  "da197fb254a5fe810becfdd600b74091eb2b46a2"
                                },
     "nativeAssets":  {
                          "win-x64":  {
