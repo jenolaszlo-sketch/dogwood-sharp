@@ -2,194 +2,118 @@ name: D3 R5-R3 Cross-Platform Differential Execution
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+      - 'commission/policy-store-production-qualification-01'
   workflow_dispatch:
-    inputs:
-      platform:
-        description: Target platform(s) to execute
-        type: choice
-        options: [all, linux-x64, osx-arm64]
-        default: all
-      tfm:
-        description: Target framework(s)
-        type: choice
-        options: [all, net8.0, net10.0]
-        default: all
 
 permissions:
   contents: read
 
 jobs:
   differential:
-    name: Differential ${{ matrix.rid }} / ${{ matrix.tfm }}
+    name: Exact public packages against historical corrected oracle / ${{ matrix.tfm }}
     strategy:
       fail-fast: false
       matrix:
-        rid: [linux-x64, osx-arm64]
         tfm: [net8.0, net10.0]
-        include:
-          - rid: linux-x64
-            os: ubuntu-24.04
-          - rid: osx-arm64
-            os: macos-15
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 120
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
     env:
       DOGWOOD_PINNED_REV: 929f49e7305534ac61ef06cf8e47269c596dc851
-      RID: ${{ matrix.rid }}
+      RID: linux-x64
       TFM: ${{ matrix.tfm }}
-
+      PROBE_DIR: docs/reviews/d3-impl-01-r5-r3/evidence/differential/probe
+      EVIDENCE: artifacts/r5r3-differential/linux-x64/${{ matrix.tfm }}
     steps:
-      - name: Checkout repository at exact commit
-        uses: actions/checkout@v5
+      - uses: actions/checkout@v5
         with:
-          fetch-depth: 0
-          ref: ${{ github.sha }}
-
-      - name: Select platform
-        id: platform-filter
-        run: |
-          if [ "${{ github.event_name }}" != "workflow_dispatch" ] || [ "${{ github.event.inputs.platform }}" = "all" ] || [ "${{ github.event.inputs.platform }}" = "${{ matrix.rid }}" ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "Skipping ${{ matrix.rid }} because platform input is ${{ github.event.inputs.platform }}"
-          fi
-      - name: Verify baseline
-        if: steps.platform-filter.outputs.run == 'true'
-        run: ./scripts/verify-baseline.sh
-
-      - name: Setup .NET
-        if: steps.platform-filter.outputs.run == 'true'
-        uses: actions/setup-dotnet@v5
+          persist-credentials: false
+      - name: Verify the exact baseline
+        run: bash scripts/verify-baseline.sh
+      - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: |
             8.0.428
             10.0.404
-
-      - name: Setup Rust
-        if: steps.platform-filter.outputs.run == 'true'
-        uses: actions-rust-lang/setup-rust-toolchain@v1
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
         with:
           toolchain: 1.99.1
-          components: rustfmt, clippy
           cache: false
-
-      - name: Install system dependencies (Linux)
-        if: matrix.rid == 'linux-x64' && steps.platform-filter.outputs.run == 'true'
+      - name: Install oracle prerequisites
         run: |
           sudo apt-get update
-          sudo apt-get install -y libclang-dev pkg-config python3 python3-pip
-
-      - name: Install system dependencies (macOS)
-        if: matrix.rid == 'osx-arm64' && steps.platform-filter.outputs.run == 'true'
-        run: brew install llvm pkg-config python3
-
-      - name: Prepare MSVC (Windows)
-        if: matrix.rid == 'win-x64' && steps.platform-filter.outputs.run == 'true'
-        uses: ilammy/msvc-dev-cmd@v1
-
-      - name: Fetch pinned Dogwood source
-        if: steps.platform-filter.outputs.run == 'true'
-        id: fetch-dogwood
-        run: ./scripts/fetch-dogwood.sh
+          sudo apt-get install -y libclang-dev pkg-config
+      - name: Fetch frozen Dogwood for the historical oracle
+        id: upstream
+        run: bash scripts/fetch-dogwood.sh
+      - name: Apply the frozen reference patch
+        id: patch
         env:
-          DOGWOOD_PINNED_REV: ${{ env.DOGWOOD_PINNED_REV }}
-
-      - name: Apply reference patch
-        if: steps.platform-filter.outputs.run == 'true'
-        id: apply-patch
-        run: ./scripts/apply-patch.sh "${{ steps.fetch-dogwood.outputs.path }}"
+          UPSTREAM_PATH: ${{ steps.upstream.outputs.path }}
+        run: bash scripts/apply-patch.sh "$UPSTREAM_PATH"
+      - name: Build corrected historical oracle
+        id: oracle
         env:
-          DOGWOOD_PINNED_REV: ${{ env.DOGWOOD_PINNED_REV }}
-
-      - name: Build corrected reference oracle
-        if: steps.platform-filter.outputs.run == 'true'
-        id: build-oracle
-        run: ./scripts/build-oracle.sh "${{ steps.apply-patch.outputs.patched_root }}"
-        env:
-          DOGWOOD_PINNED_REV: ${{ env.DOGWOOD_PINNED_REV }}
-
-      - name: Build Cedar adjudicator
-        if: steps.platform-filter.outputs.run == 'true'
-        id: build-adjudicator
-        run: ./scripts/build-adjudicator.sh
-
-      - name: Build D2 bridge
-        if: steps.platform-filter.outputs.run == 'true'
-        id: build-bridge
-        run: ./scripts/build-bridge.sh
-        env:
-          RID: ${{ matrix.rid }}
-
-      - name: Build CedarSharp native
-        if: steps.platform-filter.outputs.run == 'true'
-        id: build-cedarsharp
-        # The CedarSharp 1.0.0 package pins its native identity to rustc 1.94.0
-        # and the crate's build.rs stamps the active compiler version into the
-        # version response. Build this one asset with its pinned toolchain.
+          PATCHED_ROOT: ${{ steps.patch.outputs.patched_root }}
+        run: bash scripts/build-oracle.sh "$PATCHED_ROOT"
+      - name: Build independent Cedar adjudicator
+        id: adjudicator
+        run: bash scripts/build-adjudicator.sh
+      - name: Restore and verify public packages without native staging
         run: |
-          rustup toolchain install 1.94.0 --profile minimal --no-self-update
-          ./scripts/build-cedarsharp.sh
-        env:
-          RID: ${{ matrix.rid }}
-          RUSTUP_TOOLCHAIN: "1.94.0"
-
-      - name: Build probe
-        if: steps.platform-filter.outputs.run == 'true'
-        run: ./scripts/build-probe.sh
-        env:
-          TFM: ${{ matrix.tfm }}
-
-      - name: Stage native assets
-        if: steps.platform-filter.outputs.run == 'true'
-        run: ./scripts/stage-assets.sh
-        env:
-          RID: ${{ matrix.rid }}
-          TFM: ${{ matrix.tfm }}
-          BRIDGE_PATH: ${{ steps.build-bridge.outputs.path }}
-          BRIDGE_SHA256: ${{ steps.build-bridge.outputs.sha256 }}
-          CEDARSHARP_PATH: ${{ steps.build-cedarsharp.outputs.path }}
-          CEDARSHARP_SHA256: ${{ steps.build-cedarsharp.outputs.sha256 }}
-          DOGWOOD_PINNED_REV: ${{ env.DOGWOOD_PINNED_REV }}
-
-      - name: Run differential
-        if: steps.platform-filter.outputs.run == 'true'
+          export NUGET_PACKAGES="$RUNNER_TEMP/r5r3-public"
+          mkdir -p "$EVIDENCE"
+          dotnet restore "$PROBE_DIR/R5R1Probe.csproj" --configfile "$PROBE_DIR/NuGet.public.config" --locked-mode --no-http-cache -p:UsePublicPolicyPackages=true
+          dotnet build "$PROBE_DIR/R5R1Probe.csproj" -c Release -f "$TFM" --no-restore -p:UsePublicPolicyPackages=true
+          (
+            cd "$NUGET_PACKAGES"
+            cat <<'DIGESTS' | sha256sum --check
+          ec69502cb6ecb815ce67f4928d27f920ac783d2c19870748ca0147fb021432db  cedarsharp/1.1.0-rc.1/cedarsharp.1.1.0-rc.1.nupkg
+          b2c4dec329587be2b66f628f13b37d232de2456a13e5fcb128baa3b5fef755b1  dogwoodsharp/0.2.0-rc.1/dogwoodsharp.0.2.0-rc.1.nupkg
+          bbe41c678b1948099811648e06ea2890f03ab8ddb75a1227a6b12c2f3a4907e8  dogwoodsharp.cedarsharp/0.1.0-experimental.2-rc.1/dogwoodsharp.cedarsharp.0.1.0-experimental.2-rc.1.nupkg
+          DIGESTS
+          ) | tee "$EVIDENCE/public-archive-digests.log"
+          (
+            cd "$PROBE_DIR/bin/Release/$TFM"
+            cat <<'DIGESTS' | sha256sum --check
+          55016cebdc1d9c0060fb3fafcfd969844791495adf59dc3dc1caa595644e9c30  runtimes/linux-x64/native/libcedarsharp_native.so
+          63d6e116e4ecadeb17eac7584a3edfe452e8730de9ad77a28c726499f20e3849  runtimes/linux-x64/native/cedarsharp-native.json
+          59c65b7dcc3df84f386e095bd09486360745495fcbfd201504c887e114fa7dd4  runtimes/linux-x64/native/libdogwoodsharp_bridge.so
+          cea19a4ae68c7f77b21619347042505f0572d54e979629bdec4cf1b607869fc6  runtimes/linux-x64/native/dogwoodsharp-native.json
+          DIGESTS
+          ) | tee "$EVIDENCE/deployed-native-digests.log"
+          cp "$PROBE_DIR/obj/project.assets.json" "$EVIDENCE/project.assets.json"
+      - name: Run unchanged full differential
         id: diff
-        run: ./scripts/run-differential.sh
         env:
-          RID: ${{ matrix.rid }}
-          TFM: ${{ matrix.tfm }}
-          ORACLE_PATH: ${{ steps.build-oracle.outputs.path }}
-
-      - name: Run harness self-test
-        if: steps.platform-filter.outputs.run == 'true'
-        run: ./scripts/self-test.sh
+          ORACLE_PATH: ${{ steps.oracle.outputs.path }}
+        run: |
+          set -o pipefail
+          bash scripts/run-differential.sh
+      - name: Run harness self-test with the corrected oracle
+        if: always() && (steps.diff.outcome == 'success' || steps.diff.outcome == 'failure')
         env:
-          RID: ${{ matrix.rid }}
-          TFM: ${{ matrix.tfm }}
-
-      - name: Verify Cedar adjudicator
-        if: steps.platform-filter.outputs.run == 'true'
-        run: ./scripts/verify-adjudicator.sh
+          ORACLE_PATH: ${{ steps.oracle.outputs.path }}
+        run: |
+          test -x "$ORACLE_PATH"
+          dotnet "$PROBE_DIR/bin/Release/$TFM/PrepProbe.dll" self-test "$ORACLE_PATH" "$EVIDENCE/self-test.json" | tee "$EVIDENCE/self-test.log"
+      - name: Verify independent Cedar adjudicator
+        if: always() && (steps.diff.outcome == 'success' || steps.diff.outcome == 'failure')
         env:
-          RID: ${{ matrix.rid }}
-          TFM: ${{ matrix.tfm }}
-          ADJUDICATOR_PATH: ${{ steps.build-adjudicator.outputs.path }}
-
+          ADJUDICATOR_PATH: ${{ steps.adjudicator.outputs.path }}
+        run: bash scripts/verify-adjudicator.sh
       - name: Verify differential results
-        if: steps.platform-filter.outputs.run == 'true'
-        run: ./scripts/verify-results.sh
-        env:
-          RID: ${{ matrix.rid }}
-          TFM: ${{ matrix.tfm }}
-
-      - name: Upload differential evidence
+        if: always() && (steps.diff.outcome == 'success' || steps.diff.outcome == 'failure')
+        run: |
+          test "$(jq -r '.summary.total' "$EVIDENCE/observations-corrected-reference.json")" = 124
+          test "$(jq -r '.summary.pending' "$EVIDENCE/observations-corrected-reference.json")" = 0
+          bash scripts/verify-results.sh
+      - name: Upload evidence
+        if: always()
         uses: actions/upload-artifact@v7
-        if: always() && always() && steps.platform-filter.outputs.run == 'true'
         with:
-          name: r5r3-differential-${{ matrix.rid }}-${{ matrix.tfm }}
-          path: |
-            artifacts/r5r3-differential/${{ matrix.rid }}/${{ matrix.tfm }}/*.json
-            artifacts/r5r3-differential/${{ matrix.rid }}/${{ matrix.tfm }}/*.log
+          name: r5r3-public-linux-x64-${{ matrix.tfm }}
+          path: ${{ env.EVIDENCE }}/
+          if-no-files-found: error
           retention-days: 30

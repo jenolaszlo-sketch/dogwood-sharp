@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -15,15 +15,19 @@
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <PublishAot>false</PublishAot>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <ManagePackageVersionsCentrally Condition="'$(UsePublicPolicyPackages)' == 'true'">false</ManagePackageVersionsCentrally>
+    <NuGetLockFilePath Condition="'$(UsePublicPolicyPackages)' == 'true'">$(MSBuildProjectDirectory)/packages.public.lock.json</NuGetLockFilePath>
   </PropertyGroup>
 
-  <ItemGroup>
+  <ItemGroup Condition="'$(UsePublicPolicyPackages)' != 'true'">
     <PackageReference Include="CedarSharp" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="../../../../../../src/DogwoodSharp.CedarSharp/DogwoodSharp.CedarSharp.csproj" />
   </ItemGroup>
 
-</Project>
+  <ItemGroup Condition="'$(UsePublicPolicyPackages)' == 'true'">
+    <PackageReference Include="CedarSharp" Version="[1.1.0-rc.1]" />
+    <PackageReference Include="DogwoodSharp" Version="[0.2.0-rc.1]" />
+    <PackageReference Include="DogwoodSharp.CedarSharp" Version="[0.1.0-experimental.2-rc.1]" />
+  </ItemGroup>
 
+</Project>
