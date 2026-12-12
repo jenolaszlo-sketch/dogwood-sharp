@@ -7,19 +7,19 @@ or their contributors. Dogwood and Cedar are Apache-2.0 projects.
 Preview release candidate packages
 ----------------------------------
 
-The public DogwoodSharp 0.2.0-rc.1 candidate contains native Dogwood bridge
+The corrective DogwoodSharp 0.2.0-rc.2 candidate contains native Dogwood bridge
 images and manifests for win-x64 and linux-x64. The experimental
-DogwoodSharp.CedarSharp 0.1.0-experimental.2-rc.1 candidate is managed-only
-and requires DogwoodSharp 0.2.0-rc.1 and CedarSharp 1.1.0-rc.1.
+DogwoodSharp.CedarSharp 0.1.0-experimental.2-rc.2 candidate is managed-only
+and requires DogwoodSharp 0.2.0-rc.2 and CedarSharp 1.1.0-rc.1.
 
 The native bridge is built from dogwood-policy/dogwood 1.2.1 at revision
 0fd0c6c7c7d630b879dd90debfd8ac571c56ae47 with Cedar 4.14.0 (G3-ALIGN-01
 aligned pin; upstream v4.14.0 is 5e54be8a16f3f346eb542e4feca587bfb962ebd1).
 The applicable Apache-2.0 license and upstream attribution remain in force.
 
-This NOTICE is not represented as the complete resolved native dependency
-license/notice inventory; a complete inventory must be collected and reviewed
-before any distribution decision.
+The core candidate includes the locked Windows and Linux native dependency
+inventory and available attribution texts under third-party/. Review the
+inventory and any outstanding text requirements before distribution.
 
 These packages are preview release candidates only. Their presence in a local
 candidate directory or CI artifact is **not authorization to publish, sign,

@@ -1,0 +1,82 @@
+name: Policy Store corrective candidate packages
+
+on:
+  push:
+    branches: ['commission/policy-store-remediation-01']
+    paths:
+      - 'eng/**'
+      - 'qualification/**'
+      - '.github/workflows/policy-store-remediation-candidate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: |
+            8.0.428
+            10.0.404
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          toolchain: 1.99.1
+          cache: false
+      - name: Inventory the locked native graph and verify upstream release images
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          python3 eng/RemediationNoticeInventory.py artifacts/native-notices
+          ./eng/Stage-RemediationNative.ps1 -Root "$env:RUNNER_TEMP/unchanged-native"
+      - name: Pack and independently inspect the two successor archives
+        shell: pwsh
+        run: |
+          ./eng/Pack-PackageCandidates.ps1 -NativeAssetsRoot "$env:RUNNER_TEMP/unchanged-native" -OutputPath artifacts/remediation/candidates -DependencyOutputPath artifacts/remediation/dependencies -ReportPath artifacts/remediation/pack-report.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: remediation-candidate-feed
+          path: artifacts/remediation/
+          if-no-files-found: error
+          retention-days: 30
+  consume:
+    needs: pack
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: windows-2025, rid: win-x64}
+          - {os: ubuntu-24.04, rid: linux-x64}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: |
+            8.0.428
+            10.0.404
+      - uses: actions/download-artifact@v7
+        with:
+          name: remediation-candidate-feed
+          path: artifacts/remediation
+      - name: Test the actual candidates through offline locked package restore
+        shell: pwsh
+        env:
+          QUALIFICATION_RID: ${{ matrix.rid }}
+        run: ./qualification/PolicyStore.Remediation/Test-Candidate.ps1 -Feed artifacts/remediation -Rid $env:QUALIFICATION_RID -Evidence artifacts/remediation-consumer
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: remediation-candidate-consumer-${{ matrix.rid }}
+          path: artifacts/remediation-consumer/
+          if-no-files-found: error
+          retention-days: 30

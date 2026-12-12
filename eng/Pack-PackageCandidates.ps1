@@ -26,9 +26,9 @@ $stableId = 'DogwoodSharp'
 # POLICY-STORE-PUB-01: the release versions are also the checked-in project
 # Version values since the qualified-candidate integration; the pack-time
 # identity is pinned here so the producer run is independent of project edits.
-$stableVersion = '0.2.0-rc.1'
+$stableVersion = '0.2.0-rc.2'
 $experimentalId = 'DogwoodSharp.CedarSharp'
-$experimentalVersion = '0.1.0-experimental.2-rc.1'
+$experimentalVersion = '0.1.0-experimental.2-rc.2'
 
 function Invoke-Dotnet([string[]] $Arguments) {
     & $DotNetPath @Arguments
@@ -92,6 +92,8 @@ try {
         } |
         Remove-Item -Force
 
+    $sourceCommit = (& git rev-parse HEAD).Trim()
+    if ($sourceCommit -cnotmatch '^[0-9a-f]{40}$') { throw 'Candidate source commit is unavailable.' }
     $stableProject = Join-Path $repositoryRootPath 'src/DogwoodSharp/DogwoodSharp.csproj'
     $experimentalProject = Join-Path $repositoryRootPath 'src/DogwoodSharp.CedarSharp/DogwoodSharp.CedarSharp.csproj'
     $stableLock = Join-Path $repositoryRootPath 'src/DogwoodSharp/packages.lock.json'
@@ -117,6 +119,7 @@ try {
         # Version stays at the qualification-candidate value so historical probe
         # lockfiles and the qualified restore graph remain reproducible.
         "-p:PackageVersion=$stableVersion",
+        "-p:RepositoryCommit=$sourceCommit",
         "-p:InformationalVersion=$stableVersion",
         "-p:DogwoodSharpNativeAssetsRoot=$nativeAssetsRootPath",
         "-p:DogwoodSharpPackageShell=$packageShellPath",
@@ -129,6 +132,8 @@ try {
         '-p:ContinuousIntegrationBuild=true',
         '-p:DeterministicTimestamp=true',
         "-p:PackageVersion=$experimentalVersion",
+        "-p:RepositoryCommit=$sourceCommit",
+        "-p:NuspecProperties=SourceRevision=$sourceCommit",
         "-p:InformationalVersion=$experimentalVersion",
         "-p:DogwoodSharpNativeAssetsRoot=$nativeAssetsRootPath",
         "-p:DogwoodSharpPackageShell=$packageShellPath",

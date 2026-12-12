@@ -5,7 +5,7 @@
     <!-- RELEASE-QUAL-01: proposed release candidate (D-A307): aligned engine
          (dogwood 1.2.1 @ 0fd0c6c7 on Cedar 4.14.0). Never publish a -g3align.*
          research suffix; RC label per owner-confirmed scheme. -->
-    <Version>0.2.0-rc.1</Version>
+    <Version>0.2.0-rc.2</Version>
     <Authors>DogwoodSharp contributors</Authors>
     <Description>Dogwood policy parsing, schema validation and policy lowering for .NET using the pinned native Dogwood parser.</Description>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
@@ -40,6 +40,7 @@
     <InternalsVisibleTo Include="DogwoodSharp.CedarSharp.Tests" />
     <InternalsVisibleTo Include="PrepProbe" />
     <None Include="../../README.md;../../LICENSE;../../NOTICE" Pack="true" PackagePath="/" />
+    <None Include="../../artifacts/native-notices/**/*" Pack="true" PackagePath="third-party/%(RecursiveDir)%(Filename)%(Extension)" />
     <!-- NuGet selects the matching runtime-native item and flattens it into a consuming
          application's publish root. The pack target below refuses to produce a package unless
          all three image/manifest pairs exist and match their pinned identities and hashes. -->

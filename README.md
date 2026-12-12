@@ -9,10 +9,10 @@ augmented-schema export. D3 adds an **experimental** CedarSharp evaluation
 adapter in a separate package. D1, D2 and D3 are formally closed for the
 reconciled subjects recorded in the owner acceptance records.
 
-The public release candidates are **DogwoodSharp 0.2.0-rc.1** and
-**DogwoodSharp.CedarSharp 0.1.0-experimental.2-rc.1**.
+The corrective candidates are **DogwoodSharp 0.2.0-rc.2** and
+**DogwoodSharp.CedarSharp 0.1.0-experimental.2-rc.2**.
 See the [public RC qualification boundary](docs/production-qualification.md)
-for the current scope and outstanding assurance work.
+for the current scope and outstanding assurance work. The currently published Dogwood packages remain at their prior rc.1 versions.
 
 ```csharp
 using DogwoodSharp;
@@ -25,8 +25,8 @@ Console.WriteLine(result.PolicyCount);
 
 | Package | Version | Status |
 | --- | --- | --- |
-| `DogwoodSharp` | `0.2.0-rc.1` | Preview. D1/D2 stable surface; D3 export surface is internal. |
-| `DogwoodSharp.CedarSharp` | `0.1.0-experimental.2-rc.1` | Experimental D3 adapter. Exact dependencies on `DogwoodSharp` and `CedarSharp 1.1.0-rc.1`. |
+| `DogwoodSharp` | `0.2.0-rc.2` | Preview. D1/D2 stable surface; D3 export surface is internal. |
+| `DogwoodSharp.CedarSharp` | `0.1.0-experimental.2-rc.2` | Experimental D3 adapter. Exact dependencies on `DogwoodSharp` and `CedarSharp 1.1.0-rc.1`. |
 | `CedarSharp` | `1.1.0-rc.1` | External dependency, distributed separately. |
 
 ## Supported matrix

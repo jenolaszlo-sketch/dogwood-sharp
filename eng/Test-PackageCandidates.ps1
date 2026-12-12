@@ -22,9 +22,9 @@ if (!$RepositoryRoot) {
 }
 
 $stableId = 'DogwoodSharp'
-$stableVersion = '0.2.0-rc.1'
+$stableVersion = '0.2.0-rc.2'
 $experimentalId = 'DogwoodSharp.CedarSharp'
-$experimentalVersion = '0.1.0-experimental.2-rc.1'
+$experimentalVersion = '0.1.0-experimental.2-rc.2'
 $tfms = @('net8.0', 'net10.0')
 # G3-ALIGN-01: the aligned candidate packages carry win-x64 and linux-x64 only;
 # no osx-arm64 asset was built for them, so the osx RID is excluded here.
@@ -206,6 +206,8 @@ function Get-NuspecMetadata([string] $NuspecText) {
         throw 'The package nuspec has no exact id or version.'
     }
 
+    $repository = $xml.SelectSingleNode("//*[local-name()='metadata']/*[local-name()='repository']")
+    $repositoryCommit = if ($null -ne $repository) { $repository.GetAttribute('commit') } else { '' }
     $dependencies = @()
     $groups = @($xml.SelectNodes("//*[local-name()='metadata']/*[local-name()='dependencies']/*[local-name()='group']"))
     foreach ($group in $groups) {
@@ -222,6 +224,7 @@ function Get-NuspecMetadata([string] $NuspecText) {
     return [pscustomobject]@{
         id = $idNode.InnerText
         version = $versionNode.InnerText
+        repositoryCommit = $repositoryCommit
         dependencies = $dependencies
     }
 }
@@ -364,7 +367,10 @@ if (!(Test-Path -LiteralPath $cargoLockPath -PathType Leaf)) {
 }
 $expectedCargoLockHash = Get-CanonicalCargoLockSha256 $cargoLockPath
 
+$sourceCommit = (& git -C $repositoryRootPath rev-parse HEAD).Trim()
+if ($sourceCommit -cnotmatch '^[0-9a-f]{40}$') { throw 'Candidate source commit is unavailable.' }
 $report = [ordered]@{
+    sourceCommit = $sourceCommit
     cargoLockSha256 = $expectedCargoLockHash
     stable = [ordered]@{}
     experimental = [ordered]@{}
@@ -382,6 +388,10 @@ foreach ($candidate in @(
     $metadata = Get-NuspecMetadata (Get-EntryText $nuspecEntry[0])
     if ([string] $metadata.id -cne $candidate.id) { throw "The $($candidate.kind) package ID is wrong." }
     if ([string] $metadata.version -cne $candidate.version) { throw "The $($candidate.kind) package version is wrong." }
+
+    if ($metadata.repositoryCommit -cne $sourceCommit) {
+        throw "The $($candidate.kind) archive is not bound to the exact source commit."
+    }
 
     $coreProperties = @($entryNames | Where-Object { $_ -ceq 'package/services/metadata/core-properties/nuget.psmdcp' })
     if ($coreProperties.Count -ne 1) { throw "The $($candidate.kind) package has unexpected core-properties metadata." }
@@ -407,6 +417,32 @@ foreach ($candidate in @(
         }
     }
 
+    $noticeCounts = [ordered]@{}
+    if ($candidate.kind -eq 'stable') {
+        foreach ($rid in $expectedRids) {
+            $name = "third-party/$rid/inventory.json"
+            $entry = @($entries | Where-Object FullName -CEQ $name)
+            if ($entry.Count -ne 1) { throw "Missing or duplicate native notice inventory for $rid." }
+            $inventory = ConvertFrom-StrictJson (Get-EntryText $entry[0]) "The native notice inventory for $rid"
+            if ($inventory.rid -cne $rid -or $inventory.target -cne $nativeTargets[$rid] -or
+                $inventory.cargoLockSha256 -cne $expectedCargoLockHash -or @($inventory.dependencies).Count -eq 0) {
+                throw "Unexpected source identity or empty dependency inventory for $rid."
+            }
+            $allowed += $name
+            $noticeCounts[$rid] = [ordered]@{ dependencies = @($inventory.dependencies).Count; textReviewRequired = @($inventory.textReviewRequired) }
+            foreach ($dependency in $inventory.dependencies) {
+                foreach ($text in $dependency.texts) {
+                    if ($text.path -notmatch "^$rid/[^/]+/[^/]+$" -or $text.path -match '(^|/)\.\.?(\/|$)') { throw "Unexpected notice path for $rid." }
+                    $noticePath = "third-party/$($text.path)"
+                    $leaf = @($entries | Where-Object FullName -CEQ $noticePath)
+                    if ($leaf.Count -ne 1 -or (Get-EntrySha256 $leaf[0]) -cne $text.sha256) {
+                        throw "Missing notice or digest mismatch: $noticePath."
+                    }
+                    if ($noticePath -cnotin $allowed) { $allowed += $noticePath }
+                }
+            }
+        }
+    }
     Assert-ExactEntrySet $entryNames $allowed "The $($candidate.kind) package contains unexpected or missing files"
 
     $readmeEntry = @($entries | Where-Object FullName -CEQ 'README.md')
@@ -457,6 +493,7 @@ foreach ($candidate in @(
         symbols = $symbolsReport
         dependencies = @($metadata.dependencies | ForEach-Object { "$($_.targetFramework):$($_.id):$($_.version)" })
         nativeAssets = $nativeReport
+        notices = $noticeCounts
     }
     $report[$candidate.kind] = $candidateReport
 
@@ -572,13 +609,13 @@ if (Test-Path -LiteralPath $CedarSharpPackagePath -PathType Leaf) {
         entriesSha256 = $aggregateHash
         nativeAssets = $cedarNativeReport
     }
-    Write-Host "CedarSharp package verified: 1.0.0 / $actualCedarHash / $($cedarEntryNames.Count) entries"
+    Write-Host "CedarSharp package verified: 1.1.0-rc.1 / $actualCedarHash / $($cedarEntryNames.Count) entries"
 }
 elseif ($RequireCedarSharpPackage) {
-    throw "The exact CedarSharp 1.0.0 package is required but was not found locally: $CedarSharpPackagePath"
+    throw "The exact CedarSharp 1.1.0-rc.1 package is required but was not found locally: $CedarSharpPackagePath"
 }
 else {
-    Write-Warning "CedarSharp 1.0.0 is not locally available; its exact package contents and hashes were not verified in this run: $CedarSharpPackagePath"
+    Write-Warning "CedarSharp 1.1.0-rc.1 is not locally available; its exact package contents and hashes were not verified in this run: $CedarSharpPackagePath"
     $report.cedarSharp = [ordered]@{ verified = $false; path = $CedarSharpPackagePath }
 }
 

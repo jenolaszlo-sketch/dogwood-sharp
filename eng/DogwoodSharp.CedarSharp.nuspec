@@ -2,21 +2,21 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
   <metadata>
     <id>DogwoodSharp.CedarSharp</id>
-    <version>0.1.0-experimental.2-rc.1</version>
+    <version>0.1.0-experimental.2-rc.2</version>
     <authors>DogwoodSharp contributors</authors>
-    <description>Experimental CedarSharp authorization adapter for DogwoodSharp. Release-qual-01 candidate pinned to DogwoodSharp 0.2.0-rc.1 and CedarSharp 1.1.0-rc.1 (Cedar 4.14.0). Publication requires separate owner authorization.</description>
+    <description>Experimental CedarSharp authorization adapter for DogwoodSharp. Corrective candidate pinned to DogwoodSharp 0.2.0-rc.2 and CedarSharp 1.1.0-rc.1 (Cedar 4.14.0). Publication requires separate owner authorization.</description>
     <license type="expression">Apache-2.0</license>
     <readme>README.md</readme>
     <projectUrl>https://github.com/jenolaszlo-sketch/dogwood-sharp</projectUrl>
     <tags>dogwood cedar authorization temporal experimental</tags>
-    <repository type="git" url="https://github.com/jenolaszlo-sketch/dogwood-sharp" />
+    <repository type="git" url="https://github.com/jenolaszlo-sketch/dogwood-sharp" commit="$SourceRevision$" />
     <dependencies>
       <group targetFramework="net8.0">
-        <dependency id="DogwoodSharp" version="[0.2.0-rc.1]" />
+        <dependency id="DogwoodSharp" version="[0.2.0-rc.2]" />
         <dependency id="CedarSharp" version="[1.1.0-rc.1]" />
       </group>
       <group targetFramework="net10.0">
-        <dependency id="DogwoodSharp" version="[0.2.0-rc.1]" />
+        <dependency id="DogwoodSharp" version="[0.2.0-rc.2]" />
         <dependency id="CedarSharp" version="[1.1.0-rc.1]" />
       </group>
     </dependencies>
