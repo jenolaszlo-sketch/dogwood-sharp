@@ -33,12 +33,17 @@ public enum CedarBundleFailure
 /// </summary>
 public sealed class CedarBundleException : Exception
 {
-    internal CedarBundleException(CedarBundleFailure failure, string message, Exception? inner = null)
+    internal CedarBundleException(CedarBundleFailure failure, string message, Exception? inner = null,
+        DogwoodValidationResult? validation = null)
         : base(message, inner)
     {
         Failure = failure;
+        Validation = validation;
     }
 
     /// <summary>The failure category.</summary>
     public CedarBundleFailure Failure { get; }
+
+    /// <summary>The Dogwood validation outcome when construction stopped before a complete export.</summary>
+    public DogwoodValidationResult? Validation { get; }
 }

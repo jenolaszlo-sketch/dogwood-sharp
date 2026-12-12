@@ -1,0 +1,72 @@
+name: Policy Store remediation source regressions
+
+on:
+  push:
+    branches: ['commission/policy-store-remediation-01']
+    paths:
+      - 'src/**'
+      - 'tests/DogwoodSharp.CedarSharp.Tests/**'
+      - 'eng/Stage-RemediationNative.ps1'
+      - '.github/workflows/policy-store-remediation-source.yml'
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'tests/DogwoodSharp.CedarSharp.Tests/**'
+      - 'eng/Stage-RemediationNative.ps1'
+      - '.github/workflows/policy-store-remediation-source.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: windows-2025, rid: win-x64}
+          - {os: ubuntu-24.04, rid: linux-x64}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: |
+            8.0.428
+            10.0.404
+      - name: Build managed source and run both frameworks with the verified unchanged native
+        shell: pwsh
+        env:
+          QUALIFICATION_RID: ${{ matrix.rid }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $native = Join-Path $env:RUNNER_TEMP 'policy-remediation-native'
+          ./eng/Stage-RemediationNative.ps1 -Root $native
+          $project = 'tests/DogwoodSharp.CedarSharp.Tests'
+          dotnet restore $project --locked-mode
+          dotnet build $project -c Release --no-restore
+          $result = Join-Path $PWD 'artifacts/remediation-source'
+          $failed = $false
+          foreach ($tfm in 'net8.0','net10.0') {
+            $relative = "runtimes/$env:QUALIFICATION_RID/native"
+            $target = Join-Path "$project/bin/Release/$tfm" $relative
+            New-Item -ItemType Directory -Force -Path $target | Out-Null
+            Get-ChildItem (Join-Path $native $relative) -File | Copy-Item -Destination $target
+            $PSNativeCommandUseErrorActionPreference = $false
+            dotnet test $project -f $tfm -c Release --no-build --results-directory $result --logger "trx;LogFileName=$tfm.trx"
+            if ($LASTEXITCODE -ne 0) { $failed = $true }
+            $PSNativeCommandUseErrorActionPreference = $true
+          }
+          if ($failed) { throw 'At least one managed source regression cell failed.' }
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: remediation-source-${{ matrix.rid }}
+          path: artifacts/remediation-source/*.trx
+          if-no-files-found: error
+          retention-days: 30

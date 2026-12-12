@@ -134,7 +134,7 @@ public sealed class DogwoodCedarAuthorizer : IDisposable
         {
             throw new CedarBundleException(
                 CedarBundleFailure.LoweringNotExported,
-                "The lowering did not export a complete validated bundle.");
+                "The lowering did not export a complete validated bundle.", validation: export.Validation);
         }
 
         foreach (var rule in export.Rules)
@@ -744,7 +744,9 @@ public sealed class DogwoodCedarAuthorizer : IDisposable
         _ when message.Contains("while parsing context", StringComparison.Ordinal)
             || message.Contains("record to have an attribute", StringComparison.Ordinal) => CedarDiagnosticCategory.MissingAttribute,
         _ when message.Contains("is not valid for", StringComparison.Ordinal) => CedarDiagnosticCategory.ScopeMismatch,
-        _ when message.Contains("does not exist in the supplied schema", StringComparison.Ordinal) => CedarDiagnosticCategory.UndeclaredAction,
+        _ when message.Contains("does not exist in the supplied schema", StringComparison.Ordinal)
+            || (message.StartsWith("action `", StringComparison.Ordinal)
+                && message.EndsWith("` is not defined in the supplied schema", StringComparison.Ordinal)) => CedarDiagnosticCategory.UndeclaredAction,
         _ when message.Contains("does not exist", StringComparison.Ordinal) => CedarDiagnosticCategory.MissingEntity,
         _ => CedarDiagnosticCategory.OperationError
     };
