@@ -58,7 +58,16 @@ jobs:
           $output = Join-Path $env:GITHUB_WORKSPACE 'artifacts/product-mutation'
           dotnet tool list --tool-path "$env:RUNNER_TEMP/stryker" | Tee-Object "$output/tool-version.txt"
           $selection = Get-Content -Raw ../../qualification/PolicyStore.Remediation/stryker-config.json | ConvertFrom-Json
-          $selection.'stryker-config'.mutate = @('**/DogwoodCedarAuthorizer.cs{741..752}', '**/CedarBundleException.cs')
+          # Stryker 4 uses UTF-16 character offsets, computed from the checked-out bytes.
+          $source = [IO.File]::ReadAllText((Resolve-Path '../../src/DogwoodSharp.CedarSharp/DogwoodCedarAuthorizer.cs').Path)
+          $start = $source.IndexOf('private static CedarAuthorizationStage ClassifyStage(', [StringComparison]::Ordinal)
+          $end = $source.IndexOf('private static CedarAuthorizationResult Fail(', [StringComparison]::Ordinal)
+          if ($start -lt 0 -or $end -le $start) { throw 'Diagnostic selection anchors missing or out of order' }
+          $selection.'stryker-config'.mutate = @(
+            ('**/DogwoodCedarAuthorizer.cs{' + $start + '..' + $end + '}'),
+            '**/CedarBundleException.cs',
+            '**/DogwoodTrustedRuntime.cs'
+          )
           $config = Join-Path $env:RUNNER_TEMP 'remediation-diagnostic-stryker.json'
           $selection | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $config -Encoding utf8
           Copy-Item -LiteralPath $config -Destination "$output/selection.json"
