@@ -86,6 +86,8 @@ jobs:
       - name: Restore and verify public packages without native staging
         run: |
           if [[ "$RID" == "win-x64" ]]; then RUNNER_TEMP="$(cygpath -m "$RUNNER_TEMP")"; fi
+          # MSVC sets Platform=x64 and changes the managed probe's output directory.
+          unset Platform PLATFORM
           export NUGET_PACKAGES="$RUNNER_TEMP/r5r3-public"
           mkdir -p "$EVIDENCE"
           dotnet restore "$PROBE_DIR/R5R1Probe.csproj" --configfile "$PROBE_DIR/NuGet.public.config" --locked-mode --no-http-cache -p:UsePublicPolicyPackages=true
