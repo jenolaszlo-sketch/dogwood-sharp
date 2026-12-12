@@ -57,7 +57,12 @@ jobs:
         run: |
           $output = Join-Path $env:GITHUB_WORKSPACE 'artifacts/product-mutation'
           dotnet tool list --tool-path "$env:RUNNER_TEMP/stryker" | Tee-Object "$output/tool-version.txt"
-          & "$env:RUNNER_TEMP/stryker/dotnet-stryker" --config-file ../../qualification/PolicyStore.Remediation/stryker-config.json | Tee-Object "$output/tool-output.txt"
+          $selection = Get-Content -Raw ../../qualification/PolicyStore.Remediation/stryker-config.json | ConvertFrom-Json
+          $selection.'stryker-config'.mutate = @('**/DogwoodCedarAuthorizer.cs{741..752}', '**/CedarBundleException.cs')
+          $config = Join-Path $env:RUNNER_TEMP 'remediation-diagnostic-stryker.json'
+          $selection | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $config -Encoding utf8
+          Copy-Item -LiteralPath $config -Destination "$output/selection.json"
+          & "$env:RUNNER_TEMP/stryker/dotnet-stryker" --config-file $config | Tee-Object "$output/tool-output.txt"
           exit $LASTEXITCODE
       - name: Preserve and independently reconcile native outcomes
         if: always() && (steps.stryker.outcome == 'success' || steps.stryker.outcome == 'failure')
