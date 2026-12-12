@@ -143,4 +143,31 @@ public sealed class RemediationContractTests
             Assert.Contains(result.Errors, diagnostic => diagnostic.Category == CedarDiagnosticCategory.EntityConformance);
         }
     }
+
+
+    [Theory]
+    [InlineData("action `App::Action::\"read\"` is not defined in the supplied schema", CedarDiagnosticCategory.UndeclaredAction)]
+    [InlineData("action `App::Action::\"read\"` is unavailable", CedarDiagnosticCategory.OperationError)]
+    [InlineData("entity `App::User::\"alice\"` is not defined in the supplied schema", CedarDiagnosticCategory.OperationError)]
+    [InlineData("unknown native failure", CedarDiagnosticCategory.OperationError)]
+    [InlineData("entity does not exist", CedarDiagnosticCategory.MissingEntity)]
+    public void DiagnosticClassificationRequiresTheCompleteUndeclaredActionShape(
+        string message, CedarDiagnosticCategory expected)
+    {
+        // Direct classifier coverage lets the negative controls isolate each half of the native message.
+        var classify = typeof(DogwoodCedarAuthorizer).GetMethod("Classify",
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+        Assert.NotNull(classify);
+        Assert.Equal(expected, Assert.IsType<CedarDiagnosticCategory>(classify.Invoke(null, [message])));
+    }
+
+    [Fact]
+    public void TrustedProviderFactoriesRejectNullAtThePublicBoundary()
+    {
+        Assert.Throws<ArgumentNullException>("name", () => DogwoodTrustedProviderOutcome.Succeeded(null!, "true"));
+        Assert.Throws<ArgumentNullException>("valueJson", () => DogwoodTrustedProviderOutcome.Succeeded("App::Provider", null!));
+        Assert.Throws<ArgumentNullException>("name", () => DogwoodTrustedProviderOutcome.Omitted(null!));
+        Assert.Throws<ArgumentNullException>("name", () => DogwoodTrustedProviderOutcome.Failed(null!, "Failure"));
+        Assert.Throws<ArgumentNullException>("message", () => DogwoodTrustedProviderOutcome.Failed("App::Provider", null!));
+    }
 }

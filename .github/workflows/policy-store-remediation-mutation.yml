@@ -5,6 +5,7 @@ on:
     branches: ['commission/policy-store-remediation-01']
     paths:
       - 'qualification/PolicyStore.Remediation/stryker-config.json'
+      - 'tests/DogwoodSharp.CedarSharp.Tests/RemediationContractTests.cs'
       - '.github/workflows/policy-store-remediation-mutation.yml'
   workflow_dispatch:
 
