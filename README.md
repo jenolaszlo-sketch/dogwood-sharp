@@ -9,11 +9,10 @@ augmented-schema export. D3 adds an **experimental** CedarSharp evaluation
 adapter in a separate package. D1, D2 and D3 are formally closed for the
 reconciled subjects recorded in the owner acceptance records.
 
-This repository is prepared for the first public preview release,
-**`DogwoodSharp 0.1.0-preview.1`** with the experimental adapter
-**`DogwoodSharp.CedarSharp 0.1.0-experimental.1`**. Publication is subject to
-separate explicit owner authorization; no package has been published by this
-repository preparation.
+The public release candidates are **DogwoodSharp 0.2.0-rc.1** and
+**DogwoodSharp.CedarSharp 0.1.0-experimental.2-rc.1**.
+See the [public RC qualification boundary](docs/production-qualification.md)
+for the current scope and outstanding assurance work.
 
 ```csharp
 using DogwoodSharp;
@@ -26,9 +25,9 @@ Console.WriteLine(result.PolicyCount);
 
 | Package | Version | Status |
 | --- | --- | --- |
-| `DogwoodSharp` | `0.1.0-preview.1` | Preview. D1/D2 stable surface; D3 export surface is internal. |
-| `DogwoodSharp.CedarSharp` | `0.1.0-experimental.1` | Experimental D3 adapter. Exact dependencies on `DogwoodSharp` and `CedarSharp 1.0.0`. |
-| `CedarSharp` | `1.0.0` | External dependency, not repacked. |
+| `DogwoodSharp` | `0.2.0-rc.1` | Preview. D1/D2 stable surface; D3 export surface is internal. |
+| `DogwoodSharp.CedarSharp` | `0.1.0-experimental.2-rc.1` | Experimental D3 adapter. Exact dependencies on `DogwoodSharp` and `CedarSharp 1.1.0-rc.1`. |
+| `CedarSharp` | `1.1.0-rc.1` | External dependency, distributed separately. |
 
 ## Supported matrix
 
@@ -36,9 +35,8 @@ Console.WriteLine(result.PolicyCount);
 | --- | --- | --- |
 | Windows Server 2025 | `win-x64` | `net8.0`, `net10.0` |
 | Ubuntu 24.04 | `linux-x64` | `net8.0`, `net10.0` |
-| macOS 15 (ARM64) | `osx-arm64` | `net8.0`, `net10.0` |
 
-No other platform, RID or framework is claimed. The Windows native image is
+macOS ARM64 is deferred for these package versions. The Windows native image is
 bound by the exact release-candidate SHA-256; same-source builds can differ in
 embedded PE/debug metadata.
 
@@ -74,11 +72,9 @@ register and FCN-05 scope are preserved in the qualification records.
 
 ### Known qualifications
 
-- **CedarSharp native provenance.** The published `CedarSharp 1.0.0` package
-  and all three native images are hash-verified and the package nuspec commit
-  is recoverable. The native manifests declare a `sourceCommit` that is not
-  recoverable. This release does not claim source reproducibility of the
-  external native; the published package/native hashes are binding.
+- **CedarSharp native provenance.** The CedarSharp 1.1.0-rc.1 archive
+  and its two native images were bound to hosted publication evidence.
+  Deploy the exact verified archive and native assets for the target RID.
 - **Windows native metadata.** Same-source/lock Windows builds can differ only
   in embedded PE/debug timestamps and the PDB GUID. The exact release-candidate
   hash is the binding identity; normalized equality is not a publication

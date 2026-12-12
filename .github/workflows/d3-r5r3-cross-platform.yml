@@ -5,6 +5,11 @@ on:
     branches:
       - main
       - 'commission/policy-store-production-qualification-01'
+  pull_request:
+    paths:
+      - '.github/workflows/d3-r5r3-cross-platform.yml'
+      - 'scripts/**'
+      - 'docs/reviews/d3-impl-01-r5-r3/evidence/**'
   workflow_dispatch:
 
 permissions:
@@ -12,19 +17,25 @@ permissions:
 
 jobs:
   differential:
-    name: Exact public packages against historical corrected oracle / ${{ matrix.tfm }}
+    name: Exact public packages against historical corrected oracle / ${{ matrix.platform.rid }} / ${{ matrix.tfm }}
     strategy:
       fail-fast: false
       matrix:
         tfm: [net8.0, net10.0]
-    runs-on: ubuntu-24.04
+        platform:
+          - {rid: linux-x64, runner: ubuntu-24.04}
+          - {rid: win-x64, runner: windows-2025}
+    runs-on: ${{ matrix.platform.runner }}
+    defaults:
+      run:
+        shell: bash
     timeout-minutes: 45
     env:
       DOGWOOD_PINNED_REV: 929f49e7305534ac61ef06cf8e47269c596dc851
-      RID: linux-x64
+      RID: ${{ matrix.platform.rid }}
       TFM: ${{ matrix.tfm }}
       PROBE_DIR: docs/reviews/d3-impl-01-r5-r3/evidence/differential/probe
-      EVIDENCE: artifacts/r5r3-differential/linux-x64/${{ matrix.tfm }}
+      EVIDENCE: artifacts/r5r3-differential/${{ matrix.platform.rid }}/${{ matrix.tfm }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -41,9 +52,19 @@ jobs:
           toolchain: 1.99.1
           cache: false
       - name: Install oracle prerequisites
+        if: matrix.platform.rid == 'linux-x64'
         run: |
           sudo apt-get update
           sudo apt-get install -y libclang-dev pkg-config
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: matrix.platform.rid == 'win-x64'
+      - name: Select the Windows native linker
+        if: matrix.platform.rid == 'win-x64'
+        shell: pwsh
+        run: |
+          $link = Join-Path $env:VCToolsInstallDir 'bin/Hostx64/x64'
+          if (-not (Test-Path -LiteralPath (Join-Path $link 'link.exe'))) { throw 'MSVC linker missing' }
+          "MSVC_LINK_DIR=$link" >> $env:GITHUB_ENV
       - name: Fetch frozen Dogwood for the historical oracle
         id: upstream
         run: bash scripts/fetch-dogwood.sh
@@ -59,9 +80,12 @@ jobs:
         run: bash scripts/build-oracle.sh "$PATCHED_ROOT"
       - name: Build independent Cedar adjudicator
         id: adjudicator
-        run: bash scripts/build-adjudicator.sh
+        run: |
+          if [[ -n "${MSVC_LINK_DIR:-}" ]]; then export PATH="$(cygpath -u "$MSVC_LINK_DIR"):$PATH"; fi
+          bash scripts/build-adjudicator.sh
       - name: Restore and verify public packages without native staging
         run: |
+          if [[ "$RID" == "win-x64" ]]; then RUNNER_TEMP="$(cygpath -m "$RUNNER_TEMP")"; fi
           export NUGET_PACKAGES="$RUNNER_TEMP/r5r3-public"
           mkdir -p "$EVIDENCE"
           dotnet restore "$PROBE_DIR/R5R1Probe.csproj" --configfile "$PROBE_DIR/NuGet.public.config" --locked-mode --no-http-cache -p:UsePublicPolicyPackages=true
@@ -76,12 +100,21 @@ jobs:
           ) | tee "$EVIDENCE/public-archive-digests.log"
           (
             cd "$PROBE_DIR/bin/Release/$TFM"
-            cat <<'DIGESTS' | sha256sum --check
+            if [[ "$RID" == "win-x64" ]]; then
+              cat <<'DIGESTS' | sha256sum --check
+          9168e378402f57609e468f92e430c3c82477c18c32cea2a9ba39c28ebd048cba  runtimes/win-x64/native/cedarsharp_native.dll
+          c128aa474e6dbad1d83ca53b4219e6074341936897c72d798a2850baf0f40add  runtimes/win-x64/native/cedarsharp-native.json
+          12274e994736f8697b1d122d9c9c93178a6023e92cb7c28d4bcb9d0e66fd6e22  runtimes/win-x64/native/dogwoodsharp_bridge.dll
+          bedb4138c7d3ef480c10e0e6f1923c21f2f2f548d71a698275c9b87162fc4125  runtimes/win-x64/native/dogwoodsharp-native.json
+          DIGESTS
+            else
+              cat <<'DIGESTS' | sha256sum --check
           55016cebdc1d9c0060fb3fafcfd969844791495adf59dc3dc1caa595644e9c30  runtimes/linux-x64/native/libcedarsharp_native.so
           63d6e116e4ecadeb17eac7584a3edfe452e8730de9ad77a28c726499f20e3849  runtimes/linux-x64/native/cedarsharp-native.json
           59c65b7dcc3df84f386e095bd09486360745495fcbfd201504c887e114fa7dd4  runtimes/linux-x64/native/libdogwoodsharp_bridge.so
           cea19a4ae68c7f77b21619347042505f0572d54e979629bdec4cf1b607869fc6  runtimes/linux-x64/native/dogwoodsharp-native.json
           DIGESTS
+            fi
           ) | tee "$EVIDENCE/deployed-native-digests.log"
           cp "$PROBE_DIR/obj/project.assets.json" "$EVIDENCE/project.assets.json"
       - name: Run unchanged full differential
@@ -113,7 +146,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: r5r3-public-linux-x64-${{ matrix.tfm }}
+          name: r5r3-public-${{ matrix.platform.rid }}-${{ matrix.tfm }}
           path: ${{ env.EVIDENCE }}/
           if-no-files-found: error
           retention-days: 30
