@@ -138,6 +138,19 @@ function ConvertFrom-StrictJson([string] $Text, [string] $Description) {
     }
 }
 
+function Assert-UniqueJsonMembers([System.Text.Json.JsonElement] $Element) {
+    if ($Element.ValueKind -eq [System.Text.Json.JsonValueKind]::Object) {
+        $names = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+        foreach ($member in $Element.EnumerateObject()) {
+            if (!$names.Add($member.Name)) { throw "Duplicate JSON object member: $($member.Name)" }
+            Assert-UniqueJsonMembers $member.Value
+        }
+    }
+    elseif ($Element.ValueKind -eq [System.Text.Json.JsonValueKind]::Array) {
+        foreach ($item in $Element.EnumerateArray()) { Assert-UniqueJsonMembers $item }
+    }
+}
+
 function Get-ArchiveEntries([string] $Path) {
     $archive = [System.IO.Compression.ZipFile]::OpenRead($Path)
     try {
@@ -423,7 +436,10 @@ foreach ($candidate in @(
             $name = "third-party/$rid/inventory.json"
             $entry = @($entries | Where-Object FullName -CEQ $name)
             if ($entry.Count -ne 1) { throw "Missing or duplicate native notice inventory for $rid." }
-            $inventory = ConvertFrom-StrictJson (Get-EntryText $entry[0]) "The native notice inventory for $rid"
+            $inventoryText = Get-EntryText $entry[0]
+            $parsedInventory = [System.Text.Json.JsonDocument]::Parse($inventoryText)
+            try { Assert-UniqueJsonMembers $parsedInventory.RootElement } finally { $parsedInventory.Dispose() }
+            $inventory = $inventoryText | ConvertFrom-Json
             if ($inventory.rid -cne $rid -or $inventory.target -cne $nativeTargets[$rid] -or
                 $inventory.cargoLockSha256 -cne $expectedCargoLockHash -or @($inventory.dependencies).Count -eq 0) {
                 throw "Unexpected source identity or empty dependency inventory for $rid."

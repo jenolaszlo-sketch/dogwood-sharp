@@ -15,11 +15,11 @@
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <PublishAot>false</PublishAot>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
-    <ManagePackageVersionsCentrally Condition="'$(UsePublicPolicyPackages)' == 'true'">false</ManagePackageVersionsCentrally>
+    <ManagePackageVersionsCentrally Condition="'$(UsePublicPolicyPackages)' == 'true' Or '$(UseCandidatePolicyPackages)' == 'true'">false</ManagePackageVersionsCentrally>
     <NuGetLockFilePath Condition="'$(UsePublicPolicyPackages)' == 'true'">$(MSBuildProjectDirectory)/packages.public.lock.json</NuGetLockFilePath>
   </PropertyGroup>
 
-  <ItemGroup Condition="'$(UsePublicPolicyPackages)' != 'true'">
+  <ItemGroup Condition="'$(UsePublicPolicyPackages)' != 'true' And '$(UseCandidatePolicyPackages)' != 'true'">
     <PackageReference Include="CedarSharp" />
     <ProjectReference Include="../../../../../../src/DogwoodSharp.CedarSharp/DogwoodSharp.CedarSharp.csproj" />
   </ItemGroup>
@@ -28,6 +28,12 @@
     <PackageReference Include="CedarSharp" Version="[1.1.0-rc.1]" />
     <PackageReference Include="DogwoodSharp" Version="[0.2.0-rc.1]" />
     <PackageReference Include="DogwoodSharp.CedarSharp" Version="[0.1.0-experimental.2-rc.1]" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(UseCandidatePolicyPackages)' == 'true'">
+    <PackageReference Include="CedarSharp" Version="[1.1.0-rc.1]" />
+    <PackageReference Include="DogwoodSharp" Version="[0.2.0-rc.2]" />
+    <PackageReference Include="DogwoodSharp.CedarSharp" Version="[0.1.0-experimental.2-rc.2]" />
   </ItemGroup>
 
 </Project>

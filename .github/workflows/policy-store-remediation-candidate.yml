@@ -80,3 +80,84 @@ jobs:
           path: artifacts/remediation-consumer/
           if-no-files-found: error
           retention-days: 30
+  differential:
+    needs: pack
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: windows-2025, rid: win-x64}
+          - {os: ubuntu-24.04, rid: linux-x64}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    env:
+      RID: ${{ matrix.rid }}
+      DOGWOOD_PINNED_REV: 929f49e7305534ac61ef06cf8e47269c596dc851
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: |
+            8.0.428
+            10.0.404
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          toolchain: 1.99.1
+          cache: false
+      - name: Install Linux oracle prerequisites
+        if: matrix.rid == 'linux-x64'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libclang-dev pkg-config
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: matrix.rid == 'win-x64'
+      - name: Select Windows linker
+        if: matrix.rid == 'win-x64'
+        shell: pwsh
+        run: |
+          $link = Join-Path $env:VCToolsInstallDir 'bin/Hostx64/x64'
+          if (-not (Test-Path -LiteralPath (Join-Path $link 'link.exe'))) { throw 'MSVC linker missing' }
+          "MSVC_LINK_DIR=$link" >> $env:GITHUB_ENV
+      - uses: actions/download-artifact@v7
+        with:
+          name: remediation-candidate-feed
+          path: artifacts/remediation
+      - name: Build the unchanged historical oracle
+        id: oracle
+        run: |
+          bash scripts/verify-baseline.sh
+          upstream="$(mktemp)"
+          GITHUB_OUTPUT="$upstream" bash scripts/fetch-dogwood.sh
+          source_path="$(sed -n 's/^path=//p' "$upstream")"
+          patch="$(mktemp)"
+          GITHUB_OUTPUT="$patch" bash scripts/apply-patch.sh "$source_path"
+          patched="$(sed -n 's/^patched_root=//p' "$patch")"
+          bash scripts/build-oracle.sh "$patched"
+      - name: Build the Cedar adjudicator
+        id: adjudicator
+        run: |
+          if [[ -n "${MSVC_LINK_DIR:-}" ]]; then export PATH="$(cygpath -u "$MSVC_LINK_DIR"):$PATH"; fi
+          bash scripts/build-adjudicator.sh
+      - name: Restore exact candidate packages for the differential
+        shell: pwsh
+        run: ./qualification/PolicyStore.Remediation/Test-Candidate.ps1 -Feed artifacts/remediation -Rid $env:RID -Evidence artifacts/remediation-d3/deployment -DifferentialProbe
+      - name: Run both complete corpora against actual candidate packages
+        env:
+          ORACLE_PATH: ${{ steps.oracle.outputs.path }}
+          ADJUDICATOR_PATH: ${{ steps.adjudicator.outputs.path }}
+        run: bash qualification/PolicyStore.Remediation/run-differentials.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: remediation-d3-${{ matrix.rid }}
+          path: artifacts/remediation-d3/
+          if-no-files-found: error
+          retention-days: 30

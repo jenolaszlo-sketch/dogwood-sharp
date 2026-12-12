@@ -1,0 +1,74 @@
+name: Policy Store product mutation
+
+on:
+  push:
+    branches: ['commission/policy-store-remediation-01']
+    paths:
+      - 'qualification/PolicyStore.Remediation/stryker-config.json'
+      - '.github/workflows/policy-store-remediation-mutation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  adapter:
+    runs-on: windows-2025
+    timeout-minutes: 22
+    env:
+      STRYKER_VERSION: '4.16.0'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: |
+            8.0.428
+            10.0.404
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Run product baseline with unchanged verified Dogwood native
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $native = Join-Path $env:RUNNER_TEMP 'native'
+          ./eng/Stage-RemediationNative.ps1 -Root $native
+          $project = 'tests/DogwoodSharp.CedarSharp.Tests'
+          dotnet restore $project --locked-mode
+          dotnet build $project -c Release --no-restore
+          foreach ($tfm in 'net8.0','net10.0') {
+            $relative = 'runtimes/win-x64/native'
+            $target = Join-Path "$project/bin/Release/$tfm" $relative
+            New-Item -ItemType Directory -Force -Path $target | Out-Null
+            Get-ChildItem (Join-Path $native $relative) -File | Copy-Item -Destination $target
+          }
+          dotnet test $project -f net10.0 -c Release --no-build --results-directory artifacts/product-mutation --logger 'trx;LogFileName=baseline.trx'
+      - name: Install pinned Stryker
+        shell: pwsh
+        run: dotnet tool install dotnet-stryker --version $env:STRYKER_VERSION --tool-path "$env:RUNNER_TEMP/stryker"
+      - name: Execute native Stryker.NET
+        id: stryker
+        working-directory: tests/DogwoodSharp.CedarSharp.Tests
+        shell: pwsh
+        run: |
+          $output = Join-Path $env:GITHUB_WORKSPACE 'artifacts/product-mutation'
+          dotnet tool list --tool-path "$env:RUNNER_TEMP/stryker" | Tee-Object "$output/tool-version.txt"
+          & "$env:RUNNER_TEMP/stryker/dotnet-stryker" --config-file ../../qualification/PolicyStore.Remediation/stryker-config.json | Tee-Object "$output/tool-output.txt"
+          exit $LASTEXITCODE
+      - name: Preserve and independently reconcile native outcomes
+        if: always() && (steps.stryker.outcome == 'success' || steps.stryker.outcome == 'failure')
+        shell: pwsh
+        run: |
+          $reports = @(Get-ChildItem tests/DogwoodSharp.CedarSharp.Tests/StrykerOutput -Filter mutation-report.json -File -Recurse)
+          if ($reports.Count -ne 1) { throw "Expected one original native report, found $($reports.Count)" }
+          Copy-Item $reports[0].FullName artifacts/product-mutation/mutation-report.json
+          python qualification/PolicyStore.Remediation/reconcile.py artifacts/product-mutation/mutation-report.json artifacts/product-mutation/reconciliation.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: dogwood-product-mutation
+          path: artifacts/product-mutation/
+          if-no-files-found: error
+          retention-days: 30
