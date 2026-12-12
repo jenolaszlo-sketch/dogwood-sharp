@@ -43,7 +43,7 @@ $lock = Join-Path $work 'candidate.packages.lock.json'
 dotnet restore $project --configfile $config "-p:NuGetLockFilePath=$lock" @properties
 dotnet restore $project --configfile $config --locked-mode "-p:NuGetLockFilePath=$lock" @properties
 Copy-Item -LiteralPath $lock -Destination $out
-$assets = Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'obj/project.assets.json') | ConvertFrom-Json
+$assets = Get-Content -Raw -LiteralPath (Join-Path $projectRoot 'obj/project.assets.json') | ConvertFrom-Json
 $expected = @('CedarSharp/1.1.0-rc.1','DogwoodSharp/0.2.0-rc.2','DogwoodSharp.CedarSharp/0.1.0-experimental.2-rc.2')
 $resolved = @($assets.libraries.PSObject.Properties.Name)
 if ($resolved.Count -ne 3 -or @(Compare-Object $expected $resolved).Count -ne 0) {

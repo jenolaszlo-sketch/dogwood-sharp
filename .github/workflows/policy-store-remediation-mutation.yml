@@ -40,9 +40,11 @@ jobs:
           dotnet build $project -c Release --no-restore
           foreach ($tfm in 'net8.0','net10.0') {
             $relative = 'runtimes/win-x64/native'
-            $target = Join-Path "$project/bin/Release/$tfm" $relative
-            New-Item -ItemType Directory -Force -Path $target | Out-Null
-            Get-ChildItem (Join-Path $native $relative) -File | Copy-Item -Destination $target
+            foreach ($configuration in 'Release','Debug') {
+              $target = Join-Path "$project/bin/$configuration/$tfm" $relative
+              New-Item -ItemType Directory -Force -Path $target | Out-Null
+              Get-ChildItem (Join-Path $native $relative) -File | Copy-Item -Destination $target
+            }
           }
           dotnet test $project -f net10.0 -c Release --no-build --results-directory artifacts/product-mutation --logger 'trx;LogFileName=baseline.trx'
       - name: Install pinned Stryker

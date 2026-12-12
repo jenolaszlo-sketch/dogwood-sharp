@@ -58,7 +58,7 @@ def collect(destination, rid, target):
         texts = []
         for source_file in sorted(files):
             component.mkdir(parents=True, exist_ok=True)
-            basename = source_file.name
+            basename = source_file.name if source_file.suffix else source_file.name + ".txt"
             saved = component / basename
             if saved.exists():
                 if saved.read_bytes() != source_file.read_bytes():
@@ -66,7 +66,7 @@ def collect(destination, rid, target):
             else:
                 shutil.copyfile(source_file, saved)
             texts.append({"path": saved.relative_to(destination).as_posix(),
-                          "sha256": hashlib.sha256(saved.read_bytes()).hexdigest()})
+                          "originalName": source_file.name, "sha256": hashlib.sha256(saved.read_bytes()).hexdigest()})
         records.append({"id": package_id, "name": package["name"], "version": package["version"],
                         "source": source, "declaredLicense": package.get("license"), "texts": texts})
     if not records:
